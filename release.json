@@ -1,5 +1,5 @@
 {
-  "siteVersion": "v26.1208.1",
+  "siteVersion": "v26.1208.2",
   "chapters": {
     "PBX-V11": "v26.1208",
     "PBX-V12": "v26.1208",
@@ -25,6 +25,7 @@
     "/sgut-academy-public/door/hardware/",
     "/sgut-academy-public/door/tools/",
     "/sgut-academy-public/field/",
+    "/sgut-academy-public/learn/",
     "/sgut-academy-public/lessons/",
     "/sgut-academy-public/lessons/chapters/",
     "/sgut-academy-public/mentor/",

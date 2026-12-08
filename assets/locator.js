@@ -17,7 +17,7 @@
   pending=false;
   const hash=location.hash.slice(1);
   let c=bar.dataset.defaultCode,t=bar.dataset.defaultTitle;
-  if(prefix==='PBX'&&location.pathname==='/pbx/'){
+  if(prefix==='PBX'&&['/pbx/','/sgut-academy-public/pbx/'].includes(location.pathname)){
    const key=hash.split('/')[0];const h=main.querySelector('h1, h2');
    if(key){c='PBX-'+key.toUpperCase();t=h?.textContent.trim()||pbx[key]||t;if(hash.includes('/'))c+='-'+hash.split('/')[1].toUpperCase();}
   } else {
@@ -40,6 +40,6 @@
  window.addEventListener('scroll',queue,{passive:true});
  window.addEventListener('resize',queue);
  window.addEventListener('hashchange',queue);
- if(prefix==='PBX'&&location.pathname==='/pbx/')new MutationObserver(queue).observe(main,{childList:true,subtree:true});
+ if(prefix==='PBX'&&['/pbx/','/sgut-academy-public/pbx/'].includes(location.pathname))new MutationObserver(queue).observe(main,{childList:true,subtree:true});
  queue();
 })();
