@@ -1,10 +1,10 @@
 (function (host) {
  'use strict';
  const MAX_BYTES=2*1024*1024,MAX_ROWS=5000,PAGE_SIZE=100;
- const fields=['type','asset','point','ip','recorder','switch','controller','port','channel','network','note'];
- const labels={type:'類型',asset:'設備代號',point:'點位',ip:'IP',recorder:'主機',switch:'PoE',controller:'控制器',port:'實體埠',channel:'頻道',network:'網段',note:'備註'};
+ const fields=['type','asset','point','ip','recorder','switch','controller','port','channel','network','note','extension'];
+ const labels={extension:'分機',type:'類型',asset:'設備代號',point:'點位',ip:'IP',recorder:'主機',switch:'PoE',controller:'控制器',port:'實體埠',channel:'頻道',network:'網段',note:'備註'};
  const typeLabels={pbx:'PBX',nvr:'NVR',poe:'PoE',ipc:'IPC',controller:'控制器',reader:'讀卡機',io:'I/O'};
- const aliases={type:['類型','設備類型'],asset:['設備代號','設備編號','資產代號','資產編號'],point:['點位','位置'],ip:['ip','ip位址','ip地址'],recorder:['主機','錄影主機','nvr主機'],switch:['poe','poe交換器','交換器'],controller:['控制器','控制器代號'],port:['實體埠','埠位','埠號'],channel:['頻道','錄影頻道'],network:['網段','鏡頭網段'],note:['備註','說明']};
+ const aliases={extension:['分機','分機號碼','分機號','ext'],type:['類型','設備類型'],asset:['設備代號','設備編號','資產代號','資產編號'],point:['點位','位置'],ip:['ip','ip位址','ip地址'],recorder:['主機','錄影主機','nvr主機'],switch:['poe','poe交換器','交換器'],controller:['控制器','控制器代號'],port:['實體埠','埠位','埠號'],channel:['頻道','錄影頻道'],network:['網段','鏡頭網段'],note:['備註','說明']};
  const types={pbx:'pbx',電話:'pbx',電話系統:'pbx',nvr:'nvr',錄影主機:'nvr',poe:'poe',poe交換器:'poe',交換器:'poe',ipc:'ipc',攝影機:'ipc',網路攝影機:'ipc',controller:'controller',控制器:'controller',reader:'reader',讀卡機:'reader',卡機:'reader',io:'io','i/o':'io',io模組:'io','i/o模組':'io'};
  const norm=value=>String(value??'').normalize('NFKC').trim().toLowerCase();
  function fieldName(value){const key=norm(value).replace(/\s+/g,'');return fields.find(f=>key===f||aliases[f].some(a=>norm(a)===key));}
@@ -54,6 +54,7 @@
    const typeKey=norm(result.type).replace(/\s+/g,'');
    result.type=Object.hasOwn(types,typeKey)?types[typeKey]:undefined;
    if(!result.type)throw Error('第 '+(index+1)+' 筆的類型不支援；請用 PBX、NVR、PoE、IPC、控制器、讀卡機或 I/O。');
+   if(result.type!=='pbx')result.extension='';
    if(!result.asset&&!result.point)throw Error('第 '+(index+1)+' 筆缺少設備代號與點位。');
    return result;
   });
@@ -69,9 +70,9 @@
   {type:'controller',asset:'CTL-DEMO',point:'虛構門禁機櫃',ip:'198.51.100.10',network:'198.51.100.0/24',note:'虛構示例，非現場台帳'},
   {type:'reader',asset:'RDR-DEMO',point:'虛構閱覽門',controller:'CTL-DEMO',port:'RS-485 / 讀卡機A',note:'虛構示例：此卡機未配置獨立 IP'},
   {type:'io',asset:'IO-DEMO',point:'虛構閱覽門',controller:'CTL-DEMO',port:'模組A / DI1、DO1',note:'虛構示例：接點須附模組代碼'},
-  {type:'pbx',asset:'PBX-DEMO',point:'虛構電話端點',port:'機框2,板卡4,埠位3',note:'虛構示例：PBX 埠位不是 MDF 對數'}
+  {type:'pbx',asset:'PBX-DEMO',point:'虛構電話端點',extension:'0078',port:'機框2,板卡4,埠位3',note:'虛構示例：PBX 埠位不是 MDF 對數'}
  ];
- function template(){return '類型,設備代號,點位,IP,主機,PoE,控制器,實體埠,頻道,網段,備註\r\n';}
+ function template(pbx=false){return '類型,設備代號,點位,IP,主機,PoE,控制器,實體埠,頻道,網段,備註'+(pbx?',分機':'')+'\r\n';}
  function init(root){
   const by=id=>root.querySelector('[data-lookup="'+id+'"]'),allowed=root.dataset.types.split(','),state={rows:[],source:'',page:0};let generation=0;
   const text=(tag,value)=>{const el=root.ownerDocument.createElement(tag);el.textContent=value;return el;};
@@ -86,7 +87,7 @@
     const tr=text('tr','');
     for(const value of [typeLabels[row.type]+'｜'+(row.asset||'未填代號'),row.point||'未填點位',row.ip||'未填 IP',
      ['NVR：'+(row.recorder||'—'),'PoE：'+(row.switch||'—'),'控制器：'+(row.controller||'—')].join('\n'),
-     [row.port&&'實體埠：'+row.port,row.channel&&'頻道：'+row.channel].filter(Boolean).join('\n')||'未填',row.network||'未填網段',row.note||'—'])tr.append(text('td',value));
+     [row.type==='pbx'&&('分機：'+(row.extension||'未填')),row.port&&'實體埠：'+row.port,row.channel&&'頻道：'+row.channel].filter(Boolean).join('\n')||'未填',row.network||'未填網段',row.note||'—'])tr.append(text('td',value));
     body.append(tr);
    }
    if(!pageRows.length){const tr=text('tr',''),td=text('td',state.rows.length?'找不到符合條件的設備。可改用設備代號、IP、點位或關聯代號。':'尚未載入內部台帳。請匯入本機 CSV／JSON，或載入虛構示例。');td.colSpan=7;tr.append(td);body.append(tr);}
@@ -111,7 +112,7 @@
   for(const el of [by('query'),picker])el.addEventListener(el===picker?'change':'input',()=>{state.page=0;render();});
   by('previous').addEventListener('click',()=>{state.page--;render();});by('next').addEventListener('click',()=>{state.page++;render();});
   by('template').addEventListener('click',()=>{
-   const blob=new Blob(['\uFEFF'+template()],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=root.ownerDocument.createElement('a');a.href=url;a.download='sgut-asset-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   const blob=new Blob(['\uFEFF'+template(allowed.includes('pbx'))],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=root.ownerDocument.createElement('a');a.href=url;a.download='sgut-asset-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });render();
  }
  const api={parseCSV,parseDataset,search,template,demo,MAX_BYTES,MAX_ROWS};

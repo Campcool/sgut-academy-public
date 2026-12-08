@@ -50,7 +50,7 @@ html:has(.academyLobby) body{background:var(--atlas-paper);color:var(--atlas-ink
 .lobbyCard .atlasIcon{display:block;width:38px;height:38px;margin:6px 0}.academyNav .atlasIcon{stroke-width:1.85}
 
 .courseModes{display:flex;flex-wrap:wrap;gap:0 16px}
-</style><style>.publicRelease{padding:.3rem max(12px,calc((100% - 1100px)/2));background:#eaf5f2;color:#194539;font:650 .76rem/1.55 system-ui,sans-serif}@media print{.publicRelease{display:none}}</style><link rel="stylesheet" href="/sgut-academy-public/assets/journey.css"></head><body><div class="publicRelease" role="note">公開訓練版 v26.1208.2 · 練習與開卷考核使用虛構資料，不連正式設備</div>
+</style><style>.publicRelease{padding:.3rem max(12px,calc((100% - 1100px)/2));background:#eaf5f2;color:#194539;font:650 .76rem/1.55 system-ui,sans-serif}@media print{.publicRelease{display:none}}</style><link rel="stylesheet" href="/sgut-academy-public/assets/journey.css"></head><body><div class="publicRelease" role="note">公開訓練版 v26.1208.3 · 練習與開卷考核使用虛構資料，不連正式設備</div>
 <a class="skip" href="#content">跳到主要內容</a><header class="academyHeader"><div class="academyInner"><div class="academyBrand"><a class="academyWord" href="/sgut-academy-public/">設備通識<span>學堂</span></a><a class="academyTool" href="/sgut-academy-public/learn/">新人學習</a><a class="academyTool" href="/sgut-academy-public/tools/">值班工具書</a></div><nav class="academyNav" aria-label="切換課程"><a href="/sgut-academy-public/pbx/" aria-current="page"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>PBX 電話</a><a href="/sgut-academy-public/door/"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 21H2" />
   <path d="M10 3H7a2 2 0 0 0-2 2v16" />
   <path d="M14 12h.01" />
@@ -59,7 +59,7 @@ html:has(.academyLobby) body{background:var(--atlas-paper);color:var(--atlas-ink
   <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" />
   <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" />
   <path d="M2 21v-4" />
-  <path d="M7 9h.01" /></svg>監控 NVR</a></nav></div><nav class="academyPurpose" aria-label="PBX 電話使用目的"><a href="/sgut-academy-public/pbx/">新人教育訓練</a><a href="/sgut-academy-public/pbx/field/">現場進階</a><a href="/sgut-academy-public/pbx/tools/">熟手查修工具書</a></nav></header><div class="academyPagebar" aria-label="截圖定位資訊" data-default-code="PBX-INDEX" data-default-title="PBX 電話"><div class="academyPagebarInner"><span class="academyPageCode">PBX-INDEX</span><span class="academyPageTitle">PBX 電話</span><span class="academyRevision">v26.1208.2</span></div></div>
+  <path d="M7 9h.01" /></svg>監控 NVR</a></nav></div><nav class="academyPurpose" aria-label="PBX 電話使用目的"><a href="/sgut-academy-public/pbx/">新人教育訓練</a><a href="/sgut-academy-public/pbx/field/">現場進階</a><a href="/sgut-academy-public/pbx/tools/">熟手查修工具書</a></nav></header><div class="academyPagebar" aria-label="截圖定位資訊" data-default-code="PBX-INDEX" data-default-title="PBX 電話"><div class="academyPagebarInner"><span class="academyPageCode">PBX-INDEX</span><span class="academyPageTitle">PBX 電話</span><span class="academyRevision">v26.1208.3</span></div></div>
 <main id="content" tabindex="-1"></main><footer>PBX 課程版 0.9.4｜只使用虛構資料，不連接正式設備。進度僅存在此瀏覽器。</footer>
 <noscript>請開啟 JavaScript，才能使用離線終端及測驗。</noscript>
 <script>
@@ -221,7 +221,7 @@ function expected(k,s){
  if(k==='swap')return [['7841','3,5,2'],['7962','2,7,1']];
  return [[s.newNumber||'', '2,8,6']];
 }
-function points(s){return Math.max(0, (s.stage===5?100:[0,22,55,72,88][s.stage]||0) - s.errors*4);}
+function points(s){return Math.max(0, (s.stage===5?100:({0:0,1:22,2:55,2.5:60,2.75:66,3:72,4:88})[s.stage]||0) - s.errors*4);}
 function status(s){const p=points(s);return s.stage===5?(p>=96?'金章':p>=84?'銀章':'銅章'):'進行中';}
 function act(k,s,t,p={}){
  if(!cases[k]||s.stage===5)return s;
@@ -470,7 +470,7 @@ function dispatch(k,s,action,p={}){
     if(got?.seat!==row.seat)details.push('總務依名冊到 '+(got?.seat||'未列座位')+' 找 '+row.name+'，卻不在原位。');
   });
   if(k==='read'&&s.writes&&!details.length)details.push('名冊已復原；純查詢工單不應改寫人員資料。');
-  const needsReadback=['swap','allocate','prefix'].includes(k);
+  const needsReadback=k!=='read';
   const missingReadback=needsReadback&&target.some((_,i)=>!s.checkedRows?.[i]);
   if(missingReadback)details.push('尚未查回最新名冊：'+target.filter((_,i)=>!s.checkedRows?.[i]).map(r=>r.name).join('、')+'。');
   const actualMismatch=missingReadback||target.some((row,i)=>row.number!==s.directory[i]?.number||row.seat!==s.directory[i]?.seat);
@@ -588,7 +588,7 @@ try{const raw=JSON.parse(localStorage.getItem(fullKey));if(raw&&Array.isArray(ra
 function persistPBX(){try{localStorage.setItem(fullKey,JSON.stringify(full))}catch{storageOk=false}}
 const ph=(href,label,primary=false)=>'<a class="btn'+(primary?' primary':'')+'" href="#'+href+'">'+label+'</a>';
 function pbxFrame(active){
- const chapters=[['course','教材總覽'],['lesson-map','系統架構'],['lesson-wiring','接線基礎'],['read','唯讀查詢'],['lesson-change','同埠改號'],['lesson-swap','對調與移機'],['lesson-fault','異常交接'],['manual','完整手冊']];
+ const chapters=[['course','教材總覽'],['lesson-map','系統架構'],['lesson-wiring','接線基礎'],['application','查證分機'],['read','唯讀查詢'],['lesson-change','同埠改號'],['lesson-swap','對調與移機'],['lesson-fault','異常交接'],['manual','完整手冊']];
  const r=route(),group=r.startsWith('check')||r==='final'?'checks':r.startsWith('job')||r.startsWith('practice-')||r==='lab'?'jobs':r==='progress'?'progress':'course';
  const key=chapters.some(([x])=>x===r)?r:chapters.some(([x])=>x==='lesson-'+active)?'lesson-'+active:'course';
  const tabs=[['course','教材'],['jobs','練習'],['checks','考核'],['progress','進度']];
@@ -613,9 +613,23 @@ function labRows(lab,rec,which){
  (!finished?'<div class="steps pbxActions">'+controls.map(z=>'<button type="button" class="btn" data-lab="'+which+'" data-action="'+z[1]+'">'+z[0]+'</button>').join('')+'</div>':'')+
  '<div class="steps"><button type="button" class="btn" data-reset-case="'+which+'">重做這個案例</button>'+ph('final','綜合驗收')+'</div>';
 }
+function scoreHistory(book){
+ const history=book.writtenHistory;
+ if(!history)return '';
+ return '<p>首次交卷：'+(history.first===null?'舊紀錄不足':history.first+' 分')+'；最近交卷：'+history.latest+' 分。</p>';
+}
+function saveWrittenResult(book,field,result){
+ if(!book.writtenHistory)book.writtenHistory={first:book[field]?null:result.score};
+ book.writtenHistory.latest=result.score;
+ book[field]=result;book.writtenRetry=false;
+}
+function startWrittenRetry(book,field){
+ if(!book.writtenHistory&&book[field])book.writtenHistory={first:null,latest:book[field].score};
+ book.writtenRetry=true;
+}
 function examBody(){
- if(full.exam) return '<div class="summary" role="status">筆試 '+full.exam.score+'/100｜'+(full.exam.pass?'通過':'待重練')+'</div><ol>'+PBX.exam.map((q,i)=>'<li><strong>'+(full.exam.p[i]===q[2]?'答對':'答錯')+'：'+q[0]+'</strong><br>你選了：'+q[1][full.exam.p[i]]+'<br>'+q[3]+'</li>').join('')+'</ol><button type="button" class="btn" id="examRetry">重做綜合筆試</button>';
- return '<form id="pbxExam">'+PBX.exam.map((q,i)=>'<fieldset><legend>'+(i+1)+'．'+q[0]+([0,1,2,4].includes(i)?'（關鍵題）':'')+'</legend>'+q[1].map((z,j)=>'<label class="choice"><input type="radio" name="pbxq'+i+'" value="'+j+'" required>'+z+'</label>').join('')+'</fieldset>').join('')+'<button class="btn primary">交卷並看總評</button></form>';
+ if(full.exam&&!full.writtenRetry) return scoreHistory(full)+'<div class="summary" role="status">筆試 '+full.exam.score+'/100｜'+(full.exam.pass?'通過':'待重練')+'</div><ol>'+PBX.exam.map((q,i)=>'<li><strong>'+(full.exam.p[i]===q[2]?'答對':'答錯')+'：'+q[0]+'</strong><br>你選了：'+q[1][full.exam.p[i]]+'<br>正確答案：'+q[1][q[2]]+'<br>'+q[3]+'</li>').join('')+'</ol><button type="button" class="btn" id="examRetry">重做綜合筆試</button>';
+ return scoreHistory(full)+'<form id="pbxExam">'+PBX.exam.map((q,i)=>'<fieldset><legend>'+(i+1)+'．'+q[0]+([0,1,2,4].includes(i)?'（關鍵題）':'')+'</legend>'+q[1].map((z,j)=>'<label class="choice"><input type="radio" name="pbxq'+i+'" value="'+j+'" required>'+z+'</label>').join('')+'</fieldset>').join('')+'<button class="btn primary">交卷並看總評</button></form>';
 }
 function progressPanel(){
  const lines=[...PBX.lessons.map(x=>[x.title,full.done.includes(x.id),'lesson-'+x.id]),['唯讀查詢：教材、實作、測驗',state.read&&state.score===100&&state.quiz?.passed,'read'],...Object.entries(PBX.labs).map(([k,v])=>[v.title,full.cases[k]?.step===v.steps.length,'practice-'+k]),['綜合筆試',full.exam?.pass,'final']];
@@ -632,13 +646,15 @@ const pbxQuickCases=[
 function pbxQuickReference(){
  return '<section class="pbxQuick" aria-labelledby="pbxQuickTitle"><h3 id="pbxQuickTitle">值班快查｜先判斷是哪一種工單</h3><p>案例與號碼一律是離線教學示例，不可照填到正式設備。</p><ul class="pbxQuickCases">'+pbxQuickCases.map(([code,title,key,body])=>'<li><strong>'+title+'</strong><p>'+body+'</p><a class="noPrint" href="#check-'+key+'">開啟 '+code+' 工單</a></li>').join('')+'</ul><h4>共用結案關卡：先存，再查回</h4><ol class="pbxQuickClose"><li>在影響端點驗證來電、去電與雙向語音；遇到拒絕回應、資料不符或單向不通就停，按核准流程交接。</li><li>更新模擬 MIS 後，重新搜尋工號或分機，核對最後存檔。座位與埠位另比對教學工單位置台帳。</li><li>回報已驗項、未驗項與下一位接手人；通話未驗或名冊未查回，不能用「指令成功」當結案。</li></ol></section>';
 }
+const applicationVideo="<details class=\"journeyVideo\"><summary>白板教學｜用三步確認分機號碼 <small>PBX-V13 · v26.1208</small></summary><video controls playsinline preload=\"none\" aria-label=\"用三步確認分機號碼\"><source src=\"/sgut-academy-public/media/PBX-V13.mp4\" type=\"video/mp4\">請使用支援 MP4 的瀏覽器。</video><a href=\"/sgut-academy-public/lessons/chapters/#PBX-V13\">看分段文字講解</a></details>";
 function fullScreen(r){
- if(r==='course')return pbxFrame(r)+"<section class=\"panel pbxCover showcase\"><div><span class=\"tag\">新人學習｜PBX 電話</span><h2>一通電話是怎麼接通的？</h2><p>先看懂設備與線路，再用示意案例學分機查證和異常交接。</p><a href=\"#lesson-map\" class=\"journeyBtn journeyPrimary\">從基礎開始</a></div>"+fieldPicture('phone','話機・線路・交換機')+"</section><nav class=\"journeyGrid\" aria-label=\"學習順序\"><div class=\"journeyStage\"><p class=\"journeyTag\">第 1 階段</p><h3>基礎與接線原理</h3><p>先看懂設備分工和訊號怎麼走。</p><a href=\"#lesson-map\">開始讀教材</a></div><div class=\"journeyStage\"><p class=\"journeyTag\">第 2 階段</p><h3>矽格聯測架構與應用</h3><p>對照公開示意案例，學會查證與交接。</p><a href=\"#read\">進入工作案例</a></div><div class=\"journeyStage\"><p class=\"journeyTag\">第 3 階段</p><h3>模擬實作與測驗驗收</h3><p>讀完前兩段，再練習與自我檢查。</p></div></nav><section id=\"fundamentals\" class=\"journeyHeading\" data-locate=\"PBX-START\" data-title=\"第 1 階段｜基礎與接線原理\"><h2>第 1 階段｜基礎與接線原理</h2><p>先區分話機、分機、配線架及交換機。</p></section><div class=\"grid pbxCards\">"+PBX.overview.filter(x=>["map","wiring"].includes(x.id)).map(x=>moduleTile(lessonsArt[x.id],'<span class="tag">PBX '+x.code+'</span><h3>'+x.title+'</h3><p>'+x.intro+'</p>'+ph(x.id==='read'?'read':'lesson-'+x.id,'進入本章'))).join('')+"</div><section id=\"local-use\" class=\"journeyHeading\" data-locate=\"PBX-FIELD\" data-title=\"第 2 階段｜矽格聯測架構與應用\"><h2>第 2 階段｜矽格聯測架構與應用</h2><p>用公開示意學 MIS、試撥及異常交接。</p></section><details class=\"journeyVideo\"><summary>白板教學｜用三步確認分機號碼 <small>PBX-V13 · v26.1208</small></summary><video controls playsinline preload=\"none\" aria-label=\"用三步確認分機號碼\"><source src=\"/sgut-academy-public/media/PBX-V13.mp4\" type=\"video/mp4\">請使用支援 MP4 的瀏覽器。</video><a href=\"/sgut-academy-public/lessons/chapters/#PBX-V13\">看分段文字講解</a></details><details class=\"journeyVideo\"><summary>白板教學｜電話異常怎麼縮小範圍？ <small>PBX-V14 · v26.1208</small></summary><video controls playsinline preload=\"none\" aria-label=\"電話異常怎麼縮小範圍？\"><source src=\"/sgut-academy-public/media/PBX-V14.mp4\" type=\"video/mp4\">請使用支援 MP4 的瀏覽器。</video><a href=\"/sgut-academy-public/lessons/chapters/#PBX-V14\">看分段文字講解</a></details><div class=\"grid pbxCards\">"+PBX.overview.filter(x=>["read","change","swap","fault"].includes(x.id)).map(x=>moduleTile(lessonsArt[x.id],'<span class="tag">PBX '+x.code+'</span><h3>'+x.title+'</h3><p>'+x.intro+'</p>'+ph(x.id==='read'?'read':'lesson-'+x.id,'進入本章'))).join('')+"</div><section id=\"training\" class=\"journeyHeading\" data-locate=\"PBX-TRAIN\" data-title=\"第 3 階段｜模擬實作與測驗驗收\"><h2>第 3 階段｜模擬實作與測驗驗收</h2><p>先練習，再以開卷工單和筆試驗證。</p><div class=\"journeyActions\"><a href=\"#jobs\" class=\"journeyBtn journeyPrimary\">引導實作</a><a href=\"#checks\" class=\"journeyBtn\">開卷工單考核</a><a href=\"#final\" class=\"journeyBtn\">綜合筆試</a><a href=\"#progress\" class=\"journeyBtn\">進度與重練</a></div></section>";
+ if(r==='course')return pbxFrame(r)+"<section class=\"panel pbxCover showcase\"><div><span class=\"tag\">新人學習｜PBX 電話</span><h2>一通電話是怎麼接通的？</h2><p>先看懂設備與線路，再用示意案例學分機查證和異常交接。</p><a href=\"#lesson-map\" class=\"journeyBtn journeyPrimary\">從基礎開始</a></div>"+fieldPicture('phone','話機・線路・交換機')+"</section><nav class=\"journeyGrid\" aria-label=\"學習順序\"><div class=\"journeyStage\"><p class=\"journeyTag\">第 1 階段</p><h3>基礎與接線原理</h3><p>先看懂設備分工和訊號怎麼走。</p><a href=\"#lesson-map\">開始讀教材</a></div><div class=\"journeyStage\"><p class=\"journeyTag\">第 2 階段</p><h3>矽格聯測架構與應用</h3><p>對照公開示意案例，學會查證與交接。</p><a href=\"#application\">進入工作案例</a></div><div class=\"journeyStage\"><p class=\"journeyTag\">第 3 階段</p><h3>模擬實作與測驗驗收</h3><p>讀完前兩段，再練習與自我檢查。</p><a href=\"#jobs\">進入引導實作</a></div></nav><section id=\"fundamentals\" class=\"journeyHeading\" data-locate=\"PBX-START\" data-title=\"第 1 階段｜基礎與接線原理\"><h2>第 1 階段｜基礎與接線原理</h2><p>先區分話機、分機、配線架及交換機。</p></section><div class=\"grid pbxCards\">"+PBX.overview.filter(x=>["map","wiring"].includes(x.id)).map(x=>moduleTile(lessonsArt[x.id],'<span class="tag">PBX '+x.code+'</span><h3>'+x.title+'</h3><p>'+x.intro+'</p>'+ph(x.id==='read'?'read':'lesson-'+x.id,'進入本章'))).join('')+"</div><section id=\"local-use\" class=\"journeyHeading\" data-locate=\"PBX-FIELD\" data-title=\"第 2 階段｜矽格聯測架構與應用\"><h2>第 2 階段｜矽格聯測架構與應用</h2><p>用公開示意學 MIS、試撥及異常交接。</p></section>"+applicationVideo+"<details class=\"journeyVideo\"><summary>白板教學｜電話異常怎麼縮小範圍？ <small>PBX-V14 · v26.1208</small></summary><video controls playsinline preload=\"none\" aria-label=\"電話異常怎麼縮小範圍？\"><source src=\"/sgut-academy-public/media/PBX-V14.mp4\" type=\"video/mp4\">請使用支援 MP4 的瀏覽器。</video><a href=\"/sgut-academy-public/lessons/chapters/#PBX-V14\">看分段文字講解</a></details><div class=\"grid pbxCards\">"+PBX.overview.filter(x=>["read","change","swap","fault"].includes(x.id)).map(x=>moduleTile(lessonsArt[x.id],'<span class="tag">PBX '+x.code+'</span><h3>'+x.title+'</h3><p>'+x.intro+'</p>'+ph(x.id==='read'?'read':'lesson-'+x.id,'進入本章'))).join('')+"</div><section id=\"training\" class=\"journeyHeading\" data-locate=\"PBX-TRAIN\" data-title=\"第 3 階段｜模擬實作與測驗驗收\"><h2>第 3 階段｜模擬實作與測驗驗收</h2><p>先練習，再以開卷工單和筆試驗證。</p><div class=\"journeyActions\"><a href=\"#jobs\" class=\"journeyBtn journeyPrimary\">引導實作</a><a href=\"#checks\" class=\"journeyBtn\">開卷工單考核</a><a href=\"#final\" class=\"journeyBtn\">綜合筆試</a><a href=\"#progress\" class=\"journeyBtn\">進度與重練</a></div></section>";
+ if(r==='application')return pbxFrame(r)+'<article class="panel"><span class="tag">第 2 階段｜公開示意案例</span><h2>換座後，如何確認桌上話機的分機？</h2><p>假設 MIS 把新座位登記為分機 7824。請把三次觀察分開記。</p><ol><li><strong>查 MIS 取得候選。</strong>座位異動後，登記可能還沒更新。</li><li><strong>請另一支電話撥候選號碼。</strong>在待查話機旁確認實際哪支響，並記錄結果。</li><li><strong>從待查話機撥給總機。</strong>請總機讀出這通電話的來電顯示，再與前兩筆核對。</li></ol><p>若三份結果不一致，保留原紀錄交權責人核對配線與台帳。</p>'+applicationVideo+'<div class="steps">'+ph('jobs','下一步：引導實作',true)+ph('read','延伸閱讀與章末題：唯讀查詢')+'<a href="/sgut-academy-public/pbx/field/">看完整查證案例</a></div></article>';
  if(r==='manual')return pbxFrame('')+'<article class="panel pbxManual"><h2>PBX 新人工作手冊</h2><p>設備通識學堂｜學習與受監督實作，不作正式操作授權。</p><div class="steps noPrint"><button type="button" class="btn primary" id="printPbx">列印／另存 PDF</button>'+ph('course','返回課程')+'</div>'+pbxQuickReference()+PBX.overview.map(l=>'<section><h3>PBX '+l.code+'｜'+l.title+'</h3>'+(l.id==='read'?fieldLesson('read',true)+'<p>先查號碼區間、找未列出的候選，再查單號及預留用途。占用、權責不清、使用中或資料不一致就停，勿更動。查埠位可反查分機；命令完成不等於已測通。</p>':lbody(l,true))+'</section>').join('')+'<section><h3>開卷工單的 MIS 分機名冊</h3><p>開啟橘色 MISMENU 捷徑，選「總務 GA」與「分機維護」。可依分機或工號查詢，選取一列後修改，或新增一筆。確認才寫入；取消會捨棄草稿。用原查詢欄重新查回可核對結果。座位與硬體在教學工單的位置台帳核對。分機表匯出及刪除未模擬。</p></section><section><h3>指令速查與適用邊界</h3><dl class="manualRows">'+PBX.reference.map(x=>'<dt><code>'+clip(x[0])+'</code></dt><dd>'+x[1]+'</dd>').join('')+'</dl></section><section><h3>空白驗收與交接紀錄</h3><p>工單：________　作業人員：________　驗收：________　時間：________</p><p>前／後號碼與硬體位置：____________________________</p><p>測試結果（撥入／撥出／雙向語音／來電顯示／必要功能）：________________</p><p>未測項、剩餘風險、回復與接手：________________________________</p></section><section><h3>來源與限制</h3><p>依既有PBX 工作案例及 SOPHO iS3000 SSW 810 OM Commands Manual（Issue 0001）參照整理。回應為教學改寫，現場全部參數、資產拓撲、罕見訴求與機型差異另由授權人員核對。</p></section></article>';
  if(r.startsWith('lesson-')){
   const id=r.slice(7),l=PBX.lessons.find(x=>x.id===id);
   if(!l)return null;
-  const next={map:['lesson-wiring','進入電話接線基礎'],wiring:['read','進入唯讀查詢'],change:['practice-ren','進入改號實作'],swap:['practice-pair','進入對調實作'],fault:['practice-incident','進入異常實作']}[id];
+  const next={map:['lesson-wiring','進入電話接線基礎'],wiring:['application','下一步：用三份證據查分機'],change:['practice-ren','進入改號實作'],swap:['practice-pair','進入對調實作'],fault:['practice-incident','進入異常實作']}[id];
   return pbxFrame(id)+'<section class="panel"><span class="tag">PBX '+l.code+'</span><h2>'+l.title+'</h2>'+lbody(l)+(({map:"<details class=\"journeyVideo\"><summary>白板教學｜一通內線怎麼接通？ <small>PBX-V11 · v26.1208</small></summary><video controls playsinline preload=\"none\" aria-label=\"一通內線怎麼接通？\"><source src=\"/sgut-academy-public/media/PBX-V11.mp4\" type=\"video/mp4\">請使用支援 MP4 的瀏覽器。</video><a href=\"/sgut-academy-public/lessons/chapters/#PBX-V11\">看分段文字講解</a></details>",wiring:"<details class=\"journeyVideo\"><summary>白板教學｜沿著電話線找設備 <small>PBX-V12 · v26.1208</small></summary><video controls playsinline preload=\"none\" aria-label=\"沿著電話線找設備\"><source src=\"/sgut-academy-public/media/PBX-V12.mp4\" type=\"video/mp4\">請使用支援 MP4 的瀏覽器。</video><a href=\"/sgut-academy-public/lessons/chapters/#PBX-V12\">看分段文字講解</a></details>"})[id]||'')+'<div class="steps"><button type="button" class="btn primary" data-pbx-read="'+id+'"'+(full.done.includes(id)?' disabled':'')+'>'+(full.done.includes(id)?'教材已完成':'標記已讀')+'</button>'+ph(next[0],next[1])+(id==='change'?ph('practice-failedTrial','練習試撥失敗時怎麼做'):'')+'</div></section>';
  }
  if(['map','change','swap','fault'].includes(r))return fullScreen('lesson-'+r);
@@ -654,12 +670,12 @@ function pbxClick(e){
  if(b.dataset.pbxRead){if(!full.done.includes(b.dataset.pbxRead))full.done.push(b.dataset.pbxRead);persistPBX();redraw();app.focus();}
  else if(b.dataset.lab){PBX.advance(full,b.dataset.lab,b.dataset.action);persistPBX();redraw();document.querySelector('#pbx-lab-state')?.setAttribute('tabindex','-1');document.querySelector('#pbx-lab-state')?.focus();}
  else if(b.dataset.resetCase){if(confirm('重置這個案例的紀錄與分數？其他案例不受影響。')){delete full.cases[b.dataset.resetCase];persistPBX();redraw();app.focus();}}
- else if(b.id==='examRetry'){full.exam=null;persistPBX();redraw();app.querySelector('input')?.focus();}
+ else if(b.id==='examRetry'){startWrittenRetry(full,'exam');persistPBX();redraw();app.querySelector('input')?.focus();}
  else if(b.id==='printPbx')window.print();
 }
 function pbxSubmit(e){
  if(e.target.id==='pbxCommand'){e.preventDefault();const input=document.querySelector('#advancedCommand');PBX.advance(full,e.target.dataset.case,input.value);persistPBX();redraw();document.querySelector('#advancedCommand')?.focus();const log=document.querySelector('#pbx-lab-log');if(log)log.scrollTop=log.scrollHeight;}
- else if(e.target.id==='pbxExam'){e.preventDefault();const d=new FormData(e.target);const result=PBX.grade(PBX.exam.map((_,i)=>d.has('pbxq'+i)?Number(d.get('pbxq'+i)):-1));if(result){full.exam=result;persistPBX();redraw();app.focus();}}
+ else if(e.target.id==='pbxExam'){e.preventDefault();const d=new FormData(e.target);const result=PBX.grade(PBX.exam.map((_,i)=>d.has('pbxq'+i)?Number(d.get('pbxq'+i)):-1));if(result){saveWrittenResult(full,'exam',result);persistPBX();redraw();app.focus();}}
 }
 
 
@@ -706,7 +722,7 @@ function jobTask(k,s,c){
  if(s.stage===2.75)return '<h3>撤下舊號後，再試一次新號</h3>'+jobTests(c,s,'retest');
  if(s.stage===3)return '<span class="tag">MIS 示意畫面｜非正式系統</span><h3>輸入與更新最終電話門號</h3><p>這是訓練用假名冊。對照假工號、正式驗收結果與目標座位。電話門號欄只輸入最後確認的四位分機。</p>'+jform('saveMIS',jobFields(c,'mis'),'儲存模擬 MIS');
  if(s.stage===4)return '<span class="tag">MIS 示意畫面｜非正式系統</span><h3>查回剛更新的資料</h3><p>儲存不等於結案。請重新查回 MIS 資料，確認人、座位、門號一致。</p><div class="steps">'+jobButton('audit','重新查回 MIS')+(s.audited?jobButton('close','核對一致，結案'):'')+'</div>';
- return '<h3>✓ 工單已結案</h3><p>已查回 MIS、核對與模擬 PBX 一致。這不代表正式現場已驗收。</p><ul>'+s.final.map(x=>'<li>'+clip(x.name)+'｜'+clip(x.seat)+'｜'+clip(x.number)+'</li>').join('')+'</ul><div class="steps">'+ph('jobs','回工單大廳',true)+jobButton('reset','重新闖關')+'</div>';
+ return '<h3>✓ 工單已結案</h3><p>已查回 MIS、核對與模擬 PBX 一致。這不代表正式現場已驗收。</p><ul>'+s.final.map(x=>'<li>'+clip(x.name)+'｜'+clip(x.seat)+'｜'+clip(x.number)+'</li>').join('')+'</ul><div class="steps">'+ph('checks','下一步：開卷考核',true)+ph('jobs','回工單大廳')+jobButton('reset','重新闖關')+'</div>';
 }
 function jobsScreen(r){
  if(r==='jobs')return pbxFrame('jobs')+'<section class="panel jobLobby"><span class="tag">PBX 實習班｜任務模式</span><h2>今天輪到你接單</h2><p>讀工單、拿證據、動手操作、完成 MIS。每關 100 分；錯一步扣 4 分，可以重玩。分數不會上傳，三關可依手邊工作自由選。</p>'+ph('checks','進入開卷考核',true)+'</section><div class="grid pbxCards">'+Object.entries(Jobs.cases).map(([k,c])=>{const s=jobCurrent(k);return moduleTile(jobArt[k],'<span class="tag">'+c.code+' ／ '+Jobs.status(s)+'</span><h3>'+c.title+'</h3><p>'+c.request+'</p>'+ph('job-'+k,s.stage===5?'查看結案紀錄':jobBook[k]?'繼續工單':'接這張工單',true))}).join('')+'</div>';
@@ -968,7 +984,7 @@ function redraw(){
  else if(r==='progress')app.innerHTML=pbxFrame('progress')+'<section class="panel"><h2>PBX 學習進度</h2><p>紀錄存在此瀏覽器，不代表正式上機資格。</p><h3>教材、章末測驗、引導練習與綜合筆試</h3>'+summary()+progressPanel()+'</section>'+checkProgress();
  else if(r==='door'||r==='nvr'){const t=tracks[r==='door'?1:2];app.innerHTML='<a href="/sgut-academy-public/">回課程大廳</a><section class="panel"><span class="tag">教材製作中</span><h2>'+t[1]+'</h2><p>'+(r==='door'?'首章將從查找一筆刷卡事件、辨認門位回報與告警開始。':'首章將從找鏡頭、選錄影時段、回放、匯出及驗檔開始。')+'</p></section>'}
  else if(r==='lab')app.innerHTML=header+'<section class="panel"><h3>任務｜替維護單找候選空號</h3><p>查詢 7710–7716，再單查其中一筆未列出的候選號碼，最後單查 7714 確認它已占用。</p><div id="labScore" class="summary" role="status">實作 '+state.score+'/100</div><details><summary>需要提示？看格式範例</summary><p>區間 <code>DIDNRC:7710&amp;&amp;7716;</code>；單筆 <code>DIDNRC:7713;</code>。先查範圍再查單筆，模擬用途不包括任何更動。</p></details><div class="term" id="terminal" tabindex="0" aria-label="操作紀錄">'+log()+'</div><p id="lastReply" class="sr" aria-live="polite"></p><form class="cli" id="labForm"><input id="command" name="command" type="text" aria-label="輸入 PBX 查詢指令" placeholder="輸入一行查詢指令" spellcheck="false" autocapitalize="characters" maxlength="50" autocomplete="off" required><button class="btn primary">送出</button></form><nav class="steps"><button class="btn" id="resetLab">重做實作</button><a class="btn" href="#quiz">做測驗</a></nav></section>';
- else if(r==='quiz'){app.innerHTML=header+'<section class="panel"><h3>章末測驗</h3><p>共 5 題。80 分及格，空號核對題必須答對。</p>'+(state.quiz?'<div class="summary" role="status">'+state.quiz.score+'/100｜'+(state.quiz.passed?'通過':'待重練')+'</div><ol>'+A.questions.map((q,i)=>'<li><strong>'+(state.quiz.picked[i]===q.ok?'答對':'答錯')+'：'+q.q+'</strong><br>'+q.note+'</li>').join('')+'</ol><nav class="steps"><button id="retryQuiz" class="btn primary">重做測驗</button><a class="btn" href="#read">回教材複習</a><a class="btn" href="#progress">查看進度</a></nav>':'<form id="quizForm">'+A.questions.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+q.q+'</legend>'+q.a.map((ans,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'" required>'+ans+'</label>').join('')+'</fieldset>').join('')+'<button class="btn primary">交卷並看解析</button></form>')+'</section>'}
+ else if(r==='quiz'){app.innerHTML=header+'<section class="panel"><h3>章末測驗</h3><p>共 5 題。80 分及格，空號核對題必須答對。</p>'+scoreHistory(state)+(state.quiz&&!state.writtenRetry?'<div class="summary" role="status">'+state.quiz.score+'/100｜'+(state.quiz.passed?'通過':'待重練')+'</div><ol>'+A.questions.map((q,i)=>'<li><strong>'+(state.quiz.picked[i]===q.ok?'答對':'答錯')+'：'+q.q+'</strong><br>正確答案：'+q.a[q.ok]+'<br>'+q.note+'</li>').join('')+'</ol><nav class="steps"><button id="retryQuiz" class="btn primary">重做測驗</button><a class="btn" href="#read">回教材複習</a><a class="btn" href="#progress">查看進度</a></nav>':'<form id="quizForm">'+A.questions.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+q.q+'</legend>'+q.a.map((ans,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'" required>'+ans+'</label>').join('')+'</fieldset>').join('')+'<button class="btn primary">交卷並看解析</button></form>')+'</section>'}
  else app.innerHTML=header+'<section class="panel"><div class="tag">新人課程｜唯讀查詢</div><h3>先看懂分機與硬體位置</h3><p>分機號是要撥的號碼。查詢回應中的三個數字，是交換機內的機框、板卡、埠位，不是配線架的對數。</p>'+fieldLesson('read')+'<ol><li>先用範圍查詢，找出沒有列出的候選號碼。</li><li>再查單號；若有分機與位置回應，就記為已占用。</li><li>單號查無資料也只記「候選」，在正式作業須另核對預留用途。</li><li>輸入錯誤先查格式，不要把查詢改成變更；系統回應也不代表已實際測通。</li></ol><p class="note">本章依既有PBX 技能中的唯讀查詢格式設計。拓撲是概念圖，假號碼和回應是模擬教材，不代表現場資料或原機逐字輸出。</p><button class="btn primary" id="finishRead">'+(state.read?'繼續實作':'完成閱讀，開始實作')+'</button></section>';
  if(!storageOk)app.insertAdjacentHTML('afterbegin','<p class="note">此環境無法保留進度，關閉或重新整理後可能消失。</p>');
  if(lastRoute&&r!==lastRoute)app.focus();
@@ -977,7 +993,7 @@ function redraw(){
 app.addEventListener('click',e=>{if(fieldClick(e))return;if(checkClick(e))return;jobsClick(e);pbxClick(e);switch(e.target.id){
  case 'finishRead':state.read=true;save();location.hash='lab';break;
  case 'resetLab':if(!state.log.length||confirm('清除本次實作紀錄與分數？教材與測驗進度會保留。')){Object.assign(state,{range:false,candidates:[],log:[],score:0});save();redraw();document.querySelector('#command').focus()}break;
- case 'retryQuiz':state.quiz=null;save();redraw();app.querySelector('input')?.focus();break;
+ case 'retryQuiz':startWrittenRetry(state,'quiz');save();redraw();app.querySelector('input')?.focus();break;
 }});
 app.addEventListener('submit',e=>{
  if(checkSubmit(e))return;
@@ -991,7 +1007,7 @@ app.addEventListener('submit',e=>{
    el.value='';el.focus();
  }else if(e.target.id==='quizForm'){
    e.preventDefault();const f=new FormData(e.target);const answers=A.questions.map((_,i)=>f.has('q'+i)?Number(f.get('q'+i)):-1);
-   const outcome=A.grade(answers);if(!outcome)return;state.quiz=outcome;save();redraw();app.focus();
+   const outcome=A.grade(answers);if(!outcome)return;saveWrittenResult(state,'quiz',outcome);save();redraw();app.focus();
  }
 });
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();app.focus();});
