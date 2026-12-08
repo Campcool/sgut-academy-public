@@ -1,5 +1,5 @@
 # 設備通識學堂
 
-PBX、門禁控制、NVR 網路監控三大通識課程，共 15 支白板動畫，各附文字講解。本站使用示意，不含實機截圖。
+完整公開教材：三科圖文課程、分章影片、離線實作、開卷測驗、瀏覽器內學習進度、工具書及帶教資源。練習使用虛構資料，不連正式設備。
 
-[開啟教材](https://campcool.github.io/sgut-academy-public/)
+[開啟網站](https://campcool.github.io/sgut-academy-public/)

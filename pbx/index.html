@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>PBX 電話系統｜設備通識學堂</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172840;font:16px/1.65 system-ui,sans-serif}a{color:#174c9b}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #007ac5;outline-offset:3px}header{background:#fff;border-bottom:1px solid #dfe7f2}main,footer{width:min(1100px,calc(100% - 36px));margin:auto}header span,small{color:#4b617b}main{padding:26px 0 34px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(29px,5vw,53px);line-height:1.14}h2{font-size:26px;line-height:1.25}h3{line-height:1.35}.hero{background:#0e3463;color:white;padding:clamp(23px,5vw,56px);border-radius:24px;margin-bottom:25px}.hero p{max-width:630px;color:#dcecff}.eyebrow{letter-spacing:.1em;font-size:.79rem;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.panel{background:white;border:1px solid #dbe5f1;border-radius:18px;padding:19px}.card{display:flex;flex-direction:column;align-items:flex-start}.card .btn{margin-top:auto}.tag{font-size:.78rem;padding:2px 9px;background:#e9f1fc;border-radius:50px;color:#174675;font-weight:700;display:inline-block;margin-bottom:8px}.steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.btn{display:inline-flex;align-items:center;padding:7px 13px;min-height:44px;border-radius:10px;text-decoration:none;border:1px solid #aec1d8;background:white;color:#123c6d;font-weight:720}.primary,.btn[aria-current=page]{background:#164f95;color:white;border-color:#164f95}.note,.summary{background:#eaf2fe;padding:12px 14px;border-radius:10px;margin:12px 0}.diagram{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:14px 0}.diagram span{background:#edf3fb;border:1px solid #d7e3f4;padding:6px 10px;border-radius:8px}.term{background:#102437;color:#e8f5ff;border-radius:12px;padding:13px;margin:12px 0;max-height:290px;overflow:auto;overflow-wrap:anywhere}.entry{padding:7px 0;border-bottom:1px solid #3b5266}.entry:last-child{border:none}.entry pre{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;margin:4px 0}.alert{color:#ffc783}form.cli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}input[type=text]{min-width:0;border:1px solid #a6b9d2;border-radius:9px;padding:9px 10px;font-family:ui-monospace,monospace;color:#172840}details{margin:12px 0}summary{cursor:pointer;font-weight:650}fieldset{border:1px solid #dbe5f1;border-radius:10px;margin:12px 0;padding:9px 12px;min-width:0}legend{font-weight:750}label.choice{display:flex;align-items:center;gap:10px;min-height:44px;padding:3px 5px}label.choice input{flex:none}code{overflow-wrap:anywhere}footer{border-top:1px solid #dbe5f1;padding:17px 0;color:#4b617b}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.jobProgress{display:flex;align-items:center;gap:8px;margin:10px 0}.jobProgress progress{width:min(100%,250px);height:12px;accent-color:#11518e}.jobProgress span{font-size:.85rem;color:#405d78}.checkPulse{--outcome:#0b6a53}.checkPulse.jobWarning{--outcome:#84530b}.checkPulse{border-left:4px solid var(--outcome)}@media(prefers-reduced-motion:no-preference){.checkPulse{animation:academy-in .19s cubic-bezier(.16,.8,.35,1) both}}.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:5px;background:white;padding:9px;z-index:1}@media(max-width:690px){.grid{grid-template-columns:1fr}.hero{border-radius:17px}.card,.panel{padding:15px}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.pbxCover{background:#0e3463;color:white;margin-bottom:15px}.pbxCover p{color:#dcecff}.pbxCards{margin-top:15px}.manualRows dt{font-weight:750;margin-top:14px}.manualRows dd{margin:0 0 12px;color:#344b65}.techDiagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.techDiagram>div{border:1px solid #cfddf1;border-radius:12px;background:#f2f7fe;padding:12px}.techDiagram p{margin:3px 0 0}.pbxProgress{list-style:none;padding:0}.pbxProgress li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #e0e8f2}.pbxProgress strong{flex:none;font-size:.85rem}.pbxManual section{padding-top:12px;margin-top:12px;border-top:1px solid #d5e0ed}.btn:disabled{opacity:.75;cursor:default}@media(max-width:690px){.techDiagram{grid-template-columns:1fr}}@media print{header,footer,.skip,.pbxHomeLink,.pbxNav,.noPrint{display:none!important}body{background:white;font-size:11pt}main{padding:0;width:100%}.panel{border:0;padding:0}.pbxManual dt,.pbxManual h3{break-after:avoid}.techDiagram div{break-inside:avoid}}
+.jobIntro,.jobLobby{background:#102e58;color:#fff;padding:clamp(18px,4vw,35px);border-radius:18px;margin:12px 0}.jobIntro p,.jobLobby p{color:#deebfd}.jobBadges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.jobBadges span,.jobBadges strong{background:#244b7a;color:white;padding:4px 10px;border-radius:7px}.jobGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}.jobSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:7px}.jobSteps li{background:#e6edf7;color:#253f5c;padding:7px;border-radius:8px}.jobSteps [aria-current]{background:#cbe2ff;color:#093d77;font-weight:750}.jobForm{margin:12px 0}.jobForm label:not(.choice){display:block;margin:8px 0}.jobForm input:not([type=checkbox]):not([type=hidden]),.jobForm select{display:block;width:100%;min-width:0;min-height:44px;padding:7px 9px;margin-top:4px;border:1px solid #9fb2cd;border-radius:8px;background:white;color:#172840}.jobEvidence{align-self:start;position:sticky;top:12px}.jobEvidence ol{list-style:none;padding:0;max-height:430px;overflow:auto}.jobEvidence li{padding:7px 0;border-bottom:1px solid #e1e8f1;overflow-wrap:anywhere}.jobEvidence time,.jobEvidence li span{font-size:.78rem;color:#375473;margin-right:6px}.jobWarning{background:#fff0d5;color:#5d3701}.jobTip p{overflow-wrap:anywhere}@media(max-width:740px){.jobGrid{grid-template-columns:1fr}.jobEvidence{position:static}.jobSteps{font-size:.89rem}.jobEvidence ol{max-height:240px}}
+
+.academyBrand{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px}.academyTool{display:inline-flex;align-items:center;min-height:44px;color:#17567e;font-size:.9rem;text-underline-offset:4px}.academyPurpose{display:flex;flex-wrap:wrap;gap:8px 24px;width:min(1120px,calc(100% - 32px));margin:auto;border-top:1px solid #e1eaf2}.academyPurpose a{display:inline-flex;align-items:center;min-height:44px;color:#214f72;text-underline-offset:4px}
+.academyHeader{background:#fdfefe;border-bottom:1px solid #d5e2ef}.academyInner{width:min(1120px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 18px;min-height:70px}.academyWord{color:#142f52;text-decoration:none;font-size:1rem;white-space:nowrap;letter-spacing:.04em;font-weight:900}.academyWord span{font-size:.69rem;letter-spacing:.13em;color:#395772}.academyNav{display:flex;gap:14px}.academyNav a{min-height:44px;display:inline-flex;gap:6px;align-items:center;border-bottom:3px solid transparent;padding:5px 7px;border-radius:0;text-decoration:none;font-size:.92rem;color:#294969;font-weight:730;white-space:nowrap}.academyNav a[aria-current]{background:none;border-color:#17669c;color:#104674}.academyNav a:hover{color:#0873ad}.academyNav svg{width:18px;height:18px;flex:none}.academyHeader a:focus-visible{outline:3px solid #016cb1;outline-offset:2px}@media(max-width:650px){.academyInner{padding:8px 0 0;gap:0;align-items:flex-start;flex-direction:column}.academyNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:3px}.academyNav a{justify-content:center;padding:5px 3px;font-size:.83rem}.academyNav svg{width:16px;height:16px}}@media print{.academyHeader{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition{pointer-events:none}
+ ::view-transition-old(root){animation:110ms ease-in both academy-out}
+ ::view-transition-new(root){animation:185ms cubic-bezier(.16,.8,.35,1) both academy-in}
+ @keyframes academy-out{to{opacity:0}}
+ @keyframes academy-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+
+
+.fieldSvg{width:100%;height:100%;min-height:60px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.fieldSvg .gridlines{stroke:currentColor;stroke-width:.6;opacity:.22}.fieldSvg .glow,.sceneDevice .glow{stroke:var(--signal,#41aaff);stroke-width:3.4}.fieldPlate{background:radial-gradient(ellipse at 60% -20%,#294e6f,#112a44 73%);color:#c2e5ff;border-radius:14px;min-height:100px;overflow:hidden;display:grid;place-items:center;padding:6px}.fieldPlate .fieldSvg{max-height:132px}.fieldPlate.green{--signal:#6de6b5;color:#b6f7de;background:radial-gradient(ellipse at 60% -20%,#285853,#102c33 73%)}.fieldPlate.amber{--signal:#ffbe6e;color:#ffe1af;background:radial-gradient(ellipse at 60% -20%,#5d483a,#2d283a 73%)}.fieldScene{width:100%;height:auto;max-height:320px;display:block}.sceneDevice{fill:#102d4b;stroke:#a4d8ff;stroke-width:2.5;stroke-linejoin:round}.sceneDevice.mint{--signal:#6de6b5;stroke:#aff2d5}.sceneDevice.gold{--signal:#ffbe6e;stroke:#ffe2b5}
+body{background:#edf3fa}main{width:min(1150px,calc(100% - 32px))}h2{font-size:clamp(1.55rem,3vw,2rem)}.fieldPlate>span{margin:0 0 7px;color:#e0effc;font-weight:750}.fieldDemo,.fieldPrint{margin:17px 0 22px;padding:clamp(12px,2.2vw,22px);border:1px solid #ccdfed;border-radius:15px;background:#eff6fc}.fieldDemo figcaption>strong{font-size:1.15rem}.fieldDemo figcaption p{color:#395773}.fieldStations{display:grid;grid-template-columns:repeat(var(--stations),minmax(0,1fr));gap:9px}.fieldNode{color:#133756;min-width:0;min-height:44px;background:white;border:1px solid #9bb7cf;border-radius:11px;padding:5px;text-align:left;display:flex;flex-direction:column;gap:2px}.fieldNode .fieldPlate{width:100%;min-height:75px;border-radius:7px;aspect-ratio:1.7}.fieldNode .fieldSvg{max-height:88px}.fieldNode>strong,.fieldNode>span{margin:0 4px}.fieldNode>span{font-size:.88rem;overflow-wrap:anywhere}.fieldNode[aria-pressed=true]{border:2px solid #106fae;background:#e0efff;box-shadow:inset 0 -3px #c3e2f9}.fieldDetail{margin:12px 0 0;border-left:4px solid #146aa4;padding:9px 12px;background:#fff;border-radius:7px;min-height:84px}.fieldDetail p{margin:4px 0 0}.fieldQuestion{background:white}.fieldQuestion .btn{margin:4px 5px 0 0;white-space:normal;text-align:left}.fieldQuestion [aria-pressed=true]{border-color:#106fae;background:#bee3ff}.fieldFeedback{margin:10px 2px 0;color:#34516b}.fieldFeedback[data-result=yes]{color:#145740;font-weight:700}.fieldFeedback[data-result=no]{color:#744400;font-weight:700}.fieldPrint ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fieldPrint li{background:white;border-radius:9px;padding:9px;break-inside:avoid}.fieldPrint li .fieldPlate{margin:0 0 6px}.showcase,.workTicket{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,35%);align-items:center;gap:17px}.workTicket{grid-template-columns:minmax(130px,30%) 1fr;background:#102e4c;color:#fff;padding:clamp(13px,2vw,22px);border-radius:16px;margin:10px 0 16px}.workTicket .fieldPlate{border:1px solid #52799b}.workTicket p,.showcase p{color:#e0effc}.showcase .fieldPlate{border:1px solid #52799b}.moduleTile{overflow:hidden;padding:0}.moduleTile .fieldPlate{border-radius:0;width:100%;min-height:95px}.moduleTile .fieldSvg{max-height:108px}.moduleCopy{padding:15px;display:flex;flex:1;align-items:flex-start;flex-direction:column}.moduleCopy .btn{margin-top:auto}.activityStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 14px}.activityStrip>div{display:flex;align-items:center;gap:5px;min-width:0;padding:4px 7px;border:1px solid #c0d6e9;border-radius:7px;color:#315375;background:#fff;font-weight:650}.activityStrip .fieldSvg{width:40px;height:34px;min-height:0}.activityStrip [aria-current]{background:#cce8ff;border-color:#7bb3e0;color:#0e3e66}.jobForm:has(input[aria-label="PBX 模擬指令"]){background:#112842;color:#e4f1ff;border-radius:13px;padding:12px}.jobForm input[aria-label="PBX 模擬指令"]{background:#0a1c2f;color:#e5f4ff;border-color:#7a9fb8}.jobEvidence ol li:nth-child(odd){background:#f3f8fc}
+@media(max-width:680px){.fieldStations{grid-template-columns:repeat(2,minmax(0,1fr))}.fieldNode:last-child:nth-child(odd){grid-column:1/-1}.fieldNode:last-child:nth-child(odd) .fieldPlate{aspect-ratio:auto}.workTicket,.showcase{grid-template-columns:1fr}.workTicket .fieldPlate{min-height:82px}.fieldPrint ol,.activityStrip{grid-template-columns:repeat(2,minmax(0,1fr))}.moduleTile{padding:0}}
+@media(prefers-reduced-motion:no-preference){.fieldNode,.activityStrip>div{transition:background-color .16s,border-color .16s}.fieldDetail,.workTicket{animation:academy-in .17s both}}
+@media print{.fieldPrint{background:white}.fieldPrint .fieldPlate{background:white;color:#213951;border:1px solid #b9c8d4}.fieldSvg .glow{stroke:#196199}.fieldPrint .fieldPlate{min-height:55px}.fieldPrint .fieldSvg{max-height:75px}}
+.pbxCourseBar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #bcd2e3;margin:0 0 17px}.pbxTabs{display:flex;gap:17px}.pbxTabs a{display:grid;place-items:center;min-height:46px;min-width:48px;text-decoration:none;color:#35536f;border-bottom:3px solid transparent;font-weight:730}.pbxTabs a[aria-current]{border-color:#0f689f;color:#114c79}.chapterMenu{position:relative;z-index:2;margin:0;flex:none}.chapterMenu summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:6px;font-weight:750;color:#154a72}.chapterMenu summary::-webkit-details-marker{display:none}.chapterMenu summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-5px 1px 0 3px}.chapterMenu[open] summary::after{transform:rotate(225deg);margin-top:3px}.chapterMenu summary span{font-size:.89rem;color:#496681}.chapterMenu ol{position:absolute;right:0;top:100%;width:min(240px,calc(100vw - 32px));padding:5px;margin:3px 0 0;list-style:none;border:1px solid #a8c6df;border-radius:9px;background:white;box-shadow:0 8px 24px #0b274b29}.chapterMenu a{display:flex;align-items:center;min-height:44px;padding:6px 10px;color:#154a72;text-decoration:none}.chapterMenu a[aria-current]{background:#e3f2ff}.pbxCover .primary{background:#c9eaff;color:#133e66;border-color:#c9eaff}.tag{border-radius:4px;letter-spacing:.02em}.showcase .steps{margin-bottom:0}
+@media(max-width:680px){main{padding-top:10px}.pbxCourseBar{display:block;margin-bottom:12px}.pbxTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.chapterMenu{border-top:1px solid #c5d9e9}.chapterMenu ol{left:0;right:auto}.chapterMenu summary{min-height:42px}.showcase .fieldPlate{min-height:84px}.showcase .fieldSvg{max-height:88px}}
+@media print{.pbxCourseBar{display:none}}
+.annotatedTerm{margin:18px 0;padding:14px;border:1px solid #bdcedf;border-radius:14px;background:#fff}.annotatedTerm figcaption{font-weight:780;margin-bottom:8px}.annotatedTerm p{margin:10px 0 0}.terminalSample{background:#102842;color:#e2f1ff;border-radius:10px;padding:12px}.terminalSample dl{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:10px 0 0}.terminalSample dl div{padding:6px;border:1px solid #577c9c;border-radius:6px}.terminalSample dt{font-size:.86rem}.terminalSample dd{margin:4px 0}.terminalSample mark{padding:1px 5px;background:#c8eaff;color:#123735;font:700 1rem/1.5 ui-monospace,monospace}.pbxProgress li{min-height:44px}.pbxProgress strong{background:#e4effa;border-radius:4px;padding:2px 7px}.fieldReference{padding:7px 11px;border-left:3px solid #bdcfe1}
+@media print{.terminalSample{background:#fff;color:#112a44;border:1px solid #9ab5d0}}
+.misDesktop b{display:inline-grid;place-items:center;width:44px;height:44px;background:#ff9e30;color:#161616}.misWindow{border:5px solid #17555c;padding:10px;min-width:0;background:#eef3ed;color:#183739}.misWindow h3{background:#17555c;color:white;padding:8px}.misWindow .jobForm{background:#d7ebc4;padding:8px}.misWindow :is(input,select,button){min-height:44px;max-width:100%;box-sizing:border-box}.misWindow :is(input,select):enabled{background:#fff3a4}.misWindow label{display:block;margin:6px 0}.misWindow fieldset{min-width:0}.misTable{max-width:100%;overflow-x:auto}.misTable table{border-collapse:collapse;width:100%}.misTable :is(td,th){border:1px solid #80948c;padding:4px}.misTools{display:flex;flex-wrap:wrap;gap:4px}.misTools button{background:#dedfdf;border:1px solid #627271;border-radius:2px;min-width:48px}.misTools svg{display:block;width:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8}
+
+.pbxQuick{margin:17px 0 23px}.pbxQuickCases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;list-style:none;padding:0}.pbxQuickCases li{min-width:0;padding:10px 12px;background:#f1f7fc;border:1px solid #c8ddeb;border-radius:10px}.pbxQuickCases p{margin:3px 0 0}.pbxQuickCases a{display:inline-flex;align-items:center;min-height:44px;color:#114c79;font-weight:750;text-underline-offset:.2em}.pbxQuickClose{padding-inline-start:1.5rem}.pbxQuickClose li{margin:.35rem 0}@media(max-width:650px){.pbxQuickCases{grid-template-columns:minmax(0,1fr)}}@media print{.pbxQuickCases li{break-inside:avoid;background:#fff}.pbxQuickCases a{display:none}}
+@media print{body{line-height:1.45}.pbxManual section{padding-top:8px;margin-top:9px}.pbxQuick{margin:12px 0 16px}.pbxQuickCases li{padding:7px 9px}.fieldPrint,.annotatedTerm{margin-top:11px;margin-bottom:13px}}
+@media print{@page{size:A4;margin:8mm}body{background:#fff!important;line-height:1.39}.pbxManual{background:#fff;border-radius:0}.pbxManual .diagram{margin-top:8px;margin-bottom:8px}.pbxManual .manualRows dt{margin-top:8px}.pbxManual .manualRows dd{margin-bottom:8px}}
+
+</style><script defer src="/sgut-academy-public/assets/locator.js"></script><style>:root{--atlas-paper:#f9faf8;--atlas-white:#fff;--atlas-ink:#162e3d;--atlas-muted:#425d69;--atlas-border:#ced9d9;--atlas-link:#205d73;--atlas-strong:#193f4f}
+html:has(.academyLobby) body{background:var(--atlas-paper);color:var(--atlas-ink)}
+.academyLobby{font:1rem/1.6 system-ui,sans-serif}.academyLobby p{color:var(--atlas-muted)}.academyLobby h1,.academyLobby h2,.academyLobby h3{letter-spacing:-.025em}.academyLobby h2{font-size:clamp(1.42rem,3vw,2.16rem)}
+.editorialHero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:clamp(20px,5vw,60px);border:1px solid var(--atlas-border);border-radius:24px;background:#edf3f1;overflow:hidden}.editorialHero h1{font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;font-size:clamp(2.2rem,5.9vw,5rem);font-weight:760;line-height:1.18;letter-spacing:-.055em}.editorialHero figure{margin:0;background:#e3edeb;border:1px solid #c8d7d5;border-radius:16px;padding:12px}.editorialHero svg{width:100%;display:block}.editorialHero .eyebrow,.overline{color:var(--atlas-link);font-weight:800;font-size:.87rem;letter-spacing:.09em;margin:0 0 8px}.heroLead{max-width:36ch}.heroActions,.shortHero nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.academyLobby .major,.academyLobby .minor{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:8px 14px;border-radius:7px;font-weight:720;text-decoration:none;border:1px solid var(--atlas-strong)}.academyLobby .major{background:var(--atlas-strong);color:#fff}.academyLobby .major:hover{background:#255b6b}.academyLobby .minor{color:var(--atlas-strong);background:#fff}.academyLobby .minor:hover{background:#dcebe8}
+.editorialBlock{margin-top:clamp(25px,4vw,51px);scroll-margin-top:70px}.sectionHead,.mentorStrip{display:flex;justify-content:space-between;align-items:flex-end;gap:9px 18px;flex-wrap:wrap;margin-bottom:11px}.sectionHead h2,.mentorStrip h2{margin:0}.subLink{color:var(--atlas-link);font-weight:750;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px}
+.lobbyGrid,.videoGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.lobbyCard,.lessonFilm{border:1px solid var(--atlas-border);background:#fff;border-radius:16px;overflow:hidden;min-width:0}.lobbyCard>header{display:flex;align-items:center;gap:13px;padding:15px;background:#e6eff6;min-height:82px}.lobbyCard:nth-child(2)>header{background:#e3f1e9}.lobbyCard:nth-child(3)>header{background:#f6ece0}.lobbyCard>header h2{margin:0;font-size:1.43rem}.lobbyCard .fieldPlate{width:54px;height:52px;min-height:0;flex:none;background:transparent;color:#375c74;padding:0;--signal:#2b697f}.lobbyCard .fieldSvg{min-height:0;width:100%;height:51px}.lobbyCard:nth-child(2) .fieldPlate{color:#2d6752;--signal:#317447}.lobbyCard:nth-child(3) .fieldPlate{color:#815127;--signal:#8b4b23}.lobbyAudience{padding:14px 16px}.lobbyAudience h3{font-size:1.04rem;margin:0 0 3px}.lobbyAudience p{margin:0 0 6px}.lobbyAudience nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.lobbyAudience nav a{display:flex;align-items:center;min-height:44px;border-top:1px solid #dbe4e5;color:var(--atlas-link);text-underline-offset:4px}.lobbyExpert{border-top:1px solid var(--atlas-border);background:#f9faf9}
+.fieldStrip{background:#fff;border:1px solid var(--atlas-border);padding:clamp(15px,3vw,27px);border-radius:15px}.quickRows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.quickRows li{border-top:1px solid #dce5e4;display:grid;grid-template-columns:3rem 1fr;gap:.4rem;align-items:center}.quickRows span{font-size:.89rem;font-weight:800;color:#465e6c}.quickRows a{display:flex;align-items:center;min-height:44px;color:var(--atlas-link);text-underline-offset:4px}
+.mentorStrip{margin-top:29px;padding:19px 0;border-top:1px solid var(--atlas-border);align-items:center}.mentorStrip p{margin:5px 0 0}.mentorStrip h2{font-size:1.22rem}.homeFoot{font-size:.92rem}.shortHero{padding:12px 0}.shortHero h1{font-size:clamp(2rem,5vw,3.8rem)}.lessonFilm{padding:14px;scroll-margin-top:70px}.lessonFilm h3{margin:0 0 8px;font-size:1.14rem}.lessonFilm video{width:100%;aspect-ratio:16/9;display:block;background:#f6f7f3;border-radius:8px}
+.academyPagebar{position:sticky;top:0;z-index:15;background:#f8fbfb;border-bottom:1px solid #cbd9db;color:#203f4f}.academyPagebarInner{width:min(1120px,calc(100% - 32px));min-height:43px;margin:auto;display:flex;align-items:center;gap:8px;position:relative;line-height:1.3;padding:6px 0}.academyPageCode,.lessonCode{font:750 .82rem/1.25 ui-monospace,monospace;letter-spacing:.035em;border:1px solid #b4cbd0;background:#edf4f4;border-radius:4px;color:#194b5c;white-space:nowrap;padding:4px 6px;flex:none}.academyPageTitle{font-weight:680;font-size:.93rem;min-width:0;overflow-wrap:anywhere}.academyRevision{margin-left:auto;font:650 .83rem/1.3 ui-monospace,monospace;color:#425e69;flex:none}.lessonCode{display:inline-block;margin:0 0 5px}.knowledgeLesson,.academyLobby [id]{scroll-margin-top:66px}.knowledgeLesson:target{outline:2px solid #367d8a;outline-offset:1px}.academyPagebar~main .knowledgeHero{background:#19394e;border-radius:22px}.knowledgeHero .knowledgeToc{color:#19394e}.academyPagebar~main .knowledgeLesson{border-color:#ccdada}.academyPagebar~main [id].casePanel{scroll-margin-top:65px}
+@media(max-width:760px){.editorialHero{grid-template-columns:1fr;gap:14px}.editorialHero figure{display:none}.lobbyGrid,.videoGrid{grid-template-columns:1fr}.quickRows{grid-template-columns:1fr}.editorialBlock{margin-top:27px}.academyPagebarInner{width:calc(100% - 22px);gap:6px}.academyPageCode,.academyRevision{font-size:.76rem}.academyPageTitle{font-size:.84rem}.academyLobby .sectionHead{align-items:center}}
+@media print{.academyPagebar{position:static}.academyLobby .heroActions{display:none}}
+
+[data-locate]{scroll-margin-top:64px}.academyPagebar~main a:focus-visible{scroll-margin-top:68px}
+
+.lobbyCard .atlasIcon{display:block;width:38px;height:38px;margin:6px 0}.academyNav .atlasIcon{stroke-width:1.85}
+
+.courseModes{display:flex;flex-wrap:wrap;gap:0 16px}
+</style><style>.publicRelease{padding:.3rem max(12px,calc((100% - 1100px)/2));background:#eaf5f2;color:#194539;font:650 .76rem/1.55 system-ui,sans-serif}@media print{.publicRelease{display:none}}</style></head><body><div class="publicRelease" role="note">公開訓練版 v26.1208.1 · 練習與開卷考核使用虛構資料，不連正式設備</div>
+<a class="skip" href="#content">跳到主要內容</a><header class="academyHeader"><div class="academyInner"><div class="academyBrand"><a class="academyWord" href="/sgut-academy-public/">設備通識<span>學堂</span></a><a class="academyTool" href="/sgut-academy-public/lessons/">白板短課</a><a class="academyTool" href="/sgut-academy-public/tools/">值班工具書</a></div><nav class="academyNav" aria-label="切換課程"><a href="/sgut-academy-public/pbx/" aria-current="page"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>PBX 電話</a><a href="/sgut-academy-public/door/"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 21H2" />
+  <path d="M10 3H7a2 2 0 0 0-2 2v16" />
+  <path d="M14 12h.01" />
+  <path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" />
+  <path d="M22 21h-3" /></svg>中保門禁</a><a href="/sgut-academy-public/nvr/"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97" />
+  <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" />
+  <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" />
+  <path d="M2 21v-4" />
+  <path d="M7 9h.01" /></svg>監控 NVR</a></nav></div><nav class="academyPurpose" aria-label="PBX 電話使用目的"><a href="/sgut-academy-public/pbx/">新人教育訓練</a><a href="/sgut-academy-public/pbx/field/">現場進階</a><a href="/sgut-academy-public/pbx/tools/">熟手查修工具書</a></nav></header><div class="academyPagebar" aria-label="截圖定位資訊" data-default-code="PBX-INDEX" data-default-title="PBX 電話"><div class="academyPagebarInner"><span class="academyPageCode">PBX-INDEX</span><span class="academyPageTitle">PBX 電話</span><span class="academyRevision">v0.9.7</span></div></div>
+<main id="content" tabindex="-1"></main><footer>PBX 課程版 0.9.4｜只使用虛構資料，不連接正式設備。進度僅存在此瀏覽器。</footer>
+<noscript>請開啟 JavaScript，才能使用離線終端及測驗。</noscript>
+<script>
+const A=(()=>{
+const roster={7712:'1,3,1',7714:'1,3,2',7716:'1,4,6'};
+const fresh=()=>({read:false,range:false,candidates:[],log:[],score:0,quiz:null});
+const rows=(ids)=>ids.filter(n=>roster[n]).map(n=>n+'    '+roster[n]).join('\n');
+function run(s,input){
+  const cmd=input.trim().toUpperCase(), m=cmd.match(/^DIDNRC\s*:\s*(77[0-9]{2})(?:\s*&&\s*(77[0-9]{2}))?\s*;$/);
+  let reply='',kind='提示';
+  if(!m){reply='格式不符或超出練習範圍。請使用 77xx 的假分機、半形符號與結尾分號。';kind='告警'}
+  else if(m[2]){
+    if(+m[1]>+m[2]){ reply='範圍起號不得大於迄號。';kind='告警'; }
+    else {
+      const nums=Array.from({length:+m[2]-+m[1]+1},(_,i)=>String(+m[1]+i));
+      reply='分機    機框,板卡,埠位\n'+(rows(nums)||'此範圍沒有列出分機');
+      if(+m[1]<=7710&&+m[2]>=7716){s.range=true;reply+='\n已完成指定區間查詢。請另外查一筆候選空號及題目指定的占用號。'}
+      else reply+='\n任務指定範圍為 7710–7716；這次只記錄、不計指定範圍分。';
+      kind='結果';
+    }
+  } else if(roster[m[1]]){
+    reply=m[1]+'    '+roster[m[1]]+'\n此號已占用，不可當空號。';kind='告警';
+    if(s.range&&m[1]==='7714'&&!s.candidates.includes('occupied'))s.candidates.push('occupied');
+  } else {
+    reply='沒有查到 '+m[1]+' 的分機資料。這只代表模擬台帳未列出，仍需核對預留用途。';kind='結果';
+    if(s.range&&+m[1]>=7710&&+m[1]<=7716&&!s.candidates.includes('free'))s.candidates.push('free');
+  }
+  s.score=(s.range?40:0)+(s.candidates.includes('free')?35:0)+(s.candidates.includes('occupied')?25:0);
+  const entry={time:new Date().toLocaleTimeString('zh-TW'),cmd,reply,kind};
+  s.log.push(entry);if(s.log.length>60)s.log.shift();return entry;
+}
+const questions=[
+ {q:'區間查詢沒有列出 7713，可以直接建立分機嗎？',a:['可以，區間沒列出就一定可用','不行，先單查並核對是否預留','可以，只要號碼格式正確'],ok:1,note:'未列出的只是候選。先單筆查詢，再核對是否預留或另有用途。'},
+ {q:'單查 7714，結果顯示機框、板卡與埠位。你會怎麼做？',a:['當作空號','重複查到答案消失','標為已占用，另找候選'],ok:2,note:'分機已存在。不要把查到的硬體位置當作空號證明。'},
+ {q:'輸入格式錯誤，下一步該怎麼做？',a:['核對半形符號、參數及結尾分號，再做唯讀查詢','直接執行變更','忽略錯誤並結案'],ok:0,note:'先修正查詢格式；不要用變更指令碰運氣。'},
+ {q:'機框、板卡、埠位這組位置，代表什麼？',a:['話機使用者的工號','設備端口的硬體位置，不等於配線架對數','分機是否可撥外線'],ok:1,note:'硬體位置是設備端口；配線架對數是另一份資料。'},
+ {q:'什麼時候可把現場通話標成「已驗收」？',a:['只要查到分機號','看到系統有回應就算','依核定流程實際測通後，記錄結果'],ok:2,note:'有回應、設定正確和通話正常是三件不同的事。'}
+];
+function grade(answers){const picked=questions.map((q,i)=>Number.isInteger(answers[i])?answers[i]:-1);if(picked.some(p=>p<0||p>2))return null;const score=picked.filter((p,i)=>p===questions[i].ok).length*20;return {picked,score,passed:score>=80&&picked[0]===questions[0].ok};}
+return {fresh,run,questions,grade};
+})();
+
+/* 設備通識學堂 PBX curriculum. All case records and terminal responses are synthetic. */
+const PBX=(()=>{
+const lessons=[
+ {id:'map',code:'00',title:'看懂電話怎麼接',intro:'一通電話打不通，先判斷問題可能在哪一段，不急著改設定。',
+  rows:[['話機 → 配線 → 交換機','話機經現場線路與配線架接到交換機的板卡和埠位；機框是放板卡的空間。分機號是邏輯號碼，設備位置和配線架對數要分開記。'],['維護電腦 → OM Terminal → 主機','OM Terminal 是操作工具，不是交換機本身。本教材以傳統 PBX 為示意。不同主機及維護工具的版本、選單與實際配線需查對原廠文件和核准台帳。'],['內線、外線與來電顯示','內線是分機間通話；對外方向另涉及外線與權限。響鈴、雙向語音、能否外撥、對方看到的號碼要分項驗收，不用單一結果代替。'],['三張帳本是不同證據','配線台帳回答線從哪裡到哪裡；PBX 查詢回答哪個埠目前對應哪個分機；MIS 回答其他同仁會查到誰的電話。三者不一致時，以工單與查證結果釐清，不用一張表覆蓋另外兩張。'],['如何縮小影響範圍','只有一桌不通，先確認話機、線材與該桌的配線紀錄；同一區多支同時異常，整理共同配線或板卡的證據；內線正常但外線異常，再分別核對外線方向與授權。這些是排查順序，不是故障結論。'],['新人工作前四件事','確認工單、影響範圍、可操作的權限、帶教或維護窗口。先做唯讀，不確定版本或權限就交接。']],
+  check:['辨認分機、埠位、配線對數是不同欄位','能說出通話路徑和維護路徑的差異']},
+ {id:'wiring',code:'01A',title:'電話接線基礎｜從接線盒追到樓層配線盤',intro:'要追的是哪一對線接到哪裡，不是從分機號碼猜線路。',
+  rows:[['房間端：話機、話機線和接線盒','牆孔或桌邊接線盒是話機接入的地方。門牌、座位代碼和接線盒標籤用來找位置；看起來像網路孔也不代表是乙太網路，更不能假設同外型的所有話機或腳位都相容。'],['水平線：牆孔通往樓層配線盤','同一個座位的接線盒可能有兩個插孔或多對線。依牆孔標籤查樓層盤的欄／端口／線對，記錄兩端，不能只憑線色或標籤尾數對應。配線盤也可能叫 IDF 或樓層配線架，命名以現場為準。'],['樓層盤到機房：跳接、幹線與主配線架','樓層盤的跳線連到幹線線對或本地設備。集中式範例中，幹線到機房 MDF，再由機房跳接到 PBX 板卡的實際埠。有些樓層直接就近接到交換設備或閘道器，並不一定經過 MDF。'],['PBX 端：先證實硬體埠，再查邏輯分機','盤位線對與 PBX 機框／板卡／埠是不同欄。用正式配線台帳把它們對起來，再用核准的唯讀查詢交叉核對分機；例如按分機查埠，再從該埠反查分機。分機號可能改了，實體線不一定動。'],['四個欄位分開抄','範例（全為假資料）：牆孔 J12 → 樓層盤 F2-P07／線對 03 → 機房 MDF M1／線對 24 → PBX 2,3,4 → 分機 7824。這些編碼彼此沒有固定數字規則，跳接變動後台帳也要更新。'],['單點異常先從外到內','先問是否只有此座位，再核對標籤與台帳，查正常對照位置，向授權維護人員確認是否允許做已知良好的相容話機／線材交叉測試。雙向語音與撥入撥出分開驗。牆孔、盤位或線對標記不一致就記錄並升級；不要試插未知插孔、混接資料網路、拆帶電端子或自行改跳線。']],
+  check:['能把牆孔、樓層盤位線對、PBX 埠、分機號分欄記錄','能沿據標籤與台帳確認兩端，而不是按尾數、線色或插孔外觀猜配線','能指出集中式與樓層就近接入兩種可能，知道未經核線不能認定現場圖正確']},
+ {id:'change',code:'02',title:'同一支電話改號',intro:'同一支電話、同一個埠，只換到未使用的新號。這不是移機，也不是分機對調。',
+  rows:[['前置保全','用單號查詢保存原號與原位置，確認 BSP-ID／BSPT 及舊號是否有多個服務；查新號、核對預留用途。案例類型和授權不符就停。'],['新舊號短暫共存','同埠建立新號，查該埠是否同時列出新舊號及可用狀態。多 BSP 提示只代表要核對，不能當驗收。'],['先測新號、再撤舊號','從其他分機打入，測響鈴及雙向語音，需要時加測來電顯示、外撥、轉接。新號若異常，保留舊號；測過才撤已核對的舊 BSP-ID。'],['最後驗收再更新台帳','撤舊後重新查新舊號及位置，實測撥入、撥出及原有必要功能，記錄時間、結果與誰驗收。口頭說「可用」不算完整記錄。']],
+  check:['清楚知道沒有位置參數的 CHDNRC 是刪除，不是查詢','撤舊前與撤舊後的測試不可互相取代']},
+ {id:'swap',code:'03',title:'對調、移機與功能比對',intro:'對調：兩個號碼互換位置。移機：同一號碼換位置。兩者都不能套用單一號碼的基本改號流程。',
+  rows:[['對調：先保全兩端','分別保存兩個原號、原埠、全部 BSP-ID、服務種類及已知依賴。兩個位置和兩個號碼必須交叉確認；兩邊的功能不一定相同。'],['移機：查目標位置','先確認新位置是現場核准的埠、實體線路與服務條件相容，查是否被占用或有其他服務。結果不一致先停，不要把電纜 / MDF 問題當交換機參數問題。'],['主管電話及重要服務','依需要比對服務能力、外撥等級各時段、分析群組、相容設定、功能標記、既有轉接、群組及周邊引用。只留證實的差異，不假設新號會繼承，也不整批盲抄。'],['變更後兩端都要驗收','依工單和既定回復計畫處理。逐端確認號碼與埠位，再實測撥入、撥出、語音、來電顯示及適用功能，最後更新台帳。此課用步驟模擬，不用任何未驗證的對調語法。']],
+  check:['會辨識基本改號、對調、移機的不同影響','能解釋為何必須備妥兩端設定及回復依據']},
+ {id:'fault',code:'04',title:'異常判讀、備份與交接',intro:'異常先定界：單一分機、同板多支、跨板或內外線方向；只記證據，不先宣判故障原因。',
+  rows:[['先問、先查','記時間、症狀及影響範圍。對比同板與其他板的分機、線路或共用資源，查服務狀態、維護與告警紀錄。勿只從燈號就判定板卡壞。'],['遇到 DNR busy','不能只憑 busy 推定一定在通話、一定寫入或一定失敗。先重查號碼與埠位，保留回應；新號異常先保留舊號，不盲目重送變更。'],['碰到維護鎖','案例中的 Error 252 指向維護鎖阻擋；Error 110 要由維護人員核對原上鎖名稱。先查維護／備份窗口、留錯誤和時間，由授權人員接手，不以解鎖或重啟當成新人排障。'],['備份與交接','邏輯備份、備份可讀與整機還原演練是不同驗證。交接至少記錄：工單、時間、原／新號、前後位置、主要輸出、實測、未測項、剩餘風險與接手人。暫不提供抽卡、強制上線或不明機型的改動指令。']],
+  check:['能用已確認的影響範圍撰寫交接','配置看起來正確，不等於實際通話已恢復']}
+];
+const reference=[
+ ['DIDNRC:【號碼】;','依分機查對應；區間用 &&，多個離散值用 &（依命令能力）。'],
+ ['DIDNRS:【號碼】;','查 BSP-ID 與服務相關資料，遇多筆先逐筆核對。'],
+ ['DICDNR:【機框,板卡,埠位】;','按硬體位置反查號碼；等候提示後再輸入下一行。'],
+ ['CHDNRC:【新號】-【BSPT】,【位置】;','同埠新增示例，正式環境須依授權與實際資料。'],
+ ['CHDNRC:【舊號】-【BSPT】;','略去位置是刪除特定舊 BSP-ID，不是查詢。試撥未驗證就不可撤舊。'],
+ ['DIAGCV / DITRFC / DIFACM','重要電話按需核對分析群組與相容值、外撥等級、功能標記。'],
+ ['DIFLME / DICALF','轉接設定按需核對。查無資料只對當次查詢範圍成立。']
+];
+const labs={
+ ren:{
+ title:'同埠改號｜7761 → 7763',brief:'工單要求同話機同埠改號，原號 7761、新候選 7763。舊號與台帳資訊要查，不可先刪。這裡的號碼、埠位與輸出全屬虛構。',
+ steps:[
+ ['查舊號','DIDNRS:7761;','7761-95    2,4,3    USABLE'],
+ ['查候選號','DIDNRC:7763;','未查到該號碼，這只代表候選。'],
+ ['核對預留台帳','reserve','模擬工單允許：7763 未保留，可作本次調整。'],
+ ['在原埠建立新號','CHDNRC:7763-95,2,4,3;','模擬執行完成；請檢查同一位置的兩個 BSP-ID。'],
+ ['反查同一個埠','DICDNR:2,4,3;','7761-95、7763-95；兩者在 2,4,3，皆可用。'],
+ ['試撥新號及必要功能','call-before','模擬：新號可撥入，響鈴、雙向語音及指定來電顯示正常。'],
+ ['撤下舊 BSP-ID','CHDNRC:7761-95;','模擬執行完成；仍需查終態及複測。'],
+ ['再查終態','DICDNR:2,4,3;','2,4,3 僅列 7763-95。'],
+ ['撤舊後複測','call-after','模擬：新號撥入、撥出及指定功能通過；舊號已不呼叫該埠。'],
+ ['留紀錄與交接','handoff','工單記錄完成。正式作業仍須由帶教依工單簽核。']
+ ]},
+ failedTrial:{
+ title:'改號失敗演練｜保留原號再交接',brief:'新號已在模擬原埠建立，但試撥只響鈴、無法雙向通話。請判斷應不應撤舊號，並留存證據。',
+ steps:[
+ ['重查新舊號與共同埠位','status','模擬：新舊 BSP-ID 都可查見，但實際通話不正常。'],
+ ['保留舊號，不撤舊也不強制變更','hold','原號仍可提供服務。模擬工單標為待釐清，不表示完成改號。'],
+ ['保存試撥結果並交接','handoff','已記錄新號響鈴但缺少雙向語音、影響範圍及待驗項。']
+ ]},
+ pair:{
+ title:'對調雙分機｜7781 與 7782',brief:'兩個虛構號碼要互換位置。這是流程練習，不假裝是實機的對調命令。',
+ steps:[
+ ['核對工單、兩端與回復方案','scope','確認是兩號互換，不是移機或改成空號。'],
+ ['保全兩端設定','snapshot','已分別保存兩端位置、BSP-ID、服務、等級、轉接與必要功能。'],
+ ['進行授權的模擬對調','switch','模擬映射調換；仍須先查兩端。'],
+ ['交叉複核兩端映射','compare','7781 → 3,5,2；7782 → 3,5,1。兩端已交換。'],
+ ['在兩端各做撥入、撥出與功能測試','call-both','模擬：兩端撥入、撥出、語音及指定功能通過。'],
+ ['交接與更新台帳','handoff','異動前後與測試結果均有記錄。']
+ ]},
+ incident:{
+ title:'異常分流｜同板多支與 DNR busy',brief:'兩支話機在相近時間異常，其中一支歷史作業留言寫「DNR busy」。請在唯讀查核後做交接判斷。',
+ steps:[
+ ['確認時間、方向與故障影響範圍','scope','模擬：兩支同板分機故障，另一板的對照分機正常。'],
+ ['讀取告警、目前號碼與位置狀態','status','模擬：一支映射符合台帳；另一支仍需維護員核對。查到同板關聯不等於故障已定位。'],
+ ['不重送變更，保留唯讀證據','hold','已保留時間、影響對象及 busy 訊息； 目前不宜拔卡或覆寫。'],
+ ['移交未完成的驗證與維護窗口','handoff','交接紀錄完成，將供電、線路與板卡狀態分列待驗，不標記已修復。']
+ ]}
+};
+const overview=[...lessons.slice(0,1),{id:'read',code:'01',title:'查分機與核對候選空號',intro:'從區間找候選，從單號和預留台帳再次確認。'},...lessons.slice(1)];
+const make=()=>({done:[],cases:{},exam:null});
+function advance(state,key,value){
+ const lab=labs[key]; if(!lab)return null;
+ const rec=state.cases[key]??={step:0,errors:0,log:[]};
+ if(rec.step>=lab.steps.length)return rec;
+ const raw=String(value||'').trim().slice(0,96);if(!raw)return rec;
+ const expected=lab.steps[rec.step][1];const normalized=raw.includes(':')?raw.toUpperCase().replace(/\s+/g,''):raw;
+ const ok=normalized===expected;
+ const match=lab.steps.find(x=>x[1]===normalized);
+ if(ok)rec.step++;else rec.errors++;
+ rec.log.push({what:match?match[0]+(normalized.includes(':')?'｜'+raw:''):raw,ok,reply:ok?lab.steps[rec.step-1][2]:'錯誤或順序不符，狀態未改。先看任務，補完目前步驟再試。'});
+ if(rec.log.length>60)rec.log.shift();return rec;
+}
+const exam=[
+ ['做改號前查不到新號，接下來？',['略過預留查核','單號複核並確認預留用途','先撤舊號'],1,'未列出只是候選，不是核准。'],
+ ['新舊共存後，新號試撥失敗？',['先保留舊號，唯讀確認並排查','直接撤原分機','看見可用就結案'],0,'維持可用的舊號，不用系統回覆取代試撥。'],
+ ['對調完成後需要什麼證據？',['依工單驗兩端位置與通話功能','只查任一端位置','只問一端有沒有響'],0,'變更前後兩端都要核實，功能按需求各驗。'],
+ ['同板兩支同時異常，就一定是板卡壞？',['一定，立即抽卡','不一定；比較跨板、線路、供電與告警','一定是兩支話機都壞'],1,'現象縮小範圍，但不是故障原因。'],
+ ['看到 DNR busy，如何處理？',['盲目重送到成功','判定一定還在通話','保留訊息、先查實際狀態'],2,'忙碌的精確機制要依後續查詢證據。'],
+ ['邏輯備份已執行，能保證整機還原？',['能','不能；需另驗可讀、範圍與還原流程','只要解鎖就能'],1,'有備份結果不等於完成還原演練。'],
+ ['哪筆結案紀錄才完整？',['工單、前後對應、通話結果及未測事項','只寫「已完成」','只留一張無日期截圖'],0,'應能看出誰驗、何時驗、驗了什麼及哪裡尚待處理。'],
+ ['埠位 2,4,3 是什麼？',['配線架對數','員工部門','機框、板卡、埠位'],2,'埠位描述硬體位置，不是配線架對數。']
+];
+function grade(p){if(p.length!==exam.length||p.some(x=>!Number.isInteger(x)||x<0||x>2))return null;const score=Math.round(100*p.filter((x,i)=>x===exam[i][2]).length/exam.length);return {p,score,pass:score>=80&&[0,1,2,4].every(i=>p[i]===exam[i][2])};}
+function complete(s,basic){return lessons.every(x=>s.done.includes(x.id))&&basic?.read&&basic.score===100&&basic.quiz?.passed&&Object.entries(labs).every(([k,v])=>s.cases[k]?.step===v.steps.length)&&s.exam?.pass===true;}
+return {lessons,overview,reference,labs,make,advance,exam,grade,complete};
+})();
+
+/* Standalone PBX work-order game. Fixed fictional fixtures; nothing leaves the browser. */
+const Jobs=(()=>{
+const inventory={
+ '7824':'2,3,4','7825':'2,3,5','7841':'2,7,1','7962':'3,5,2',
+ '7726':'2,8,6','8321':'3,2,1','8323':'3,2,3','8390':'3,3,0','8425':'3,4,5'
+};
+const reservations=new Set(['8322','8399']);
+const cases={
+ install:{code:'W01',title:'新人報到｜話機裝機',request:'新人「林安」到 A-12 座位。請接上話機、確認應用門號與實際硬體位置，並更新 MIS。',people:['林安'],ids:['T0181'],seats:['A-12'],before:['未建檔'],ports:['2,3,4']},
+ swap:{code:'W02',title:'舊人換位｜兩組號碼對換',request:'周明原在 B-04、許如原在 B-09，兩人互換座位但要保留各自原門號。請交換兩個埠上的分機號；不是把兩個人的門號互換。',people:['周明','許如'],ids:['T0182','T0183'],seats:['B-09','B-04'],before:['7841','7962'],ports:['2,7,1','3,5,2']},
+ prefix:{code:'W03',title:'部門變更｜依所屬號段改號',request:'員工「王和」轉到設施組，同座位不換線。舊號 7726；請依部門號段表選一個可用的新號，再完成改號與 MIS 更新。',people:['王和'],ids:['T0184'],seats:['C-07'],before:['7726'],ports:['2,8,6']}
+};
+const stages={install:['查核門號與埠位','裝機與試撥','MIS 更新與結案'],swap:['盤點原有兩端','對換與雙邊試撥','MIS 更新與結案'],prefix:['查部門號段與候選號','改號與複測','MIS 更新與結案']};
+const kinds={install:'A-12：牆孔 J12，MDF 教學標籤 P-07；A-13 是 J13。核准配發分機 7824 已在 PBX 建好，現場待裝話機。',swap:'B-04：原周明，7841；B-09：原許如，7962。工單核准保留兩人原號、對換座位。',prefix:'教學號段表：設施組 83XX、行政組 84XX。83 為歸屬前綴，後兩碼可在符合條件的候選中選擇。'};
+const n=s=>String(s||'').trim(), port=s=>n(s).replace(/\s+/g,'');
+function create(){return {stage:0,seen:{},tests:[],errors:0,logs:[],updated:false,final:[],audited:false};}
+function expected(k,s){
+ if(k==='install')return [['7824','2,3,4']];
+ if(k==='swap')return [['7841','3,5,2'],['7962','2,7,1']];
+ return [[s.newNumber||'', '2,8,6']];
+}
+function points(s){return Math.max(0, (s.stage===5?100:[0,22,55,72,88][s.stage]||0) - s.errors*4);}
+function status(s){const p=points(s);return s.stage===5?(p>=96?'金章':p>=84?'銀章':'銅章'):'進行中';}
+function act(k,s,t,p={}){
+ if(!cases[k]||s.stage===5)return s;
+ const add=(ok,msg)=>{if(!ok)s.errors++;s.logs.push({ok,msg,time:new Date().toISOString()});if(s.logs.length>60)s.logs.shift();return s};
+ const wrong=msg=>add(false,msg), ok=msg=>add(true,msg);
+ if(t==='inspect'&&s.stage===0){s.seen.doc=true;return ok(kinds[k]);}
+ if(t==='command'&&(s.stage===0||(k==='prefix'&&s.stage===1))){
+  const cmd=n(p.value).toUpperCase().replace(/\s+/g,'');
+  const reverse=cmd.match(/^DICDNR:(\d+,\d+,\d+);$/);
+  const query=cmd.match(/^DIDNRC:(\d{4})(?:&&(\d{4}))?;$/);
+  if(s.stage===1&&k==='prefix'){
+   const allowed='CHDNRC:'+s.newNumber+'-95,2,8,6;';
+   if(cmd!==allowed)return wrong('只接受本工單的模擬新增指令，或格式不符。舊號不能先撤。');
+   if(!s.seen.reserve||!s.seen.bspt)return wrong('先完成單筆與預留核對，並確認原 BSPT。');
+   s.stage=2;return ok('模擬同埠建立：7726 與 '+s.newNumber+' 並存。撤舊前先試撥新號。');
+  }
+  if(/^DIDNRS:7726;$/.test(cmd)&&k==='prefix'){s.seen.bspt=true;return ok('7726-95｜2,8,6（本案例的原 BSPT 為 95）。');}
+  if(reverse){
+   const v=reverse[1], found=Object.entries(inventory).find(([_,p])=>p===v);
+   if(!found)return ok('模擬台帳：此埠未找到分機映射。');
+   s.seen['port'+v]=true;return ok(v+' → '+found[0]+'（反查結果）');
+  }
+  if(!query)return wrong('語法不符或超出本關查詢範圍。可用 DIDNRC、DICDNR；號段關另可用 DIDNRS 查原 BSPT。');
+  const [_,a,b]=query;
+  if(b){
+   if(+a>+b)return wrong('起號不能大於迄號。');
+   if(k==='prefix'&&a==='8300'&&b==='8399')s.seen.range=true;
+   const out=Object.keys(inventory).filter(x=>+x>=+a&&+x<=+b).sort();
+   return ok('已建置：'+(out.join('、')||'無')+'。沒列出的只是候選，預留表另查。');
+  }
+  s.seen['no'+a]=true;
+  return ok(inventory[a]?a+' → '+inventory[a]+'（已占用或已配發）':a+' 未查到分機。是否保留，需另查。');
+ }
+ if(t==='reserve'&&k==='prefix'&&s.stage===0){s.seen.reserve=true;return ok('模擬預留表：8322 保留給輪值席；8399 為共用保留。');}
+ if(t==='prepare'&&s.stage===0){
+  if(!s.seen.doc)return wrong('請先讀工單的附件或異動依據。');
+  if(k==='install'||k==='swap'){
+   const ns=k==='install'?['7824']:['7841','7962'];const ps=cases[k].ports;
+   if(!ns.every(x=>s.seen['no'+x])||!ps.every(x=>s.seen['port'+x]))return wrong('要從分機查位置，也要用埠位反查分機；只查一個方向還不夠。');
+   if(p.rows?.length!==ns.length||ns.some((x,i)=>n(p.rows[i]?.number)!==x||port(p.rows[i]?.port)!==ps[i]))return wrong('工單前置核對不一致。請重看原座位、門號及埠位。');
+  }else{
+   const next=n(p.number);
+   if(!/^83\d\d$/.test(next))return wrong('選號前兩碼不符設施組 83 號段。');
+   if(!s.seen.range||!s.seen.no7726||!s.seen['port2,8,6']||!s.seen.bspt||!s.seen['no'+next]||!s.seen.reserve)return wrong('先查舊號/BSPT/原埠、完整 83 號段、候選單號及預留表。');
+   if(inventory[next]||reservations.has(next))return wrong(next+' 已占用或被保留，請改查另一個同前綴號碼。');
+   s.newNumber=next;
+  }
+  s.stage=1;return ok('前置證據吻合，已保存作業前對應。');
+ }
+ if(t==='connect'&&k==='install'&&s.stage===1){
+  if(p.jack!=='J12')return wrong('牆孔與工單不符，未接線。MDF 標籤不能當牆孔編號。');
+  s.stage=2;return ok('已在模擬 A-12／J12 接上話機；下一步驗證門號、撥入與撥出。');
+ }
+ if(t==='exchange'&&k==='swap'&&s.stage===1){
+  if(!p.checked)return wrong('送出前要保存兩端設定，並確認有回復依據。');
+  const ex=expected(k,s);
+  if(p.rows?.length!==2||ex.some(([a,b],i)=>n(p.rows[i]?.number)!==a||port(p.rows[i]?.port)!==b))return wrong('兩端新映射不符保留原號的工單，或將同一埠填給兩端；未執行。');
+  s.stage=2;return ok('已在假交換機對換兩組映射。請兩端分別試撥和核對顯示號碼。');
+ }
+ if(t==='test'&&s.stage===2){
+  const ex=expected(k,s),i=Number(p.index);
+  if(!Number.isInteger(i)||!ex[i]||n(p.number)!==ex[i][0]||port(p.port)!==ex[i][1])return wrong('試撥回報和本工單終態不吻合，請重新核對門號與埠位。');
+  if(!p.inbound||!p.outbound||!p.audio)return wrong('須分別確認撥入、撥出和雙向語音，不可直接勾選結案。');
+  if(!s.tests.includes(i))s.tests.push(i);
+  if(s.tests.length===ex.length){s.stage=k==='prefix'?2.5:3;}
+  return ok('模擬驗收通過：'+cases[k].people[i]+'，門號 '+ex[i][0]+'，埠 '+ex[i][1]+'。');
+ }
+ if(t==='retire'&&k==='prefix'&&s.stage===2.5){
+  if(n(p.value).toUpperCase().replace(/\s+/g,'')!=='CHDNRC:7726-95;')return wrong('指令不符已核對的舊 BSP-ID。未撤下舊號。');
+  s.stage=2.75;return ok('模擬撤下舊號 7726-95；尚需複測新號及原埠。');
+ }
+ if(t==='retest'&&k==='prefix'&&s.stage===2.75){
+  if(n(p.number)!==s.newNumber||port(p.port)!=='2,8,6'||!p.audio||!p.inbound||!p.outbound)return wrong('撤舊後須重新確認門號、埠位、撥入撥出與雙向語音。');
+  s.stage=3;return ok('已撤舊且新號複測正常，可更新 MIS。');
+ }
+ if(t==='saveMIS'&&s.stage===3){
+  const ex=expected(k,s);
+  if(p.rows?.length!==ex.length||ex.some(([a,_],i)=>n(p.rows[i]?.number)!==a||n(p.rows[i]?.seat)!==cases[k].seats[i]))return wrong('MIS 回填與驗收紀錄不符。兩人換位時要更新座位，門號仍跟原使用人。');
+  s.final=p.rows.map((r,i)=>({name:cases[k].people[i],number:n(r.number),seat:n(r.seat)}));s.updated=true;s.stage=4;
+  return ok('模擬 MIS 已儲存。重新查回兩欄資料，核對後才能結案。');
+ }
+ if(t==='audit'&&s.stage===4){s.audited=true;return ok('模擬 MIS 查回：'+s.final.map(r=>r.name+'｜'+r.seat+'｜'+r.number).join('；'));}
+ if(t==='close'&&s.stage===4&&s.audited){s.stage=5;return ok('工單完成：模擬 PBX 與 MIS 一致，已保留驗收紀錄。');}
+ return wrong('還有前置步驟沒有完成，這次沒有改動設備或台帳。');
+}
+return {cases,stages,create,act,points,status};
+})();
+
+/* Open-book assessment with independent PBX, roster and close-out actions. */
+const Checks=(()=>{
+const moveTicket={title:'單人保號換座',people:['安禾'],ids:['T0505'],before:['8724'],seats:['G-01']};
+const cases={
+ rewire:{...moveTicket,code:'C05-A',request:'安禾從 G-01 搬到 G-02，請保留原分機及通話服務。',destination:'G-02',extensionPath:true},
+ relocate:{...moveTicket,code:'C05-B',request:'安禾從 G-01 搬到 G-03，請保留原分機及通話服務。',destination:'G-03',extensionPath:false},
+ allocate:{code:'C04',title:'新人報到｜部門分機配號',request:'教學部的林青已報到，請為模擬座位 F-03 配置該部門的分機，完成後回覆申請人。',people:['林青'],ids:['T0404'],seats:['F-03'],before:['']},
+ read:{code:'C01',title:'代查分機｜回覆行政同仁',request:'行政同仁要確認沐庭的分機 7818 與交換機埠位，請查證後回報。對方沒有申請裝機、改號或換座。',people:['沐庭'],ids:['T0168']},
+ swap:{...Jobs.cases.swap,code:'C02',title:'換座對調｜工單主要聯絡人是許如',request:'許如搬到 B-04，原坐 B-04 的周明改坐 B-09。兩人都要保留原分機。申請窗口是許如；請完成這張異動單並回報。'},
+ prefix:{...Jobs.cases.prefix,code:'C03',title:'部門異動｜依號段改號',request:'王和轉到設施組，留在原座位。舊號 7726；請依新單位的號段完成異動，再回報。'}
+};
+function initial(k){
+ if(k==='read')return [{name:'沐庭',seat:'D-04',number:'7818'}];
+ const c=cases[k],seats=k==='swap'?['B-04','B-09']:c.seats;
+ return c.people.map((name,i)=>({name,seat:seats[i],number:c.before[i]}));
+}
+function make(k){return {pbx:Jobs.create(),directory:initial(k),notes:[],reports:[],writes:0,receipt:null};}
+function tell(s,text,kind='紀錄'){s.notes.push({text,kind});if(s.notes.length>45)s.notes.shift();}
+const strip=v=>String(v??'').trim();
+// C04 fixtures belong only to this offline assessment.
+const allocation={prefix:'86',first:8610,last:8615,occupied:['8610','8613','8615'],reserved:['8611'],jack:'J-F03',port:'P-F07'};
+function allocationAction(s,action,p){
+ const a=allocation,b=s.pbx,seen=b.seen,n=strip(p.number),port=strip(p.port).toUpperCase(),jack=strip(p.jack).toUpperCase();
+ function reject(text){b.errors++;tell(s,text,'告警');}
+ switch(action){
+ case 'approval': seen.approval=true;tell(s,'核准單｜教學部：前綴 '+a.prefix+'，可用區間 '+a.first+'–'+a.last+'。');break;
+ case 'range': seen.range=true;tell(s,'區間清冊｜'+a.first+'–'+a.last+' 已登錄：'+a.occupied.concat(b.newNumber||[]).join('、')+'。');break;
+ case 'reserved': seen.reserved=true;tell(s,'預留清冊｜'+a.reserved.join('、')+'。');break;
+ case 'number':
+  if(!/^\d{4}$/.test(n)||Number(n)<a.first||Number(n)>a.last){reject('門號在本單範圍外。');break;}
+  seen['number-'+n]=true;tell(s,n+(a.occupied.includes(n)||b.newNumber===n?' 已登錄。':' 查無登錄。'));break;
+ case 'wiring': seen.wiring=true;tell(s,'示例配線簿｜F-03 ↔ '+a.jack+' ↔ '+a.port+'。');break;
+ case 'reverse':
+  if(port!==a.port){reject('查無本單埠別名。');break;}
+  seen.reverse=true;tell(s,port+' ↔ '+a.jack+' ↔ F-03。');break;
+ case 'assign':
+  if(b.newNumber){reject('此座位已配置分機。');break;}
+  if(!/^\d{4}$/.test(n)||!n.startsWith(a.prefix)||Number(n)<a.first||Number(n)>a.last){reject('此號碼不在核准部門區間。');break;}
+  if(a.occupied.includes(n)){reject('門號已有使用人。');break;}
+  if(a.reserved.includes(n)){reject('門號已預留。');break;}
+  if(jack!==a.jack||port!==a.port){reject('牆孔與埠的配對不符。');break;}
+  if(!['approval','range','reserved','number-'+n,'wiring','reverse'].every(key=>seen[key])){reject('本次配號缺少查核依據。');break;}
+  b.newNumber=n;tell(s,'已在模擬座位配置 '+n+'。');break;
+ case 'incoming':
+ case 'outgoing': {
+  const incoming=action==='incoming';
+  const destination=incoming?b.newNumber:'8699';
+  if(!b.newNumber||n!==destination){reject('模擬呼叫未接通：端點尚未配置或目的號碼不符。');break;}
+  seen[action]=true;
+  tell(s,incoming?'測試台呼叫 '+n+'：F-03 響鈴並接通。':'F-03 呼叫測試台：8699 接聽，來電顯示 '+b.newNumber+'。');
+  break;
+ }
+ case 'audio':
+  if(!seen.incoming&&!seen.outgoing){reject('沒有已接通的模擬通話。');break;}
+  seen.audio=true;tell(s,'回音測試：座位送出的測試音由測試台收到，回傳測試音由座位收到。');break;
+ }
+ return s;
+}
+function moveAction(c,s,action,p){
+ const b=s.pbx,seen=b.seen,number=c.before[0],origin=c.seats[0];
+ const seat=b.moved?c.destination:origin,port=b.moved?b.port:'SIM-A';
+ const reject=text=>{b.errors++;tell(s,text,'告警');};
+ switch(action){
+ case 'verify':
+  if(strip(p.number)!==number){reject('查無此單的分機。');break;}
+  seen[b.moved?'after':'before']=true;tell(s,number+' ↔ '+port+' ↔ '+seat+'；語音服務 V。');break;
+ case 'survey':
+  seen.survey=true;tell(s,c.destination+(c.extensionPath?' 有已核線的延伸配線通到 SIM-A。新座位沒有獨立交換機埠。':' 無延伸配線到 SIM-A。候選埠 SIM-B 已占用；SIM-C 閒置、支援語音 V；SIM-D 閒置、僅支援服務 W。'));break;
+ case 'snapshot':
+  if(!seen.before||b.moved){reject('查無已核對的移動前狀態。');break;}
+  b.backup={seat:origin,port:'SIM-A',number,service:'V'};
+  tell(s,'原狀憑據：'+origin+' ↔ SIM-A ↔ '+number+'，服務 V。');break;
+ case 'restore':
+  if(!b.moved||!b.backup){reject('沒有可復原的移座異動。');break;}
+  b.moved=false;b.port=b.backup.port;
+  for(const key of ['after','incoming','outgoing','audio'])delete seen[key];
+  tell(s,'已依原狀憑據復原：'+origin+' ↔ SIM-A ↔ '+number+'。');break;
+ case 'patch':
+ case 'transfer': {
+  const target=strip(p.port).toUpperCase();
+  if(b.moved){reject('此單的分機已移座。');break;}
+  if(!seen.survey||!b.backup){reject('配線查證或原狀憑據不足。');break;}
+  if(action==='transfer'&&target==='SIM-B'){reject('目標埠已占用，原配置保留。');break;}
+  if(action==='transfer'&&target==='SIM-D'){reject('目標埠不支援原服務 V。');break;}
+  if(c.extensionPath?action!=='patch':action!=='transfer'||target!=='SIM-C'){reject('該路徑與本單的核線資料不符。');break;}
+  b.moved=true;b.port=c.extensionPath?'SIM-A':'SIM-C';
+  tell(s,c.extensionPath?'延伸配線已切至新座位，PBX 埠與分機均保留。':'原分機與服務 V 已移至相容空埠，舊埠已釋出。');break;
+ }
+ case 'incoming':
+ case 'outgoing': {
+  const incoming=action==='incoming';
+  if(!b.moved||strip(p.number)!==(incoming?number:'8799')){reject('新座位與測試台未接通。');break;}
+  seen[action]=true;tell(s,incoming?number+' 撥入，新座位 '+seat+' 響鈴並接聽。':seat+' 呼叫測試台 8799，顯示原分機 '+number+'。');break;
+ }
+ case 'audio':
+  if(!seen.incoming&&!seen.outgoing){reject('尚無新座位的接通紀錄。');break;}
+  seen.audio=true;tell(s,'測試台與新座位各自收到對端測試音。');break;
+ }
+ return s;
+}
+function editDirectory(k,s,p){
+ const row=s.directory[p.index],seat=strip(p.seat).toUpperCase(),number=strip(p.number);
+ function result(status,message){tell(s,message,status==='rejected'?'告警':'紀錄');return {status,message};}
+ if(!row||s.receipt?.pass||s.receipt?.closed)return result('rejected','資料無法修改。');
+ if(cases[k].destination&&(![cases[k].destination,cases[k].seats[0]].includes(seat)||number!==cases[k].before[0]))return result('rejected','不符合本單的示例座位或原號。');
+ if(k==='allocate'&&(seat!=='F-03'||!['8610','8611','8612','8613','8614','8615'].includes(number)))return result('rejected','本題僅接受示例座位與區間中的門號。');
+ if(!/^[A-Z]-\d\d$/.test(seat)||!/^\d{4}$/.test(number))return result('rejected','座位或分機格式不符。');
+ const oldDescription=row.description??(k==='swap'?row.seat:'');
+ const description=p.description??(k==='swap'?seat:oldDescription);
+ if(seat===row.seat&&number===row.number&&description===oldDescription)return result('unchanged',row.name+' 的資料未變，未寫入。');
+ s.directory[p.index]={...row,seat,number,description};s.writes++;
+ if(s.reports.slice(s.challengeStart||0).at(-1)?.pass===false)s.correcting=true;
+ if(s.checkedRows)delete s.checkedRows[p.index];
+ return result('saved','已儲存 '+row.name+'｜'+seat+'｜'+number+'。');
+}
+function queryDirectory(k,s,p={}){
+ const matches=[];
+ s.directory.forEach((row,i)=>{
+  if(row.number&&row.number.includes(p.number||'')&&cases[k].ids[i].includes(p.owner||'')){
+   matches.push(i);
+   if(s.writes)(s.checkedRows??={})[i]=true;
+  }
+ });
+ return matches;
+}
+function dispatch(k,s,action,p={}){
+ if(!cases[k]||s.receipt?.pass||s.receipt?.closed)return s;
+ if(action==='edit'){editDirectory(k,s,p);return s;}
+ if(action==='readback'){queryDirectory(k,s,p);return s;}
+ if(action==='command'&&k==='read'){
+   const value=strip(p.value).toUpperCase().replace(/\s+/g,'');
+   if(value==='DIDNRC:7818;'){s.pbx.seen.number=true;tell(s,'7818 → 4,2,8（模擬查詢）');}
+   else if(value==='DICDNR:4,2,8;'){s.pbx.seen.hardware=true;tell(s,'4,2,8 → 7818（模擬反查）');}
+   else{s.pbx.errors++;tell(s,'未取得本工單資料。請核對查詢範圍或指令格式。','告警');}
+   return s;
+ }
+ if(action==='report'){
+  if(k==='read'){
+   if(!s.pbx.seen.number||!s.pbx.seen.hardware||strip(p.number)!=='7818'||strip(p.port).replace(/\s+/g,'')!=='4,2,8'){
+     tell(s,'回報退回：查證證據或回覆內容不完整。','申告');
+     s.reports.push({pass:false,score:0,details:['回覆須與門號查詢及埠位反查一致。']});return s;
+   }
+  }else if(cases[k].destination&&!(s.pbx.moved&&['after','incoming','outgoing','audio'].every(key=>s.pbx.seen[key]))){
+   tell(s,'新座位保號與通話證據不足，工單退回。','申告');
+   s.receipt=null;s.reports.push({closed:false,pass:false,score:0,details:['接線、保號或新座位通話尚未驗收。']});return s;
+  }else if(!cases[k].destination&&(k==='allocate'?!['incoming','outgoing','audio'].every(key=>s.pbx.seen[key]):s.pbx.stage<3)){
+    tell(s,'回報退回：作業端尚未完成工單。','申告');
+    s.receipt=null;s.reports.push({pass:false,score:0,details:['先完成 PBX 端異動及實測，不能回報已完成。']});return s;
+  }
+  const target=initial(k);
+  if(cases[k].destination)target[0].seat=cases[k].destination;
+  if(k==='swap'){target[0].seat='B-09';target[1].seat='B-04';}
+  if(k==='prefix'||k==='allocate')target[0].number=s.pbx.newNumber;
+  const details=[];
+  target.forEach((row,i)=>{
+    const got=s.directory[i];
+    if(got?.number!==row.number)details.push('內部同仁查了 '+row.name+'，名冊顯示 '+(got?.number||'無門號')+'，撥號沒找到當事人。');
+    if(got?.seat!==row.seat)details.push('總務依名冊到 '+(got?.seat||'未列座位')+' 找 '+row.name+'，卻不在原位。');
+  });
+  if(k==='read'&&s.writes&&!details.length)details.push('名冊已復原；純查詢工單不應改寫人員資料。');
+  const needsReadback=['swap','allocate','prefix'].includes(k);
+  const missingReadback=needsReadback&&target.some((_,i)=>!s.checkedRows?.[i]);
+  if(missingReadback)details.push('尚未查回最新名冊：'+target.filter((_,i)=>!s.checkedRows?.[i]).map(r=>r.name).join('、')+'。');
+  const actualMismatch=missingReadback||target.some((row,i)=>row.number!==s.directory[i]?.number||row.seat!==s.directory[i]?.seat);
+  if(k==='allocate'||cases[k].destination){
+   const priorFailure=s.reports.slice(s.challengeStart||0).some(r=>!r.pass);
+   const score=Math.max(0,100-s.pbx.errors*4-(priorFailure?12:0)-details.length*12);
+   const closed=!actualMismatch,pass=closed&&score>=80;
+   const report={closed,pass,score,details};
+   s.reports.push(report);s.receipt=report;
+   tell(s,closed?'工單資料核對通過。'+(pass?'考核達標。':'考核未達標。'):'工單退回：名冊與實際通話端點不一致。',closed?'紀錄':'申告');
+   return s;
+  }
+  if(actualMismatch){tell(s,'收到 '+details.length+' 則模擬申告。請看查詢結果，補正後再回報。','申告');}
+  else tell(s,s.reports.slice(s.challengeStart||0).some(r=>!r.pass)?'補正已核對，回報通過；保留首次申告紀錄。':'工單回報通過。');
+  const score=Math.max(0,100-s.pbx.errors*4-(s.reports.slice(s.challengeStart||0).some(r=>!r.pass)?12:0)-details.length*12);
+  const report={pass:!actualMismatch,score,details};s.reports.push(report);s.receipt=report;return s;
+ }
+ if(cases[k].destination)return moveAction(cases[k],s,action,p);
+ if(k==='allocate')return allocationAction(s,action,p);
+ if(k!=='read'&&s.pbx.stage<3){
+  Jobs.act(k,s.pbx,action,p);
+  // Guided mode's final response mentions MIS; assessment exposes only the observed PBX result.
+  const last=s.pbx.logs.at(-1);
+  if(last)tell(s,last.reply||last.msg,last.ok?'紀錄':'告警');
+  if(s.pbx.stage===3){
+    const i=s.pbx.logs.length-1;
+    if(i>=0){const row=s.pbx.logs[i];row.msg=(row.msg||'').replace(/，可更新 MIS/g,'').replace(/；可以更新 MIS/g,'');}
+    if(s.notes.length)s.notes.at(-1).text=s.notes.at(-1).text.replace(/，可更新 MIS/g,'').replace(/；可以更新 MIS/g,'');
+  }
+  return s;
+ }
+ if(k==='read')tell(s,'這張工單需要的是查證與回報。');
+ return s;
+}
+return {cases,make,dispatch,editDirectory,queryDirectory};
+})();
+
+const app=document.querySelector('main'), key='sgut-academy-pbx-01-v1';
+let state=A.fresh(), storageOk=true, lastRoute='';
+try {const saved=localStorage.getItem(key);if(saved)state={...A.fresh(),...JSON.parse(saved)}}catch{storageOk=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{storageOk=false;return false}}
+const tracks=[['01 / PBX','電話系統','從看懂架構、查號、改號，到異常處理與新人驗收。','course'],['02 / ACCESS','中保門禁','從刷卡紀錄，到判斷權限、門位及告警。','door'],['03 / CCTV','監控與 NVR','從現場查找，到錄影回放、匯出與驗檔。','nvr']];
+/* Markup is generated only from authored learning material. */
+const fieldArt={"phone":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"30\" y=\"26\" width=\"96\" height=\"69\" rx=\"9\"/><path d=\"M54 45h55v17H54z M54 74h55 M54 83h36\"/><path class=\"glow\" d=\"M32 30q-14 1-14 13v35q0 12 14 13h8V30z\"/></svg>","jack":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"42\" y=\"20\" width=\"76\" height=\"79\" rx=\"11\"/><path class=\"glow\" d=\"M59 44h42v27H89v9H71v-9H59z\"/><path d=\"M69 50v9 M79 50v9 M89 50v9\"/><circle cx=\"80\" cy=\"34\" r=\"2\"/></svg>","panel":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"23\" y=\"29\" width=\"114\" height=\"57\" rx=\"6\"/><path d=\"M36 42h88 M36 73h88\"/><path d=\"M44 51h12v13H44z M63 51h12v13H63z M82 51h12v13H82z M101 51h12v13h-12z\"/><circle class=\"glow\" cx=\"88\" cy=\"57\" r=\"5\"/></svg>","rack":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"39\" y=\"13\" width=\"82\" height=\"96\" rx=\"7\"/><path d=\"M51 31h57 M51 46h57 M51 61h57 M51 76h57 M51 91h57\"/><path d=\"M56 26v8 M66 42v8 M76 58v8 M86 72v8 M95 87v8\"/><path class=\"glow\" d=\"M97 31c-55 0-40 60-5 60\"/></svg>","terminal":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"24\" y=\"21\" width=\"112\" height=\"71\" rx=\"7\"/><path d=\"M36 38h87 M65 92v12m30-12v12 M56 104h48\"/><path class=\"glow\" d=\"m43 52 12 9-12 9m22 0h27\"/></svg>","ticket":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"43\" y=\"17\" width=\"74\" height=\"90\" rx=\"7\"/><path d=\"M54 42h51 M54 71h51 M54 84h32\"/><path class=\"glow\" d=\"m57 55 6 7 14-13\"/></svg>","cards":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"24\" y=\"27\" width=\"112\" height=\"69\" rx=\"8\"/><circle cx=\"52\" cy=\"52\" r=\"8\"/><path d=\"M38 77q14-20 28 0 M77 47h45 M77 60h45 M77 73h28\"/><path class=\"glow\" d=\"M104 75h18\"/></svg>","scope":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"25\" y=\"24\" width=\"110\" height=\"75\" rx=\"8\"/><path d=\"M38 43h84 M38 81h84 M43 32v58 M79 32v58 M117 32v58\"/><path class=\"glow\" d=\"m35 63 18-1 8-14 11 27 13-23 12 11 28-1\"/></svg>","lock":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><rect x=\"53\" y=\"53\" width=\"54\" height=\"46\" rx=\"8\"/><path d=\"M64 53V40q0-18 16-18t16 18v13\"/><path class=\"glow\" d=\"M80 70v13\"/></svg>","swap":"<svg class=\"fieldSvg\" viewBox=\"0 0 160 120\" aria-hidden=\"true\" focusable=\"false\"><path class=\"gridlines\" d=\"M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90\"/><path d=\"M23 26h31v24H23z M106 68h31v24h-31z M23 68h31v24H23z M106 26h31v24h-31z\"/><path class=\"glow\" d=\"m59 38 42 42m-10-1 10 1-1-10 M59 80l42-42m-10 1 10-1-1 10\"/></svg>"};
+const fieldPicture=(k,label='')=>'<span class="fieldPlate">'+fieldArt[k]+(label?'<span>'+label+'</span>':'')+'</span>';
+const fieldModules={
+ map:{label:'兩條路徑',caption:'通話走線路，維護走管理介面。兩條路徑在交換機交會，但不是一回事。',steps:[
+  ['phone','① 話機','把聲音送進電話線路。','使用端'],
+  ['panel','② 配線','由牆孔與配線架把線對接到交換設備。','實體線路'],
+  ['rack','③ PBX','交換機把分機號與實體埠對應。','交換主機'],
+  ['terminal','④ 維護端','OM Terminal 查詢與維護 PBX；不是通話經過的地方。','另一條路徑']
+ ]},
+ wiring:{label:'跟著一對線走',caption:'點每一站看查什麼、記什麼。這是集中式教學例，不是設備實際線路。',steps:[
+  ['phone','座位話機','先核對座位與話機相容性。外型像網路孔，不代表是網路。','A-12'],
+  ['jack','接線盒','讀牆孔標籤，不拿分機尾數猜孔位。同一個盒子可有不同用途的插孔。','J12'],
+  ['panel','樓層配線盤','以 J12 查水平線兩端，核對盤位與線對。盤端編碼不是分機號。','F2-P07／線對 03'],
+  ['panel','主配線架 MDF','由樓層跳接對到幹線，再對到機房線對。有些樓層會就近接設備，不經 MDF。','M1／線對 24'],
+  ['rack','PBX 實體埠','再從交換機唯讀查埠位與分機。號碼可以改，但線不一定要重接。','2,3,4 ↔ 7824']
+ ],question:['哪一筆才是樓層配線盤的紀錄？',['J12','F2-P07／線對 03','2,3,4'],1,'盤位和線對在樓層盤查；J12 是牆孔，2,3,4 是交換機埠。']},
+ read:{label:'看懂一筆回應',caption:'示例：分機 7824 和硬體位置 2,3,4 分開記。範圍沒列出，只是候選空號。',steps:[
+  ['terminal','先查範圍','用 DIDNRC:7710&&7716; 查到已登錄的號碼。','範圍查詢'],
+  ['ticket','再查單號','再單查一筆候選。查無不等於可用，還要核對是否預留。','候選空號'],
+  ['rack','用埠反查','位置是「機框／板卡／埠」，不是樓層盤線對。','2,3,4']
+ ],question:['範圍查詢沒列出某個號碼，第一個判斷是？',['這是候選，還要單查並核對預留','現在就能配置','代表配線斷了'],0,'先單查，再核對預留。空號沒有通過驗證前不要指派。']},
+ change:{label:'同一個埠，號碼怎麼變',caption:'前後都在 2,4,3。新號沒測通，原號就不撤。',steps:[
+  ['ticket','改號前','查兩個號碼、原埠與預留。保留原有服務的對照資料。','7761 在原埠'],
+  ['rack','並存試撥','同埠建立新號後，實測響鈴、雙向語音及需要的功能。','7761 ＋ 7763'],
+  ['phone','撤後複測','成功才撤舊，然後再查新舊狀態並複測。','只留 7763']
+ ],question:['新號會響，但對方聽不見你，這時該？',['先撤舊號','留住原號，記錄單向語音並交接','只把 MIS 改好就結案'],1,'響鈴不是語音驗收。保留舊號並把症狀記進工單。']},
+ swap:{label:'兩端一起核對',caption:'對調改的是兩個號碼的位置。只完成 B，不代表 A 沒受影響。',steps:[
+  ['phone','交換前','先記兩個人的原號與原埠，還有必要服務與回復資料。','A：7781／P1 · B：7782／P2'],
+  ['swap','交換後','A 的分機移到 P2，B 的分機移到 P1。用兩端反查確認。','A：7781／P2 · B：7782／P1'],
+  ['cards','結案前','各自試撥，核對名冊的人、座位與分機是否與最終狀態一致。','PBX ＋ MIS']
+ ],question:['只驗了 B 端，能結案嗎？',['可以，B 試撥已通','不可，A 也變動，要驗兩端並核對名冊','只回報原本的資料就好'],1,'既然 A、B 都變動，結果不能只驗一端。']},
+ fault:{label:'排錯先畫影響範圍',caption:'同一塊板上多支異常，是線索，不是板卡故障的結論。',steps:[
+  ['phone','單一座位','先問是撥入、撥出還是語音異常，核對標籤與配線紀錄。','只一支'],
+  ['scope','多支集中','比對同板與其他板，記共同現象與告警。不先重啟或換板。','同板／跨板'],
+  ['lock','留證據交接','保全錯誤訊息、時間、範圍、未查項目與接手人。','證據先於處置']
+ ],question:['同板三支同時不通，最合適的第一個動作？',['直接判定卡壞','立刻改分機','記影響範圍，對比其他板與共用線路並查告警'],2,'先把受影響的範圍釐清。不要從燈號或單一現象下結論。']}
+};
+const terminalSpec='<figure class="annotatedTerm"><figcaption>模擬畫面｜按分機查實體位置</figcaption><div class="terminalSample"><code>&lt; DIDNRC:7824;</code><dl><div><dt>分機</dt><dd><mark>7824</mark></dd></div><div><dt>機框，板卡，埠位</dt><dd><mark>2,3,4</mark></dd></div></dl></div><p><strong>怎麼讀：</strong>7824 是使用者撥的號碼；2,3,4 是工程人員在 PBX 上追的硬體。兩者都不能代替樓層配線盤的線對編碼。</p></figure>';
+function fieldLesson(k,print=false){
+ const m=fieldModules[k];if(!m)return '';
+ if(print)return (k==='read'?terminalSpec:'')+'<figure class="fieldPrint"><figcaption>'+m.caption+'</figcaption><ol>'+m.steps.map(([art,t,detail,id])=>'<li>'+fieldPicture(art)+'<strong>'+t+'｜'+id+'</strong><p>'+detail+'</p></li>').join('')+'</ol></figure>';
+ return (k==='read'?terminalSpec:'')+'<figure class="fieldDemo"><figcaption><strong>'+m.label+'</strong><p>'+m.caption+'</p></figcaption><div class="fieldStations" style="--stations:'+m.steps.length+'">'+m.steps.map(([art,title,_,id],i)=>'<button type="button" class="fieldNode" data-field-step="'+i+'" aria-pressed="'+(i===0)+'">'+fieldPicture(art)+'<strong>'+title+'</strong><span>'+id+'</span></button>').join('')+'</div><div class="fieldDetail" aria-live="polite"><strong>'+m.steps[0][1]+'</strong><p>'+m.steps[0][2]+'</p></div>'+(m.question?'<fieldset class="fieldQuestion"><legend>'+m.question[0]+'</legend><div>'+m.question[1].map((v,i)=>'<button type="button" class="btn" data-field-answer="'+i+'" aria-pressed="false">'+v+'</button>').join('')+'</div><p class="fieldFeedback" role="status">選一個答案，就會看到解析。</p></fieldset>':'')+'</figure>';
+}
+function fieldClick(e){
+ const b=e.target.closest?.('[data-field-step],[data-field-answer]');
+ const r=route(),m=fieldModules[r.startsWith('lesson-')?r.slice(7):r];if(!m||!b)return false;
+ if(b.hasAttribute('data-field-step')){
+  const i=Number(b.dataset.fieldStep),detail=b.closest('figure').querySelector('.fieldDetail');
+  for(const el of b.parentElement.children)el.setAttribute('aria-pressed',String(el===b));
+  detail.querySelector('strong').textContent=m.steps[i][1];detail.querySelector('p').textContent=m.steps[i][2];
+ }else{
+  const p=b.closest('fieldset').querySelector('.fieldFeedback'),ok=m.question[2]===Number(b.dataset.fieldAnswer);
+  for(const el of b.parentElement.children)el.setAttribute('aria-pressed',String(el===b));
+  p.dataset.result=ok?'yes':'no';p.textContent=(ok?'判斷正確。':'再試一次。')+m.question[3];
+ }
+ return true;
+}
+const jobArt={rewire:'jack',relocate:'panel',allocate:'jack',install:'jack',swap:'swap',prefix:'rack',read:'terminal'};
+const lessonsArt={map:'phone',wiring:'panel',read:'terminal',change:'rack',swap:'swap',fault:'scope'};
+function workTicket(k,c,s){
+ return '<figure class="workTicket">'+fieldPicture(jobArt[k]||'ticket')+'<figcaption><span class="tag">模擬・'+c.code+'</span><h2>'+c.title+'</h2><p>'+c.request+'</p>'+(s?'<div class="jobBadges"><strong>'+Jobs.points(s)+' / 100</strong> <span>'+Jobs.status(s)+'</span> <span>錯誤 '+s.errors+' 次</span></div>':'')+'</figcaption></figure>';
+}
+function jobPanelViz(s){
+ const i=s.stage===0?0:s.stage<3?1:s.stage<5?2:3;
+ return '<div class="activityStrip" aria-label="練習階段">'+[['ticket','核對工單'],['phone','配置與試機'],['cards','名冊核對'],['scope','結案']].map(([art,label],x)=>'<div'+(x===i?' aria-current="step"':'')+'>'+fieldArt[art]+'<span>'+label+'</span></div>').join('')+'</div>';
+}
+
+/* PBX screens use the same navigation and browser-only progress as the initial chapter. */
+const fullKey='sgut-academy-pbx-full-v1';
+let full=PBX.make();
+try{const raw=JSON.parse(localStorage.getItem(fullKey));if(raw&&Array.isArray(raw.done)&&raw.cases)full=raw}catch{}
+function persistPBX(){try{localStorage.setItem(fullKey,JSON.stringify(full))}catch{storageOk=false}}
+const ph=(href,label,primary=false)=>'<a class="btn'+(primary?' primary':'')+'" href="#'+href+'">'+label+'</a>';
+function pbxFrame(active){
+ const chapters=[['course','教材總覽'],['lesson-map','系統架構'],['lesson-wiring','接線基礎'],['read','唯讀查詢'],['lesson-change','同埠改號'],['lesson-swap','對調與移機'],['lesson-fault','異常交接'],['manual','完整手冊']];
+ const r=route(),group=r.startsWith('check')||r==='final'?'checks':r.startsWith('job')||r.startsWith('practice-')||r==='lab'?'jobs':r==='progress'?'progress':'course';
+ const key=chapters.some(([x])=>x===r)?r:chapters.some(([x])=>x==='lesson-'+active)?'lesson-'+active:'course';
+ const tabs=[['course','教材'],['jobs','練習'],['checks','考核'],['progress','進度']];
+ const current=chapters.find(([x])=>x===key)[1];
+ const drawer=group==='course'?'<details class="chapterMenu"><summary><span>章節</span> '+current+'</summary><ol>'+chapters.map(([id,t])=>'<li><a href="#'+id+'"'+(id===key?' aria-current="page"':'')+'>'+t+'</a></li>').join('')+'</ol></details>':'';
+ return '<div class="pbxCourseBar"><nav class="pbxTabs" aria-label="PBX 課程導覽">'+tabs.map(([id,t])=>'<a href="#'+id+'"'+(id===group?' aria-current="page"':'')+'>'+t+'</a>').join('')+'</nav>'+drawer+'</div>';
+}
+function moduleTile(art,content){return '<article class="card moduleTile">'+fieldPicture(art)+'<div class="moduleCopy">'+content+'</div></article>';}
+function lbody(l,print=false){
+ return '<p>'+l.intro+'</p>'+fieldLesson(l.id,print)+'<'+(print?'div':'details')+' class="fieldReference">'+(print?'':'<summary>展開作業細節</summary>')+'<dl class="manualRows">'+l.rows.map(([label,detail])=>'<dt>'+label+'</dt><dd>'+detail+'</dd>').join('')+'</dl></'+(print?'div':'details')+'><h3>學完能做到</h3><ul>'+l.check.map(z=>'<li>'+z+'</li>').join('')+'</ul>';
+}
+function labRows(lab,rec,which){
+ const finished=rec.step>=lab.steps.length;
+ const hasCommands=lab.steps.some(it=>it[1].includes(':'));
+ const commands=lab.steps.filter(it=>it[1].includes(':'));
+ const next=lab.steps[rec.step]?.[0];
+ const grade=Math.round(100*rec.step/lab.steps.length);
+ const controls=lab.steps.filter(it=>!it[1].includes(':'));
+ return '<div class="summary" id="pbx-lab-state" role="status">'+(finished?'實作完成｜':'實作進度｜')+rec.step+'/'+lab.steps.length+' 步 · '+grade+'/100 · '+rec.errors+' 次錯誤'+(next?'｜現在：'+next:'')+'</div>'+
+ '<div class="term" id="pbx-lab-log" tabindex="0" aria-label="模擬紀錄">'+(rec.log.length?rec.log.map(i=>'<div class="entry"><strong class="'+(i.ok?'':'alert')+'">'+(i.ok?'結果':'告警')+'</strong><pre>'+clip(i.what)+'\n'+clip(i.reply)+'</pre></div>').join(''):'尚無模擬操作。選擇第一個步驟或輸入查詢。')+'</div>'+
+ (hasCommands&&!finished?'<form class="cli" id="pbxCommand" data-case="'+which+'"><input id="advancedCommand" name="command" type="text" aria-label="輸入離線改號指令" maxlength="96" spellcheck="false" autocapitalize="characters" autocomplete="off" required><button class="btn primary">執行模擬</button></form><details><summary>看本案例的指令範例</summary><ul>'+commands.map(z=>'<li>'+z[0]+'：<code>'+clip(z[1])+'</code></li>').join('')+'</ul></details>':'')+
+ (!finished?'<div class="steps pbxActions">'+controls.map(z=>'<button type="button" class="btn" data-lab="'+which+'" data-action="'+z[1]+'">'+z[0]+'</button>').join('')+'</div>':'')+
+ '<div class="steps"><button type="button" class="btn" data-reset-case="'+which+'">重做這個案例</button>'+ph('final','綜合驗收')+'</div>';
+}
+function examBody(){
+ if(full.exam) return '<div class="summary" role="status">筆試 '+full.exam.score+'/100｜'+(full.exam.pass?'通過':'待重練')+'</div><ol>'+PBX.exam.map((q,i)=>'<li><strong>'+(full.exam.p[i]===q[2]?'答對':'答錯')+'：'+q[0]+'</strong><br>你選了：'+q[1][full.exam.p[i]]+'<br>'+q[3]+'</li>').join('')+'</ol><button type="button" class="btn" id="examRetry">重做綜合筆試</button>';
+ return '<form id="pbxExam">'+PBX.exam.map((q,i)=>'<fieldset><legend>'+(i+1)+'．'+q[0]+([0,1,2,4].includes(i)?'（關鍵題）':'')+'</legend>'+q[1].map((z,j)=>'<label class="choice"><input type="radio" name="pbxq'+i+'" value="'+j+'" required>'+z+'</label>').join('')+'</fieldset>').join('')+'<button class="btn primary">交卷並看總評</button></form>';
+}
+function progressPanel(){
+ const lines=[...PBX.lessons.map(x=>[x.title,full.done.includes(x.id),'lesson-'+x.id]),['唯讀查詢：教材、實作、測驗',state.read&&state.score===100&&state.quiz?.passed,'read'],...Object.entries(PBX.labs).map(([k,v])=>[v.title,full.cases[k]?.step===v.steps.length,'practice-'+k]),['綜合筆試',full.exam?.pass,'final']];
+ return '<ul class="pbxProgress">'+lines.map(([t,ok,r])=>'<li><strong>'+(ok?'已完成':'待完成')+'</strong><a href="#'+r+'">'+t+'</a></li>').join('')+'</ul>';
+}
+const pbxQuickCases=[
+ ['C01','只代查，不異動','read','先核對申請人要查的是哪一支。比對分機、交換機埠位與工單對象；回報查到的證據，不改系統或名冊。'],
+ ['C04','新人裝機・部門配號','allocate','以核准部門號段為準。查區間、單查候選並核對預留；牆孔與埠位需雙向對上。號碼沒列出，只是候選。'],
+ ['C05-A','單人換座・原埠延伸','rewire','只有核線確定可沿用原埠，才選延伸配線。門號與交換機埠不變，但須在新座位重新試撥、更新位置紀錄。'],
+ ['C05-B','單人換座・移到新埠','relocate','查不到確定的原埠延伸路徑，就先驗證候選埠的空閒與服務相容。保留原狀憑據；新座位未驗通不能結案。'],
+ ['C02','兩人換座・兩端對調','swap','分別核對兩個人、原分機與原埠；以 A／B 分開留證。兩端都要試撥、查回名冊，只有一端成功不算完成。'],
+ ['C03','同座位・部門異動','prefix','這是改號，不是換座。保留原服務依據，核對核准新號段；新號驗收未通，不先撤原號。']
+];
+function pbxQuickReference(){
+ return '<section class="pbxQuick" aria-labelledby="pbxQuickTitle"><h3 id="pbxQuickTitle">值班快查｜先判斷是哪一種工單</h3><p>案例與號碼一律是離線教學示例，不可照填到正式設備。</p><ul class="pbxQuickCases">'+pbxQuickCases.map(([code,title,key,body])=>'<li><strong>'+title+'</strong><p>'+body+'</p><a class="noPrint" href="#check-'+key+'">開啟 '+code+' 工單</a></li>').join('')+'</ul><h4>共用結案關卡：先存，再查回</h4><ol class="pbxQuickClose"><li>在影響端點驗證來電、去電與雙向語音；遇到拒絕回應、資料不符或單向不通就停，按核准流程交接。</li><li>更新模擬 MIS 後，重新搜尋工號或分機，核對最後存檔。座位與埠位另比對教學工單位置台帳。</li><li>回報已驗項、未驗項與下一位接手人；通話未驗或名冊未查回，不能用「指令成功」當結案。</li></ol></section>';
+}
+function fullScreen(r){
+ if(r==='course')return pbxFrame(r)+'<section class="panel pbxCover showcase"><div><span class="tag">PBX 實習工作台</span><h2>電話一響，你知道下一步。</h2><p>先用圖看懂線路與指令，再在虛構工單裡試做。考核時可翻手冊，但由你決定查什麼、做什麼。</p><div class="steps">'+ph('lesson-wiring','開始看接線圖',true)+ph('manual','值班快查')+'</div></div>'+fieldPicture('phone','話機・線路・交換機')+'</section><h2>挑一個工作主題</h2><div class="grid pbxCards">'+PBX.overview.map(x=>moduleTile(lessonsArt[x.id],'<span class="tag">PBX '+x.code+'</span><h3>'+x.title+'</h3><p>'+x.intro+'</p>'+ph(x.id==='read'?'read':'lesson-'+x.id,'進入本章'))).join('')+'</div>';
+ if(r==='manual')return pbxFrame('')+'<article class="panel pbxManual"><h2>PBX 新人工作手冊</h2><p>設備通識學堂｜學習與受監督實作，不作正式操作授權。</p><div class="steps noPrint"><button type="button" class="btn primary" id="printPbx">列印／另存 PDF</button>'+ph('course','返回課程')+'</div>'+pbxQuickReference()+PBX.overview.map(l=>'<section><h3>PBX '+l.code+'｜'+l.title+'</h3>'+(l.id==='read'?fieldLesson('read',true)+'<p>先查號碼區間、找未列出的候選，再查單號及預留用途。占用、權責不清、使用中或資料不一致就停，勿更動。查埠位可反查分機；命令完成不等於已測通。</p>':lbody(l,true))+'</section>').join('')+'<section><h3>開卷工單的 MIS 分機名冊</h3><p>開啟橘色 MISMENU 捷徑，選「總務 GA」與「分機維護」。可依分機或工號查詢，選取一列後修改，或新增一筆。確認才寫入；取消會捨棄草稿。用原查詢欄重新查回可核對結果。座位與硬體在教學工單的位置台帳核對。分機表匯出及刪除未模擬。</p></section><section><h3>指令速查與適用邊界</h3><dl class="manualRows">'+PBX.reference.map(x=>'<dt><code>'+clip(x[0])+'</code></dt><dd>'+x[1]+'</dd>').join('')+'</dl></section><section><h3>空白驗收與交接紀錄</h3><p>工單：________　作業人員：________　驗收：________　時間：________</p><p>前／後號碼與硬體位置：____________________________</p><p>測試結果（撥入／撥出／雙向語音／來電顯示／必要功能）：________________</p><p>未測項、剩餘風險、回復與接手：________________________________</p></section><section><h3>來源與限制</h3><p>依既有PBX 工作案例及 SOPHO iS3000 SSW 810 OM Commands Manual（Issue 0001）參照整理。回應為教學改寫，現場全部參數、資產拓撲、罕見訴求與機型差異另由授權人員核對。</p></section></article>';
+ if(r.startsWith('lesson-')){
+  const id=r.slice(7),l=PBX.lessons.find(x=>x.id===id);
+  if(!l)return null;
+  const next={map:['lesson-wiring','進入電話接線基礎'],wiring:['read','進入唯讀查詢'],change:['practice-ren','進入改號實作'],swap:['practice-pair','進入對調實作'],fault:['practice-incident','進入異常實作']}[id];
+  return pbxFrame(id)+'<section class="panel"><span class="tag">PBX '+l.code+'</span><h2>'+l.title+'</h2>'+lbody(l)+'<div class="steps"><button type="button" class="btn primary" data-pbx-read="'+id+'"'+(full.done.includes(id)?' disabled':'')+'>'+(full.done.includes(id)?'教材已完成':'標記已讀')+'</button>'+ph(next[0],next[1])+(id==='change'?ph('practice-failedTrial','練習試撥失敗時怎麼做'):'')+'</div></section>';
+ }
+ if(['map','change','swap','fault'].includes(r))return fullScreen('lesson-'+r);
+ if(r.startsWith('practice-')){
+  const k=r.slice(9),lab=PBX.labs[k];if(!lab)return null;const rec=full.cases[k]||{step:0,errors:0,log:[]};
+  return pbxFrame({ren:'change',failedTrial:'change',pair:'swap',incident:'fault'}[k])+'<section class="panel"><span class="tag">離線模擬｜虛構資料</span><h2>'+lab.title+'</h2><p>'+lab.brief+'</p>'+fieldPicture(({ren:'rack',failedTrial:'scope',pair:'swap',incident:'ticket'})[k]) +labRows(lab,rec,k)+'</section>';
+ }
+ if(r==='final')return pbxFrame(r)+'<section class="panel"><span class="tag">PBX 綜合驗收</span><h2>新人實作與筆試</h2><p class="note">'+(PBX.complete(full,state)?'PBX 線上練習已全部通過。正式上機仍須由帶教人員依公司流程驗收。':'需完成章節閱讀、唯讀實作與章末測驗、四個離線案例，以及下方綜合筆試。正式上機須另由帶教驗收。')+'</p>'+progressPanel()+'<h3>綜合筆試</h3><p>80 分及格，標記「關鍵題」的題目必須全對。允許複習及重做。</p>'+examBody()+'</section>';
+ return null;
+}
+function pbxClick(e){
+ const b=e.target.closest?.('button');if(!b)return;
+ if(b.dataset.pbxRead){if(!full.done.includes(b.dataset.pbxRead))full.done.push(b.dataset.pbxRead);persistPBX();redraw();app.focus();}
+ else if(b.dataset.lab){PBX.advance(full,b.dataset.lab,b.dataset.action);persistPBX();redraw();document.querySelector('#pbx-lab-state')?.setAttribute('tabindex','-1');document.querySelector('#pbx-lab-state')?.focus();}
+ else if(b.dataset.resetCase){if(confirm('重置這個案例的紀錄與分數？其他案例不受影響。')){delete full.cases[b.dataset.resetCase];persistPBX();redraw();app.focus();}}
+ else if(b.id==='examRetry'){full.exam=null;persistPBX();redraw();app.querySelector('input')?.focus();}
+ else if(b.id==='printPbx')window.print();
+}
+function pbxSubmit(e){
+ if(e.target.id==='pbxCommand'){e.preventDefault();const input=document.querySelector('#advancedCommand');PBX.advance(full,e.target.dataset.case,input.value);persistPBX();redraw();document.querySelector('#advancedCommand')?.focus();const log=document.querySelector('#pbx-lab-log');if(log)log.scrollTop=log.scrollHeight;}
+ else if(e.target.id==='pbxExam'){e.preventDefault();const d=new FormData(e.target);const result=PBX.grade(PBX.exam.map((_,i)=>d.has('pbxq'+i)?Number(d.get('pbxq'+i)):-1));if(result){full.exam=result;persistPBX();redraw();app.focus();}}
+}
+
+
+/* Markup and keyboard-accessible controls for the work-order game. */
+const jobsStore='sgut-academy-work-orders-v1';
+let jobBook={};let jobFocus=null;
+try{const j=JSON.parse(localStorage.getItem(jobsStore));if(j&&typeof j==='object'&&!Array.isArray(j))jobBook=j}catch{}
+function jobCurrent(k){return jobBook[k]||Jobs.create();}
+const jinput=(name,value='',label='',format='')=>'<label>'+label+'<input name="'+name+'" value="'+clip(String(value))+'" '+(format==='number'?'inputmode="numeric" maxlength="4" pattern="[0-9]{4}"':'maxlength="30"')+' autocomplete="off" required></label>';
+const jcheck=(n,l)=>'<label class="choice"><input type="checkbox" name="'+n+'">'+l+'</label>';
+const jchecks=()=>jcheck('inbound','確認撥入與響鈴')+jcheck('outbound','確認撥出')+jcheck('audio','確認雙向語音');
+const jform=(type,body,button)=>'<form class="jobForm" data-job-form="'+type+'">'+body+'<button class="btn primary">'+button+'</button></form>';
+const jobButton=(t,l)=>'<button type="button" class="btn" data-job-action="'+t+'">'+l+'</button>';
+const jobTip=(s)=>'<details class="jobTip"><summary>需要提示？</summary><p>'+s+'</p></details>';
+const jobHeader=(k,s,c)=>{
+ const active=s.stage===0?0:s.stage<3?1:2; const count=s.stage===5?3:active;
+ return workTicket(k,c,s)+jobPanelViz(s)+'<ol class="jobSteps">'+Jobs.stages[k].map((x,i)=>'<li'+(s.stage<5&&active===i?' aria-current="step"':'')+'><b>'+((s.stage===5||i<active)?'✓':i+1)+'</b> '+x+'</li>').join('')+ '</ol><div class="jobProgress"><progress value="'+count+'" max="3" aria-label="本張工單完成階段"></progress><span>'+count+' / 3 階段完成</span></div>';
+};
+const jobPeople=(c)=>c.people.map((person,i)=>'<li>'+person+'｜'+(c.before[i]==='未建檔'?'原門號未建檔':'原門號 '+c.before[i])+'｜本單目標座位 '+c.seats[i]+'</li>').join('');
+function jobCommand(){return jform('command','<label>模擬終端<input type="text" name="value" aria-label="PBX 模擬指令" maxlength="65" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>','執行指令');}
+function jobTests(c,s,type){
+ return c.people.map((p,i)=>{
+   if(type==='test'&&s.tests.includes(i))return '<p class="note">✓ '+p+' 已通過本階段試撥</p>';
+   return jform(type,'<fieldset><legend>'+p+'｜座位 '+c.seats[i]+'</legend><input type="hidden" name="index" value="'+i+'">'+jinput('number','','試撥確認門號','number')+jinput('port','','查回機框,板卡,埠位')+jchecks()+'</fieldset>',type==='retest'?'登記撤舊後複測':'登記本橋試撥'.replace('本橋','此端'));
+ }).join('');
+}
+function jobFields(c,stage){
+ return c.people.map((p,i)=>'<fieldset><legend>'+p+(stage==='mis'?'｜假工號 '+c.ids[i]:'')+'</legend>'+jinput('num'+i,'',stage==='pre'?'作業前門號':'最終電話門號','number')+jinput('pos'+i,'',stage==='mis'?'最終座位':'機框,板卡,埠位')+'</fieldset>').join('');
+}
+function jobTask(k,s,c){
+ if(s.stage===0){
+  const tips={
+   install:'先點「查看工單附件」找配發號碼與牆孔。輸入 <code>DIDNRC:四位分機;</code> 查出機框、板卡、埠位，再以 <code>DICDNR:機框,板卡,埠位;</code> 反查。',
+   swap:'把兩人的原號各查一次：<code>DIDNRC:四位分機;</code>。再對兩個查得的硬體位置各執行 <code>DICDNR:機框,板卡,埠位;</code>。',
+   prefix:'查部門附件、用 <code>DIDNRC:舊號;</code> 與 <code>DIDNRS:舊號;</code> 記原設定，再用 <code>DICDNR:機框,板卡,埠位;</code> 反查。查 <code>DIDNRC:XX00&amp;&amp;XX99;</code>，把 XX 換成單位號段；單查候選號並核對預留。'
+  };
+  return '<h3>先找證據，再送核對</h3><ul>'+jobPeople(c)+'</ul><div class="steps">'+jobButton('inspect','查看工單附件')+(k==='prefix'?jobButton('reserve','查看預留號碼表'):'')+'</div>'+jobCommand()+jobTip(tips[k])+jform('prepare',k==='prefix'?jinput('number','','選擇已查證的部門新門號','number'):jobFields(c,'pre'),'送出前置核對');
+ }
+ if(s.stage===1&&k==='install')return '<h3>模擬裝機</h3><p>到 A-12 裝機。請依手上附件核對牆孔，不要拿 MDF 標籤當牆孔編號。</p>'+jform('connect','<label>選擇牆孔<select aria-label="選擇牆孔" name="jack" required><option value="">請選擇</option><option>J12</option><option>J13</option><option>P-07</option></select></label>','模擬接上話機');
+ if(s.stage===1&&k==='swap')return '<h3>送出交換後的兩組映射</h3><p>交換的是兩個座位的 PBX 分機配置。姓名對應的門號不變，兩個硬體位置要交換；此處不冒充正式對調指令。</p>'+jform('exchange',jobFields(c,'new')+jcheck('confirmed','已保存兩端原設定與回復依據'),'執行模擬對換');
+ if(s.stage===1&&k==='prefix')return '<h3>同一個埠新增門號</h3><p>候選新號 '+clip(s.newNumber)+' 已核對。保持舊號共存，先新增再試撥。</p>'+jobCommand()+jobTip('本關格式：<code>CHDNRC:新號-BSPT,機框,板卡,埠位;</code>。資料以先前查詢結果為準。');
+ if(s.stage===2)return '<h3>逐端登記模擬試撥</h3><p>把前面的核對與映射結果當作驗收依據。對換必須驗兩端；只勾一端不開放 MIS。</p>'+jobTests(c,s,'test');
+ if(s.stage===2.5)return '<h3>試撥正常，撤下舊 BSP-ID</h3>'+jform('retire','<label>撤舊指令<input name="value" aria-label="撤舊指令" autocomplete="off" maxlength="65" required></label>','執行模擬撤舊')+jobTip('這裡只撤該筆舊 BSP-ID。已查出的舊號及服務型別組成 <code>CHDNRC:舊號-BSPT;</code>。');
+ if(s.stage===2.75)return '<h3>撤下舊號後，再試一次新號</h3>'+jobTests(c,s,'retest');
+ if(s.stage===3)return '<span class="tag">MIS 示意畫面｜非正式系統</span><h3>輸入與更新最終電話門號</h3><p>這是訓練用假名冊。對照假工號、正式驗收結果與目標座位。電話門號欄只輸入最後確認的四位分機。</p>'+jform('saveMIS',jobFields(c,'mis'),'儲存模擬 MIS');
+ if(s.stage===4)return '<span class="tag">MIS 示意畫面｜非正式系統</span><h3>查回剛更新的資料</h3><p>儲存不等於結案。請重新查回 MIS 資料，確認人、座位、門號一致。</p><div class="steps">'+jobButton('audit','重新查回 MIS')+(s.audited?jobButton('close','核對一致，結案'):'')+'</div>';
+ return '<h3>✓ 工單已結案</h3><p>已查回 MIS、核對與模擬 PBX 一致。這不代表正式現場已驗收。</p><ul>'+s.final.map(x=>'<li>'+clip(x.name)+'｜'+clip(x.seat)+'｜'+clip(x.number)+'</li>').join('')+'</ul><div class="steps">'+ph('jobs','回工單大廳',true)+jobButton('reset','重新闖關')+'</div>';
+}
+function jobsScreen(r){
+ if(r==='jobs')return pbxFrame('jobs')+'<section class="panel jobLobby"><span class="tag">PBX 實習班｜任務模式</span><h2>今天輪到你接單</h2><p>讀工單、拿證據、動手操作、完成 MIS。每關 100 分；錯一步扣 4 分，可以重玩。分數不會上傳，三關可依手邊工作自由選。</p>'+ph('checks','進入開卷考核',true)+'</section><div class="grid pbxCards">'+Object.entries(Jobs.cases).map(([k,c])=>{const s=jobCurrent(k);return moduleTile(jobArt[k],'<span class="tag">'+c.code+' ／ '+Jobs.status(s)+'</span><h3>'+c.title+'</h3><p>'+c.request+'</p>'+ph('job-'+k,s.stage===5?'查看結案紀錄':jobBook[k]?'繼續工單':'接這張工單',true))}).join('')+'</div>';
+ const k=r.startsWith('job-')?r.slice(4):'';const c=Jobs.cases[k];if(!c)return null;const s=jobCurrent(k), logs=s.logs;
+ const back=ph('jobs','回工單大廳');
+ const feedback=!logs.length?'尚無操作。':logs.at(-1).msg;
+ return pbxFrame('jobs')+back+jobHeader(k,s,c)+'<div class="jobGrid"><section class="panel">'+jobTask(k,s,c)+'</section><aside class="panel jobEvidence"><h3>操作與稽核紀錄</h3><div id="jobNotice" class="summary '+(logs.length&&!logs.at(-1).ok?'jobWarning':'')+'" role="status" tabindex="-1">'+clip(feedback)+'</div><ol aria-label="最近操作">'+logs.slice().reverse().map(i=>'<li><time>'+clip(i.time.slice(11,16))+' UTC</time><span>'+ (i.ok?'紀錄':'告警')+'</span> '+clip(i.msg)+'</li>').join('')+'</ol>'+(s.stage<5?jobButton('reset','重置本關'):'')+'</aside></div>';
+}
+function jobProcess(k,type,data,form){
+ const prev=jobCurrent(k),before=prev.stage;
+ if(type==='reset'){if(!confirm('清除這張工單的進度和紀錄？'))return;delete jobBook[k];}
+ else jobBook[k]=Jobs.act(k,prev,type,data);
+ try{localStorage.setItem(jobsStore,JSON.stringify(jobBook));}catch{storageOk=false;}
+ redraw();
+ if(type==='command'&&jobCurrent(k).stage===before){document.querySelector('[aria-label="PBX 模擬指令"]')?.focus();}
+ else document.querySelector('#jobNotice')?.focus({preventScroll:true});
+ if(form&&jobCurrent(k).stage===before&&type!=='command'){
+  const f=document.querySelector('form[data-job-form="'+type+'"]');
+  for(const old of form.elements){const x=f?.elements.namedItem(old.name);if(!x||old.type==='hidden')continue; if(old.type==='checkbox')x.checked=old.checked;else if('value' in x)x.value=old.value;}
+ }
+}
+function jobsClick(e){const k=route().slice(4),b=e.target.closest?.('[data-job-action]');if(!b||!route().startsWith('job-')||!Jobs.cases[k])return;jobProcess(k,b.dataset.jobAction,{});}
+function jobsSubmit(e){
+ const k=route().slice(4),t=e.target.dataset?.jobForm,c=Jobs.cases[k];if(!t||!route().startsWith('job-')||!c)return;e.preventDefault();
+ const d=new FormData(e.target);
+ const p={value:d.get('value'),number:d.get('number'),port:d.get('port'),jack:d.get('jack'),index:d.get('index'),checked:d.has('confirmed'),inbound:d.has('inbound'),outbound:d.has('outbound'),audio:d.has('audio'),rows:c.people.map((_,i)=>({number:d.get('num'+i),port:d.get('pos'+i),seat:d.get('pos'+i)}))};
+ jobProcess(k,t,p,e.target);
+}
+
+
+// Transient workstation controls; only confirmed teaching rows enter the case book.
+let misDesk=null;
+const misTools=[
+ ['sheet','分機表','M3 3h18v18H3z M3 9h18 M9 9v12 M3 15h18'],
+ ['add','新增','M3 18l2-6L15 2l4 4L9 16z M15 16h8 M19 12v8'],
+ ['modify','修改','M4 20l2-7L16 3l5 5L11 18z M14 5l5 5'],
+ ['delete','刪除','M4 6h16 M9 3h6 M6 7l1 14h10l1-14'],
+ ['confirm','確認','M3 3h15l3 3v15H3z M7 3v6h9V3 M7 21v-8h10v8'],
+ ['cancel','取消','M10 4L3 11l7 6 M4 11h10q7 0 7 8'],
+ ['exit','離開','M3 21V3h11v5 M3 21h11v-4 M10 12h12 M17 7l5 5-5 5']
+];
+function misScreen(k,c,s){
+ if(misDesk?.k!==k)misDesk={k,page:'desktop',selected:null,number:'',owner:'',edit:'',message:''};
+ const d=misDesk,button=(op,text)=>ca('mis-'+op,text);
+ let html='<p>開卷教學工作台｜虛構名冊</p>';
+ if(d.page==='desktop')html+='<div class="misDesktop">'+button('menu','<b>MIS</b> MISMENU')+'</div>';
+ else if(d.page==='menu')html+=button('ga','總務 GA');
+ else if(d.page==='ga')html+='<h3>總務 GA</h3>'+button('open','分機維護');
+ else{
+  const field=(label,input)=>'<label>'+label+' '+input+'</label>';
+  const option=(value,selected)=>'<option'+(value===selected?' selected':'')+'>'+clip(value)+'</option>';
+  const entries=s.directory.map((row,i)=>({...row,index:i,owner:c.ids[i],description:row.description??(k==='swap'?row.seat:'')}));
+  const visible=entries.filter(row=>d.matches?.includes(row.index));
+  const selected=entries[d.selected],draft=d.edit==='add'?null:selected;
+  const toolbar=misTools.map(([op,title,path])=>{
+   const disabled=op==='delete'||op==='sheet'||(op==='confirm'&&!d.edit)||(op==='modify'&&(!selected||d.edit))||(op==='add'&&d.edit);
+   return '<button '+(op==='confirm'?'type="submit"':'type="button" data-check-action="mis-'+op+'"')+(disabled?' disabled':'')+'><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'+title+'</button>';
+  }).join('');
+  html+='<section class="misWindow"><h3>分機維護</h3>'+cf('mis-query',field('分機號碼','<input name="number" inputmode="numeric" maxlength="4" value="'+clip(d.number)+'">')+field('工號／部門／公共區域','<input name="owner" maxlength="20" value="'+clip(d.owner)+'">'),'查詢')+
+   '<div class="misTable" tabindex="0" aria-label="分機查詢結果"><table><thead><tr>'+['分機號碼','工號／部門／公共區域','部門分機說明','類別','建立日期'].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+visible.map(r=>'<tr><td>'+button('row-'+r.index,clip(r.number))+'</td><td>'+clip(r.owner)+'</td><td>'+clip(r.description)+'</td><td>1. 個人分機</td><td>教學日一</td></tr>').join('')+'</tbody></table></div>'+
+   '<form data-check-form="mis-confirm"><fieldset '+(d.edit?'':'disabled')+'><legend>'+(d.edit==='add'?'新增':d.edit?'修改':'所選資料')+'</legend>'+
+   field('分機號碼','<input required name="number" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" value="'+clip(draft?.number||'')+'">')+
+   field('工號／部門／公共區域','<select required name="owner"><option value="">選擇教學工號</option>'+c.ids.map(v=>option(v,draft?.owner)).join('')+'</select>')+
+   field('類別','<select required name="category"><option>1. 個人分機</option></select>')+
+   field('分機說明','<select name="description">'+['',...(k==='swap'?c.seats:['教學分機'])].map(v=>option(v,draft?.description)).join('')+'</select>')+
+   '</fieldset><div class="misTools">'+toolbar+'</div></form><p>教學版空條件查詢會列出本案名冊。分機表匯出與刪除未模擬。</p></section>';
+ }
+ html+='<p id="misStatus" role="status" tabindex="-1">'+clip(d.message)+'</p>';
+ if(k==='swap'&&d.page==='open')html+='<p>C02 教學情境以分機說明記錄座位代碼。</p>';
+ if(c.destination)html+='<details><summary>教學工單／位置台帳</summary>'+cf('edit','<input type="hidden" name="index" value="0"><input type="hidden" name="number" value="'+c.before[0]+'">'+jinput('seat',s.directory[0].seat,'教學座位'),'儲存位置台帳')+'</details>';
+ return html;
+}
+function misAction(k,s,op,p){
+ const d=misDesk,c=Checks.cases[k];if(d?.k!==k)return;
+ d.message='';
+ if(['menu','ga','open','exit'].includes(op)){
+  d.matches=[];d.number='';d.owner='';d.page=op==='exit'?'desktop':op;d.edit='';d.selected=null;
+ }else if(op==='query'){
+  d.number=(p.number||'').trim();d.owner=(p.owner||'').trim();d.edit='';d.selected=null;
+  d.matches=Checks.queryDirectory(k,s,d);d.message='查得 '+d.matches.length+' 筆。';
+  if(s.writes){checkBook[k]=s;try{localStorage.setItem(checksStore,JSON.stringify(checkBook))}catch{storageOk=false}}
+ }else if(op.startsWith('row-')){d.selected=Number(op.slice(4));d.edit='';d.message='已選取 '+c.ids[d.selected]+'。';}
+ else if(op==='cancel'){d.edit='';d.message='已取消，名冊未變更。';}
+ else if(op==='modify'||op==='add'){d.edit=op;d.message=op==='add'?'新增草稿。':'修改草稿。';}
+ else if(op==='confirm'&&d.edit){
+  const i=c.ids.indexOf(p.owner),row=s.directory[i],number=p.number||'',description=p.description||'';
+  if(!row||p.category!=='1. 個人分機'||!/^\d{4}$/.test(number)||(d.edit==='add'?!!row.number:i!==d.selected)||
+   !(k==='swap'?c.seats:['','教學分機']).includes(description)||s.directory.some((r,n)=>n!==i&&r.number===number)){
+   d.message='請核對工號、分機與所選資料。';document.querySelector('#misStatus').textContent=d.message;document.querySelector('#misStatus').focus();return;
+  }
+  const seat=k==='swap'&&description?description:row.seat;
+  const result=Checks.editDirectory(k,s,{index:i,seat,number,description});
+  d.message=result.message;
+  if(result.status!=='rejected'){d.edit='';d.selected=null;d.matches=[];}
+  checkBook[k]=s;try{localStorage.setItem(checksStore,JSON.stringify(checkBook))}catch{storageOk=false}
+ }
+ redraw();document.querySelector(d.edit?'[data-check-form="mis-confirm"] input[name="number"]':'#misStatus')?.focus();
+}
+
+/* Assessment is not a linear wizard: any panel can be opened at any point. */
+const checksStore='sgut-academy-checks-v1';
+let checkBook={},checkBookReadable=true;
+try{const h=JSON.parse(localStorage.getItem(checksStore));if(h&&typeof h==='object'&&!Array.isArray(h))checkBook=h;else if(h!==null)checkBookReadable=false}catch{checkBookReadable=false}
+const checkState=k=>checkBook[k]||Checks.make(k);
+const ca=(action,text)=>'<button type="button" class="btn" data-check-action="'+action+'">'+text+'</button>';
+const cf=(action,body,text)=>'<form class="jobForm" data-check-form="'+action+'">'+body+'<button class="btn primary">'+text+'</button></form>';
+function checkRoute(r){const [k,mode]=r.slice(6).split('/');return {k,mode:['pbx','directory','report'].includes(mode)?mode:'pbx'};}
+function checkProgress(){
+ const cards=Object.entries(Checks.cases).sort((a,b)=>a[1].code.localeCompare(b[1].code)).map(([k,c])=>{
+  const s=checkBook[k],reports=Array.isArray(s?.reports)?s.reports:[],start=s?.challengeStart??0;
+  const qualified=k==='allocate'||!!c.destination;
+  function outcome(row){
+   if(typeof row?.pass!=='boolean')return '紀錄不足';
+   const score=Number.isFinite(row.score)?' '+row.score+' 分':'（無分數紀錄）';
+   if(qualified&&row.closed===true&&(!row.pass||row.score<80))return '資料已核對，未達標'+score;
+   if(qualified&&row.pass&&(row.closed!==true||!Number.isFinite(row.score)))return '考核資格未明'+score;
+   return (row.pass?'通過':'退件')+score;
+  }
+  const latest=reports.at(-1),thisRound=reports.slice(start).at(-1);
+  let current='未開始';
+  if(!checkBookReadable)current='無法讀取本機紀錄';
+  else if(s&&!Array.isArray(s.reports))current='舊紀錄不足';
+  else if(thisRound){
+   const result=outcome(thisRound);
+   if(result.startsWith('資料已核對'))current='待重練｜'+result;
+   else if(thisRound.pass===false)current=s.correcting?'補正中，待重新回報':'待補正';
+   else current=result;
+  }else if(s?.notes?.length||s?.writes)current='已操作，尚未回報';
+  else if(start)current='已重開，尚未回報';
+  const firstFailure=reports.find(row=>row?.pass===false);
+  const history=reports.length?'<p>首次回報：'+outcome(reports[0])+'；最近回報：'+outcome(latest)+'</p>':'';
+  const failure=firstFailure?'<p>首次未通過：'+outcome(firstFailure)+'。'+clip(firstFailure.details?.filter(x=>typeof x==='string').join(' ')||'舊紀錄未保存原因。')+'</p>':'';
+  return '<li>'+ph('check-'+k,c.code+' '+c.title)+'<p>本輪：'+current+'</p>'+history+failure+'</li>';
+ });
+ return '<section class="panel"><h2>開卷工單考核</h2><p>歷史欄只列本機保留的正式回報。舊版重做時已清除的紀錄無法還原。</p><ul>'+cards.join('')+'</ul></section>';
+}
+function checkResults(s,k){
+ const report=s.receipt||s.reports.slice(s.challengeStart||0).at(-1);
+ if(!report)return '';
+ if(k==='allocate'||Checks.cases[k].destination){
+  const first=s.reports[0],closed=report.closed??report.pass;
+  const qualified=report.closed!==undefined&&report.pass;
+  return '<section class="note"><h3>'+(closed?'工單資料核對通過':'工單退回')+'</h3><p>考核'+(qualified?'達標':'未達標')+'｜'+report.score+'/100（80 分以上且關鍵證據齊全）</p><p>首次回報：'+((first.closed??first.pass)?'結案':'退件')+'，'+first.score+' 分。累計 '+s.reports.length+' 次回報。</p>'+report.details.map(x=>'<p>'+clip(x)+'</p>').join('')+'</section>';
+ }
+ return '<section class="note checkPulse'+(report.pass?'':' jobWarning')+'"><h3>'+ (report.pass?'回報通過':'有模擬申告，工單退回')+'｜'+report.score+'/100</h3><p>'+(s.reports.length===1?'首次回報：'+(report.pass?'通過':'退件'):'首次回報：'+(s.reports[0].pass?'通過':'退件')+'；目前為第 '+s.reports.length+' 次')+'</p>'+(report.details.length?'<ul>'+report.details.map(x=>'<li>'+clip(x)+'</li>').join('')+'</ul>':'')+'</section>';
+}
+function openBookPBX(k,s,c){
+ const group=(title,body)=>'<details class="checkTools" data-check-tools="'+title+'"><summary>'+title+'</summary>'+body+'</details>';
+ let body='<h3>離線 PBX 工作台</h3><p>依工單選擇工具；所有工具均可自行展開，操作結果留在工作紀錄。</p>';
+ body+=group('查詢與附件',ca('inspect','工單附件')+(k==='prefix'?ca('reserve','預留號碼表'):'')+jobCommand());
+ body+=group('作業前資料',cf('prepare',k==='prefix'?jinput('number','','本次門號','number'):jobFields(c,'pre'),'送出核對'));
+ if(k==='swap')body+=group('分機映射',cf('exchange',jobFields(c,'new')+jcheck('confirmed','已保存原設定與回復依據'),'送出模擬異動'));
+ body+=group('通話紀錄',jobTests(c,s,'test'));
+ if(k==='prefix'){
+  body+=group('BSP-ID 異動',cf('retire','<label>異動指令<input name="value" aria-label="BSP-ID 異動指令" autocomplete="off" maxlength="65" required></label>','送出模擬指令'));
+  body+=group('通話複驗',jobTests(c,s,'retest'));
+ }
+ return body;
+}
+function checkScreen(r){
+ if(r==='checks')return pbxFrame('jobs')+'<section class="panel jobLobby"><span class="tag">開卷考核</span><h2>實戰考核｜沒有下一步提示</h2><p>可查手冊和指令提示。工作台不會替你決定先做什麼；回報後才會看到使用端驗收結果。每題可重做。</p>'+ph('manual','查閱手冊')+' '+ph('jobs','回練習模式')+'</section><div class="grid pbxCards">'+Object.entries(Checks.cases).map(([k,c])=>moduleTile(jobArt[k],'<span class="tag">'+c.code+'</span><h3>'+c.title+'</h3><p>'+c.request+'</p>'+ph('check-'+k,checkBook[k]?'繼續考核':'開始考核',true))).join('')+'</div>';
+ if(!r.startsWith('check-'))return null;
+ const {k,mode}=checkRoute(r),c=Checks.cases[k];if(!c)return null;const s=checkState(k),complete=s.receipt?.pass||s.receipt?.closed;
+ if(mode!=='directory')misDesk=null;
+ const base='check-'+k;
+ const nav='<nav class="steps" aria-label="考核工作台">'+[['pbx','PBX 工作台'],['directory','MIS 人員電話資料'],['report','工單回報']].map(([key,l])=>'<a class="btn" href="#'+base+'/'+key+'"'+(key===mode?' aria-current="page"':'')+'>'+l+'</a>').join('')+ph('manual','查閱手冊')+'</nav>';
+ let body='';
+ if(complete){body='<h3>工單已完成</h3>'+checkResults(s,k)+ca('reset',k==='allocate'||c.destination?'開始新次挑戰':'重做本題');}
+ else if(mode==='directory'){
+  body=misScreen(k,c,s);
+ }else if(mode==='report'){
+  body='<h3>提交工單回報</h3><p>依據你實際處理的結果回覆申請人。</p>';
+  body+=k==='read'?cf('report',jinput('number','','已核對的分機號碼','number')+jinput('port','','已核對的機框,板卡,埠位'),'送出回報'):ca('report','送出回報');
+  body+=checkResults(s,k);
+ }else if(c.destination){
+  const number=jinput('number','','分機號碼','number');
+  body='<h3>離線移座工作台</h3>'+cf('verify',number,'查核分機與座位')
+   +ca('survey','查目標座位核線附件')+ca('snapshot','保留原狀憑據')
+   +ca('patch','沿用原埠切換示例配線')+cf('transfer',jinput('port','','目標埠別名'),'保號移至目標埠')
+   +ca('restore','依憑據復原')+'<h3>新座位試撥台</h3><p>模擬測試台 8799</p>'
+   +cf('incoming',number,'從測試台撥入')+cf('outgoing',number,'從新座位撥出')+ca('audio','雙向回音測試');
+ }else if(k==='allocate'){
+  const number=jinput('number','','分機','number'),port=jinput('port','','埠別名');
+  body='<h3>模擬配號工作台</h3><div class="steps">'+ca('approval','部門核准單')+ca('range','區間清冊')+ca('reserved','預留清冊')+ca('wiring','座位配線簿')+'</div>'
+   +cf('number',number,'查單號')+cf('reverse',port,'反查座位')
+   +cf('assign',number+jinput('jack','','牆孔別名')+port,'配置分機')
+   +'<h3>離線試撥台</h3><p>測試台分機 8699｜模擬座位 F-03</p>'
+   +cf('incoming',jinput('number','','由測試台撥往分機','number'),'模擬撥入')
+   +cf('outgoing',jinput('number','','由座位撥往分機','number'),'模擬撥出')
+   +ca('audio','執行雙向回音測試');
+ }else if(k==='read'){
+  body='<h3>分機與埠位查詢</h3>'+jobCommand()+jobTip('<code>DIDNRC:四位分機;</code> 查門號；<code>DICDNR:機框,板卡,埠位;</code> 反查。');
+ }else if(s.pbx.stage>=3){
+  body='<h3>PBX 作業完成</h3><p>模擬通話驗證已留存。</p>';
+ }else{body=openBookPBX(k,s.pbx,c);}
+ const feedback=s.notes.at(-1);
+ return pbxFrame('jobs')+'<div class="steps">'+ph('checks','回考核大廳')+'</div>'+workTicket(k,c)+nav+'<div class="jobGrid"><section class="panel">'+body+'</section><aside class="panel jobEvidence"><h3>工作紀錄</h3><div id="checkNotice" class="summary '+(feedback&&feedback.kind!=='紀錄'?'jobWarning':'')+'" role="status" tabindex="-1">'+clip(feedback?.text||'尚無操作。')+'</div><ol>'+s.notes.slice().reverse().map(x=>'<li><span>'+x.kind+'</span> '+clip(x.text)+'</li>').join('')+'</ol></aside></div>';
+}
+function handleCheck(k,mode,t,p,form){
+ const s=checkState(k),prev=s.pbx.stage;
+ const openPanels=Array.from(document.querySelectorAll?.('[data-check-tools][open]')||[],panel=>panel.dataset.checkTools);
+ if(mode==='directory'&&t.startsWith('mis-')){misAction(k,s,t.slice(4),p);return;}
+ if(t==='reset'){
+  if(!confirm('重新開始本題並保留歷次回報？'))return;
+  checkBook[k]={...Checks.make(k),reports:s.reports,challengeStart:s.reports.length};
+ }else {
+  checkBook[k]=Checks.dispatch(k,s,t,p);
+  if(t==='report')s.correcting=false;
+  else if(s.reports.slice(s.challengeStart||0).at(-1)?.pass===false)s.correcting=true;
+ }
+ try{localStorage.setItem(checksStore,JSON.stringify(checkBook));}catch{storageOk=false;}
+ if((k==='allocate'||Checks.cases[k].destination)&&mode==='pbx'&&t!=='reset'){
+  const control=form||document.querySelector('[data-check-action="'+t+'"]');
+  const notice=document.querySelector('#checkNotice'),feedback=s.notes.at(-1);
+  if(control&&notice&&feedback){
+   control.after(notice);
+   notice.textContent=feedback.text;
+   notice.classList.toggle('jobWarning',feedback.kind!=='紀錄');
+   notice.focus();
+   const log=document.querySelector('.jobEvidence ol');
+   log.innerHTML=s.notes.slice().reverse().map(x=>'<li>'+clip(x.kind)+' '+clip(x.text)+'</li>').join('');
+  }
+  return;
+ }
+ redraw();
+ for(const panel of document.querySelectorAll?.('[data-check-tools]')||[])panel.open=openPanels.includes(panel.dataset.checkTools);
+ if(t==='command'&&s.pbx.stage===prev)document.querySelector('[aria-label="PBX 模擬指令"]')?.focus();
+ else document.querySelector('#checkNotice')?.focus({preventScroll:true});
+ if(k!=='allocate'&&form&&s.pbx.stage===prev&&!['command','edit','report'].includes(t)){
+  const current=document.querySelector('form[data-check-form="'+t+'"],form[data-job-form="'+t+'"]');
+  for(const old of form.elements){if(!old.name||old.type==='hidden')continue;const el=current?.elements.namedItem(old.name);if(!el)continue;if(old.type==='checkbox')el.checked=old.checked;else if('value' in el)el.value=old.value;}
+ }
+}
+function checkClick(e){
+ const r=route();if(!r.startsWith('check-'))return false;
+ const b=e.target.closest?.('[data-check-action],[data-job-action]');if(!b)return false;
+ const {k,mode}=checkRoute(r);if(!Checks.cases[k])return false;
+ handleCheck(k,mode,b.dataset.checkAction||b.dataset.jobAction,{});return true;
+}
+function checkSubmit(e){
+ const r=route();if(!r.startsWith('check-'))return false;
+ const t=e.target.dataset?.checkForm||e.target.dataset?.jobForm;
+ const {k,mode}=checkRoute(r),c=Checks.cases[k];if(!t||!c)return false;
+ e.preventDefault();const d=new FormData(e.target);
+ const p={owner:d.get('owner'),description:d.get('description'),category:d.get('category'),jack:d.get('jack'),value:d.get('value'),number:d.get('number'),port:d.get('port'),seat:d.get('seat'),index:d.has('index')?Number(d.get('index')):null,checked:d.has('confirmed'),inbound:d.has('inbound'),outbound:d.has('outbound'),audio:d.has('audio'),rows:c.people.map((_,i)=>({number:d.get('num'+i),port:d.get('pos'+i)}))};
+ handleCheck(k,mode,t,p,e.target);return true;
+}
+
+const route=()=>location.hash.slice(1)||'course';
+function nav(){return '<nav class="steps" aria-label="PBX 章節步驟">'+[['read','1 看教材'],['lab','2 動手練'],['quiz','3 做測驗']].map(([r,l])=>'<a class="btn" href="#'+r+'"'+(route()===r?' aria-current="page"':'')+'>'+l+'</a>').join('')+'</nav>'}
+function pbx(){return pbxFrame('read')+'<h2>PBX 01｜查分機與核對候選空號</h2>'+nav()}
+function summary(){return '<div class="summary">教材：'+(state.read?'已完成':'待閱讀')+'　實作：'+state.score+'/100　測驗：'+(state.quiz?state.quiz.score+'/100（'+(state.quiz.passed?'通過':'待重練')+'）':'未作答')+'</div>'}
+const clip=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function log(){return state.log.length?state.log.map(x=>'<div class="entry"><small style="color:#b3c7dd">'+clip(x.time)+'</small> <strong class="'+(x.kind==='告警'?'alert':'')+'">'+clip(x.kind)+'</strong><pre>&lt; '+clip(x.cmd)+'\n'+clip(x.reply)+'</pre></div>').join(''):'還沒有操作紀錄。輸入一行指令開始。'}
+function redraw(){
+ const r=route();const header=pbx();const extra=checkScreen(r)??jobsScreen(r)??fullScreen(r);
+ if(extra!==null)app.innerHTML=extra;
+ else if(r==='home') app.innerHTML='<section class="hero"><div class="eyebrow">設備通識學堂</div><h1>從第一天，<br>就知道怎麼做。</h1><p>電話系統、門禁、監控三條學習路線。看得懂架構、練得會日常操作，再用測驗確認學到哪裡。</p><a class="btn" href="#course">進入 PBX 課程</a></section><h2>三條學習路線</h2><div class="grid">'+tracks.map(([n,t,d,r],i)=>'<article class="card"><span class="tag">'+n+'</span><h3>'+t+'</h3><p>'+d+'</p><a class="btn" href="#'+r+'">'+(i?'查看課程規劃':'開始學習')+'</a></article>').join('')+'</div>';
+ else if(r==='progress')app.innerHTML=pbxFrame('progress')+'<section class="panel"><h2>PBX 學習進度</h2><p>紀錄存在此瀏覽器，不代表正式上機資格。</p><h3>教材、章末測驗、引導練習與綜合筆試</h3>'+summary()+progressPanel()+'</section>'+checkProgress();
+ else if(r==='door'||r==='nvr'){const t=tracks[r==='door'?1:2];app.innerHTML='<a href="/sgut-academy-public/">回課程大廳</a><section class="panel"><span class="tag">教材製作中</span><h2>'+t[1]+'</h2><p>'+(r==='door'?'首章將從查找一筆刷卡事件、辨認門位回報與告警開始。':'首章將從找鏡頭、選錄影時段、回放、匯出及驗檔開始。')+'</p></section>'}
+ else if(r==='lab')app.innerHTML=header+'<section class="panel"><h3>任務｜替維護單找候選空號</h3><p>查詢 7710–7716，再單查其中一筆未列出的候選號碼，最後單查 7714 確認它已占用。</p><div id="labScore" class="summary" role="status">實作 '+state.score+'/100</div><details><summary>需要提示？看格式範例</summary><p>區間 <code>DIDNRC:7710&amp;&amp;7716;</code>；單筆 <code>DIDNRC:7713;</code>。先查範圍再查單筆，模擬用途不包括任何更動。</p></details><div class="term" id="terminal" tabindex="0" aria-label="操作紀錄">'+log()+'</div><p id="lastReply" class="sr" aria-live="polite"></p><form class="cli" id="labForm"><input id="command" name="command" type="text" aria-label="輸入 PBX 查詢指令" placeholder="輸入一行查詢指令" spellcheck="false" autocapitalize="characters" maxlength="50" autocomplete="off" required><button class="btn primary">送出</button></form><nav class="steps"><button class="btn" id="resetLab">重做實作</button><a class="btn" href="#quiz">做測驗</a></nav></section>';
+ else if(r==='quiz'){app.innerHTML=header+'<section class="panel"><h3>章末測驗</h3><p>共 5 題。80 分及格，空號核對題必須答對。</p>'+(state.quiz?'<div class="summary" role="status">'+state.quiz.score+'/100｜'+(state.quiz.passed?'通過':'待重練')+'</div><ol>'+A.questions.map((q,i)=>'<li><strong>'+(state.quiz.picked[i]===q.ok?'答對':'答錯')+'：'+q.q+'</strong><br>'+q.note+'</li>').join('')+'</ol><nav class="steps"><button id="retryQuiz" class="btn primary">重做測驗</button><a class="btn" href="#read">回教材複習</a><a class="btn" href="#progress">查看進度</a></nav>':'<form id="quizForm">'+A.questions.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+q.q+'</legend>'+q.a.map((ans,j)=>'<label class="choice"><input type="radio" name="q'+i+'" value="'+j+'" required>'+ans+'</label>').join('')+'</fieldset>').join('')+'<button class="btn primary">交卷並看解析</button></form>')+'</section>'}
+ else app.innerHTML=header+'<section class="panel"><div class="tag">新人課程｜唯讀查詢</div><h3>先看懂分機與硬體位置</h3><p>分機號是要撥的號碼。查詢回應中的三個數字，是交換機內的機框、板卡、埠位，不是配線架的對數。</p>'+fieldLesson('read')+'<ol><li>先用範圍查詢，找出沒有列出的候選號碼。</li><li>再查單號；若有分機與位置回應，就記為已占用。</li><li>單號查無資料也只記「候選」，在正式作業須另核對預留用途。</li><li>輸入錯誤先查格式，不要把查詢改成變更；系統回應也不代表已實際測通。</li></ol><p class="note">本章依既有PBX 技能中的唯讀查詢格式設計。拓撲是概念圖，假號碼和回應是模擬教材，不代表現場資料或原機逐字輸出。</p><button class="btn primary" id="finishRead">'+(state.read?'繼續實作':'完成閱讀，開始實作')+'</button></section>';
+ if(!storageOk)app.insertAdjacentHTML('afterbegin','<p class="note">此環境無法保留進度，關閉或重新整理後可能消失。</p>');
+ if(lastRoute&&r!==lastRoute)app.focus();
+ lastRoute=r;
+}
+app.addEventListener('click',e=>{if(fieldClick(e))return;if(checkClick(e))return;jobsClick(e);pbxClick(e);switch(e.target.id){
+ case 'finishRead':state.read=true;save();location.hash='lab';break;
+ case 'resetLab':if(!state.log.length||confirm('清除本次實作紀錄與分數？教材與測驗進度會保留。')){Object.assign(state,{range:false,candidates:[],log:[],score:0});save();redraw();document.querySelector('#command').focus()}break;
+ case 'retryQuiz':state.quiz=null;save();redraw();app.querySelector('input')?.focus();break;
+}});
+app.addEventListener('submit',e=>{
+ if(checkSubmit(e))return;
+ jobsSubmit(e);pbxSubmit(e);
+ if(e.target.id==='labForm'){
+   e.preventDefault();const el=document.querySelector('#command');if(!el.value.trim())return;
+   const entry=A.run(state,el.value);save();
+   const term=document.querySelector('#terminal');term.innerHTML=log();term.scrollTop=term.scrollHeight;
+   document.querySelector('#labScore').textContent='實作 '+state.score+'/100';
+   document.querySelector('#lastReply').textContent=entry.kind+'：'+entry.reply;
+   el.value='';el.focus();
+ }else if(e.target.id==='quizForm'){
+   e.preventDefault();const f=new FormData(e.target);const answers=A.questions.map((_,i)=>f.has('q'+i)?Number(f.get('q'+i)):-1);
+   const outcome=A.grade(answers);if(!outcome)return;state.quiz=outcome;save();redraw();app.focus();
+ }
+});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();app.focus();});
+window.addEventListener('hashchange',redraw);redraw();
+</script></body></html>

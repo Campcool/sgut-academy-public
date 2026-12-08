@@ -1,0 +1,634 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>中保門禁｜設備通識學堂</title><script defer src="/sgut-academy-public/assets/locator.js"></script><style>
+.academyBrand{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px}.academyTool{display:inline-flex;align-items:center;min-height:44px;color:#17567e;font-size:.9rem;text-underline-offset:4px}.academyPurpose{display:flex;flex-wrap:wrap;gap:8px 24px;width:min(1120px,calc(100% - 32px));margin:auto;border-top:1px solid #e1eaf2}.academyPurpose a{display:inline-flex;align-items:center;min-height:44px;color:#214f72;text-underline-offset:4px}
+.academyHeader{background:#fdfefe;border-bottom:1px solid #d5e2ef}.academyInner{width:min(1120px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 18px;min-height:70px}.academyWord{color:#142f52;text-decoration:none;font-size:1rem;white-space:nowrap;letter-spacing:.04em;font-weight:900}.academyWord span{font-size:.69rem;letter-spacing:.13em;color:#395772}.academyNav{display:flex;gap:14px}.academyNav a{min-height:44px;display:inline-flex;gap:6px;align-items:center;border-bottom:3px solid transparent;padding:5px 7px;border-radius:0;text-decoration:none;font-size:.92rem;color:#294969;font-weight:730;white-space:nowrap}.academyNav a[aria-current]{background:none;border-color:#17669c;color:#104674}.academyNav a:hover{color:#0873ad}.academyNav svg{width:18px;height:18px;flex:none}.academyHeader a:focus-visible{outline:3px solid #016cb1;outline-offset:2px}@media(max-width:650px){.academyInner{padding:8px 0 0;gap:0;align-items:flex-start;flex-direction:column}.academyNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:3px}.academyNav a{justify-content:center;padding:5px 3px;font-size:.83rem}.academyNav svg{width:16px;height:16px}}@media print{.academyHeader{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition{pointer-events:none}
+ ::view-transition-old(root){animation:110ms ease-in both academy-out}
+ ::view-transition-new(root){animation:185ms cubic-bezier(.16,.8,.35,1) both academy-in}
+ @keyframes academy-out{to{opacity:0}}
+ @keyframes academy-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+
+.fieldSvg{width:100%;height:100%;min-height:60px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.fieldSvg .gridlines{stroke:currentColor;stroke-width:.6;opacity:.22}.fieldSvg .glow,.sceneDevice .glow{stroke:var(--signal,#41aaff);stroke-width:3.4}.fieldPlate{background:radial-gradient(ellipse at 60% -20%,#294e6f,#112a44 73%);color:#c2e5ff;border-radius:14px;min-height:100px;overflow:hidden;display:grid;place-items:center;padding:6px}.fieldPlate .fieldSvg{max-height:132px}.fieldPlate.green{--signal:#6de6b5;color:#b6f7de;background:radial-gradient(ellipse at 60% -20%,#285853,#102c33 73%)}.fieldPlate.amber{--signal:#ffbe6e;color:#ffe1af;background:radial-gradient(ellipse at 60% -20%,#5d483a,#2d283a 73%)}.fieldScene{width:100%;height:auto;max-height:320px;display:block}.sceneDevice{fill:#102d4b;stroke:#a4d8ff;stroke-width:2.5;stroke-linejoin:round}.sceneDevice.mint{--signal:#6de6b5;stroke:#aff2d5}.sceneDevice.gold{--signal:#ffbe6e;stroke:#ffe2b5}
+
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#162f4d;background:#edf3fa}main,footer{width:min(1150px,calc(100% - 32px));margin:auto}main{padding:24px 0 42px}footer{border-top:1px solid #cfdeed;padding:16px 0 22px;color:#405871}h1,h2,h3,p{margin:0 0 12px}h1{line-height:1.08;font-size:clamp(2.5rem,5.1vw,4.6rem);letter-spacing:-.045em}h2,h3{line-height:1.28}a:focus-visible,summary:focus-visible{outline:3px solid #0083c9;outline-offset:3px}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:white;color:#193955;z-index:5;padding:8px}.hero{display:grid;grid-template-columns:1fr .95fr;gap:22px;align-items:center;background:radial-gradient(ellipse at 73% 5%,#21476d,#112a44 67%);color:white;border-radius:24px;padding:clamp(23px,4.5vw,54px);margin:0 0 27px;overflow:hidden}.hero p{max-width:32em;color:#e0edf9}.eyebrow{display:block;color:#9cd7ff;letter-spacing:.15em;font-size:.85rem;font-weight:800;margin:0 0 13px}.hero figure{margin:0;min-width:0}.hero figcaption{text-align:center;color:#d0e6f8;font-size:.88rem}.action{display:inline-flex;align-items:center;min-height:45px;padding:7px 14px;border-radius:9px;background:#e7f2ff;color:#134c80;text-decoration:none;font-weight:800}.action:hover{background:#cfe8ff}.trackGrid,.introFlow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.track{background:#fff;border:1px solid #ccdcea;border-radius:17px;overflow:hidden;display:flex;flex-direction:column}.track .fieldPlate{border-radius:0;min-height:130px}.trackBody{padding:17px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.track p{color:#3e5b78}.track .action{margin-top:auto}.pill{font-size:.85rem;font-weight:780;color:#20486e;background:#e3effc;padding:2px 9px;border-radius:18px;margin:0 0 10px;display:inline-block}.scenario{font-weight:760}.introFlow{list-style:none;padding:0}.introFlow li{min-width:0;background:#fff;border:1px solid #caddeb;padding:13px;border-radius:13px}.introFlow .fieldPlate{margin-bottom:10px}.introFlow p{color:#415c77;margin:6px 0 0}.notice{background:#fff;border-left:4px solid #156193;padding:12px 15px;margin:18px 0}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:8px}.fieldScene{max-height:220px}.trackGrid,.introFlow{grid-template-columns:1fr}.track{display:grid;grid-template-columns:minmax(95px,30%) 1fr}.track .fieldPlate{height:100%}}
+@media(max-width:365px){.track{display:flex}.track .fieldPlate{min-height:93px}}
+ .knowledgeHero h1{font-size:clamp(1.95rem,4.6vw,3.75rem)}.knowledgePath{margin:0 0 20px;background:#fff;padding:17px;border-radius:15px;border:1px solid #caddec}.knowledgePath figcaption,.knowledgeLesson dt{font-weight:800}.knowledgePath ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0}.knowledgePath li{position:relative}.knowledgePath li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:45px;color:#567690;font-weight:800}.knowledgePath strong,.knowledgePath span{display:block}.knowledgePath strong{margin-top:6px}.knowledgePath p,.knowledgeEvidence{color:#3b5771}.knowledgePath p{margin:10px 0 0}.knowledgeToc{margin:12px 0;color:#162f4d;background:white;border:1px solid #caddec;border-radius:12px;padding:0 14px}.knowledgeToc summary{padding:10px 0;min-height:44px;cursor:pointer;font-weight:800}.knowledgeLinks{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 17px}.knowledgeLink{display:inline-flex;align-items:center;min-height:44px;color:#0f558a;text-underline-offset:4px}.knowledgeLesson{background:white;border:1px solid #caddec;border-radius:16px;margin-bottom:17px;padding:clamp(13px,3vw,25px);scroll-margin:12px}.knowledgeLesson header{display:grid;grid-template-columns:minmax(90px,23%) 1fr;gap:14px;align-items:center}.knowledgeLesson header p{margin-bottom:3px}.knowledgeKicker{color:#365c79;font-weight:730;font-size:.9rem}.knowledgeLesson dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.knowledgeLesson dl div{border-top:2px solid #b6d7ec;padding:8px;background:#f3f8fc;border-radius:5px}.knowledgeLesson dd{margin:3px 0 0;color:#243c55}.knowledgeLesson details{background:#e7f3ff;padding:8px 12px;border-radius:8px}.knowledgeLesson details p{margin:6px 0 0}.knowledgeLesson summary{cursor:pointer;min-height:44px;align-content:center;font-weight:730}.knowledgeEvidence{margin:12px 0 0;font-size:.9rem}
+ @media(max-width:640px){.knowledgePath ol,.knowledgeLesson dl{grid-template-columns:1fr}.knowledgePath li{display:grid;grid-template-columns:minmax(88px,31%) 1fr;gap:3px 9px;align-items:center}.knowledgePath li .fieldPlate{grid-row:span 2;min-height:66px}.knowledgePath .fieldSvg,.knowledgeLesson header .fieldSvg{max-height:72px}.knowledgePath li:not(:last-child)::after{content:"↓";top:auto;right:auto;left:calc(15% - 4px);bottom:-17px}.knowledgeLesson header .fieldPlate{min-height:76px}}
+ @media print{.academyHeader,.knowledgeToc,.knowledgeReturn,.action{display:none}.knowledgeLesson{break-inside:avoid}}
+ @media(prefers-reduced-motion:no-preference){.hero figure{animation:academy-in .28s both}}
+:root{--atlas-paper:#f9faf8;--atlas-white:#fff;--atlas-ink:#162e3d;--atlas-muted:#425d69;--atlas-border:#ced9d9;--atlas-link:#205d73;--atlas-strong:#193f4f}
+html:has(.academyLobby) body{background:var(--atlas-paper);color:var(--atlas-ink)}
+.academyLobby{font:1rem/1.6 system-ui,sans-serif}.academyLobby p{color:var(--atlas-muted)}.academyLobby h1,.academyLobby h2,.academyLobby h3{letter-spacing:-.025em}.academyLobby h2{font-size:clamp(1.42rem,3vw,2.16rem)}
+.editorialHero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:clamp(20px,5vw,60px);border:1px solid var(--atlas-border);border-radius:24px;background:#edf3f1;overflow:hidden}.editorialHero h1{font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;font-size:clamp(2.2rem,5.9vw,5rem);font-weight:760;line-height:1.18;letter-spacing:-.055em}.editorialHero figure{margin:0;background:#e3edeb;border:1px solid #c8d7d5;border-radius:16px;padding:12px}.editorialHero svg{width:100%;display:block}.editorialHero .eyebrow,.overline{color:var(--atlas-link);font-weight:800;font-size:.87rem;letter-spacing:.09em;margin:0 0 8px}.heroLead{max-width:36ch}.heroActions,.shortHero nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.academyLobby .major,.academyLobby .minor{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:8px 14px;border-radius:7px;font-weight:720;text-decoration:none;border:1px solid var(--atlas-strong)}.academyLobby .major{background:var(--atlas-strong);color:#fff}.academyLobby .major:hover{background:#255b6b}.academyLobby .minor{color:var(--atlas-strong);background:#fff}.academyLobby .minor:hover{background:#dcebe8}
+.editorialBlock{margin-top:clamp(25px,4vw,51px);scroll-margin-top:70px}.sectionHead,.mentorStrip{display:flex;justify-content:space-between;align-items:flex-end;gap:9px 18px;flex-wrap:wrap;margin-bottom:11px}.sectionHead h2,.mentorStrip h2{margin:0}.subLink{color:var(--atlas-link);font-weight:750;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px}
+.lobbyGrid,.videoGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.lobbyCard,.lessonFilm{border:1px solid var(--atlas-border);background:#fff;border-radius:16px;overflow:hidden;min-width:0}.lobbyCard>header{display:flex;align-items:center;gap:13px;padding:15px;background:#e6eff6;min-height:82px}.lobbyCard:nth-child(2)>header{background:#e3f1e9}.lobbyCard:nth-child(3)>header{background:#f6ece0}.lobbyCard>header h2{margin:0;font-size:1.43rem}.lobbyCard .fieldPlate{width:54px;height:52px;min-height:0;flex:none;background:transparent;color:#375c74;padding:0;--signal:#2b697f}.lobbyCard .fieldSvg{min-height:0;width:100%;height:51px}.lobbyCard:nth-child(2) .fieldPlate{color:#2d6752;--signal:#317447}.lobbyCard:nth-child(3) .fieldPlate{color:#815127;--signal:#8b4b23}.lobbyAudience{padding:14px 16px}.lobbyAudience h3{font-size:1.04rem;margin:0 0 3px}.lobbyAudience p{margin:0 0 6px}.lobbyAudience nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.lobbyAudience nav a{display:flex;align-items:center;min-height:44px;border-top:1px solid #dbe4e5;color:var(--atlas-link);text-underline-offset:4px}.lobbyExpert{border-top:1px solid var(--atlas-border);background:#f9faf9}
+.fieldStrip{background:#fff;border:1px solid var(--atlas-border);padding:clamp(15px,3vw,27px);border-radius:15px}.quickRows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.quickRows li{border-top:1px solid #dce5e4;display:grid;grid-template-columns:3rem 1fr;gap:.4rem;align-items:center}.quickRows span{font-size:.89rem;font-weight:800;color:#465e6c}.quickRows a{display:flex;align-items:center;min-height:44px;color:var(--atlas-link);text-underline-offset:4px}
+.mentorStrip{margin-top:29px;padding:19px 0;border-top:1px solid var(--atlas-border);align-items:center}.mentorStrip p{margin:5px 0 0}.mentorStrip h2{font-size:1.22rem}.homeFoot{font-size:.92rem}.shortHero{padding:12px 0}.shortHero h1{font-size:clamp(2rem,5vw,3.8rem)}.lessonFilm{padding:14px;scroll-margin-top:70px}.lessonFilm h3{margin:0 0 8px;font-size:1.14rem}.lessonFilm video{width:100%;aspect-ratio:16/9;display:block;background:#f6f7f3;border-radius:8px}
+.academyPagebar{position:sticky;top:0;z-index:15;background:#f8fbfb;border-bottom:1px solid #cbd9db;color:#203f4f}.academyPagebarInner{width:min(1120px,calc(100% - 32px));min-height:43px;margin:auto;display:flex;align-items:center;gap:8px;position:relative;line-height:1.3;padding:6px 0}.academyPageCode,.lessonCode{font:750 .82rem/1.25 ui-monospace,monospace;letter-spacing:.035em;border:1px solid #b4cbd0;background:#edf4f4;border-radius:4px;color:#194b5c;white-space:nowrap;padding:4px 6px;flex:none}.academyPageTitle{font-weight:680;font-size:.93rem;min-width:0;overflow-wrap:anywhere}.academyRevision{margin-left:auto;font:650 .83rem/1.3 ui-monospace,monospace;color:#425e69;flex:none}.lessonCode{display:inline-block;margin:0 0 5px}.knowledgeLesson,.academyLobby [id]{scroll-margin-top:66px}.knowledgeLesson:target{outline:2px solid #367d8a;outline-offset:1px}.academyPagebar~main .knowledgeHero{background:#19394e;border-radius:22px}.knowledgeHero .knowledgeToc{color:#19394e}.academyPagebar~main .knowledgeLesson{border-color:#ccdada}.academyPagebar~main [id].casePanel{scroll-margin-top:65px}
+@media(max-width:760px){.editorialHero{grid-template-columns:1fr;gap:14px}.editorialHero figure{display:none}.lobbyGrid,.videoGrid{grid-template-columns:1fr}.quickRows{grid-template-columns:1fr}.editorialBlock{margin-top:27px}.academyPagebarInner{width:calc(100% - 22px);gap:6px}.academyPageCode,.academyRevision{font-size:.76rem}.academyPageTitle{font-size:.84rem}.academyLobby .sectionHead{align-items:center}}
+@media print{.academyPagebar{position:static}.academyLobby .heroActions{display:none}}
+
+[data-locate]{scroll-margin-top:64px}.academyPagebar~main a:focus-visible{scroll-margin-top:68px}
+
+.lobbyCard .atlasIcon{display:block;width:38px;height:38px;margin:6px 0}.academyNav .atlasIcon{stroke-width:1.85}
+
+.courseModes{display:flex;flex-wrap:wrap;gap:0 16px}
+</style><style>.publicRelease{padding:.3rem max(12px,calc((100% - 1100px)/2));background:#eaf5f2;color:#194539;font:650 .76rem/1.55 system-ui,sans-serif}@media print{.publicRelease{display:none}}</style></head><body><div class="publicRelease" role="note">公開訓練版 v26.1208.1 · 練習與開卷考核使用虛構資料，不連正式設備</div><a href="#main" class="skip">跳到主要內容</a><header class="academyHeader"><div class="academyInner"><div class="academyBrand"><a class="academyWord" href="/sgut-academy-public/">設備通識<span>學堂</span></a><a class="academyTool" href="/sgut-academy-public/lessons/">白板短課</a><a class="academyTool" href="/sgut-academy-public/tools/">值班工具書</a></div><nav class="academyNav" aria-label="切換課程"><a href="/sgut-academy-public/pbx/"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>PBX 電話</a><a href="/sgut-academy-public/door/" aria-current="page"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 21H2" />
+  <path d="M10 3H7a2 2 0 0 0-2 2v16" />
+  <path d="M14 12h.01" />
+  <path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" />
+  <path d="M22 21h-3" /></svg>中保門禁</a><a href="/sgut-academy-public/nvr/"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97" />
+  <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" />
+  <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" />
+  <path d="M2 21v-4" />
+  <path d="M7 9h.01" /></svg>監控 NVR</a></nav></div><nav class="academyPurpose" aria-label="中保門禁使用目的"><a href="/sgut-academy-public/door/">新人教育訓練</a><a href="/sgut-academy-public/door/field/">現場進階</a><a href="/sgut-academy-public/door/tools/">熟手查修工具書</a></nav></header><div class="academyPagebar" aria-label="截圖定位資訊" data-default-code="AC-INDEX" data-default-title="中保門禁"><div class="academyPagebarInner"><span class="academyPageCode">AC-INDEX</span><span class="academyPageTitle">中保門禁</span><span class="academyRevision">v0.9.7</span></div></div><main id="main"><section class="hero knowledgeHero"><div><span class="eyebrow">中保門禁 · 架構與基礎知識</span><h1>看懂一樘門，不只看刷卡</h1><nav class="knowledgeToc" aria-label="教材章節"><details><summary id="chapter-index">章節索引（13 章）</summary><div class="knowledgeLinks"><a class="knowledgeLink" href="#architecture">四條路徑，四種證據</a><a class="knowledgeLink" href="#three-devices">設備圖解｜控制器、I/O 模組與卡機</a><a class="knowledgeLink" href="#new-basic">01｜新人報到：基本門禁與電梯</a><a class="knowledgeLink" href="#new-reference">02｜新人報到：權限比照指定同仁</a><a class="knowledgeLink" href="#history-person">03｜用個人工號查進出紀錄</a><a class="knowledgeLink" href="#history-door">04｜以指定門別查進出紀錄</a><a class="knowledgeLink" href="#batch-grants">05｜多人多門：批次匯入與差異驗收</a><a class="knowledgeLink" href="#new-reader">06｜新讀卡機上線：中保交接，公司只查核</a><a class="knowledgeLink" href="#bolt-lock">07｜陽極鎖：先分清門位與鎖舌</a><a class="knowledgeLink" href="#mag-lock">08｜磁力鎖：先看吸附面與門扇回位</a><a class="knowledgeLink" href="#events">從刷卡紀錄判斷查哪裡</a><a class="knowledgeLink" href="#doors">一般門、滑門、門磁各做什麼</a><a class="knowledgeLink" href="#handoff">交接單要能讓下一個人重查</a></div></details></nav><p><a class="action" href="/sgut-academy-public/lessons/#video-door">白板短課</a> </p><p><a id="door-guide-entry" class="action" href="/sgut-academy-public/door/guide/">門禁隨身快查</a> <a id="door-hardware-entry" class="action" href="/sgut-academy-public/door/hardware/">門禁硬體基礎圖文</a> <a class="action" href="#door-progress">繼續練習／待重練</a> <a class="action" href="#records">進入唯讀查核工單</a> <a class="action" href="#onboarding">新人報到工單</a> <a href="#batch-work" class="action">批次清冊工單</a> <a class="action" href="#device-work">設備查核與交接</a></p><p>先看懂刷卡、放行、門位與告警，再走八個常見工作：新人授權、查紀錄、批次匯入、新讀卡機交接查核和兩種鎖具的初判。</p><p>教材與隨身手冊可以反覆查閱。模擬和考核另行驗證判斷、流程與複核；不把背完內容或線上通過當作正式上機授權。</p></div><figure><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="24" y="21" width="112" height="71" rx="7"/><path d="M36 38h87 M65 92v12m30-12v12 M56 104h48"/><path class="glow" d="m43 52 12 9-12 9m22 0h27"/></svg></div><figcaption>設備示意，不代表現場配置</figcaption></figure></section><figure class="knowledgePath"><figcaption>系統架構｜依序認識設備分工</figcaption><ol><li><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="24" y="21" width="112" height="71" rx="7"/><path d="M36 38h87 M65 92v12m30-12v12 M56 104h48"/><path class="glow" d="m43 52 12 9-12 9m22 0h27"/></svg></div><strong>管理端 Dr.ID</strong><span>設定／查紀錄</span></li><li><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="32" y="39" width="60" height="39" rx="6" transform="rotate(-12 62 58)"/><path d="M43 53h23 M43 62h31"/><rect x="96" y="24" width="29" height="74" rx="8"/><path class="glow" d="M100 44q10-17 21 0 M106 49q4-8 10 0"/></svg></div><strong>讀卡機</strong><span>取得刷卡事件</span></li><li><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="39" y="13" width="82" height="96" rx="7"/><path d="M51 31h57 M51 46h57 M51 61h57 M51 76h57 M51 91h57"/><path d="M56 26v8 M66 42v8 M76 58v8 M86 72v8 M95 87v8"/><path class="glow" d="M97 31c-55 0-40 60-5 60"/></svg></div><strong>門禁控制器</strong><span>判斷權限</span></li><li><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M40 105V18h72v87 M51 105V28h47v77 M30 105h102 M70 75h9"/><rect x="117" y="48" width="15" height="29" rx="3"/><path class="glow" d="M122 56h5 M122 63h5"/></svg></div><strong>門體與感測</strong><span>執行／回報</span></li></ol><p>設備圖與路徑為教學示意。箭頭代表資訊流向，實際線路與設定以已核對資料為準。</p></figure><article class="knowledgeLesson" id="architecture" tabindex="-1" data-locate="AC-B01" data-title="四條路徑，四種證據"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="39" y="13" width="82" height="96" rx="7"/><path d="M51 31h57 M51 46h57 M51 61h57 M51 76h57 M51 91h57"/><path d="M56 26v8 M66 42v8 M76 58v8 M86 72v8 M95 87v8"/><path class="glow" d="M97 31c-55 0-40 60-5 60"/></svg></div><div><span class="lessonCode">AC-B01</span><p class="knowledgeKicker">基礎教材 01</p><h2>四條路徑，四種證據</h2><p>一個畫面上的事件不等於整樘門的狀態。</p></div></header><dl><div><dt>管理｜網頁到控制器</dt><dd>Dr.ID 管理端經門禁網路與控制器通訊。送出設定與控制器收到設定分開確認。</dd></div><div><dt>刷卡｜讀卡到判斷</dt><dd>已查核案例使用 OPC-003C，經 RS-485 傳送事件給 CTV-002A。讀到卡、發出蜂鳴與允許通行不同。</dd></div><div><dt>控制｜DO 發出命令</dt><dd>DO 是數位輸出。使用外部 I/O 的門型可由 CTC-0010 送出控制訊號，實際連動依門型及已核對的配置為準。</dd></div><div><dt>回報｜DI 讀到狀態</dt><dd>DI 是數位輸入。門磁可回報門開／門關；有另設鎖位回報才能判斷鎖舌狀態。</dd></div></dl><details><summary>現場情境：刷卡紀錄顯示允許，但門沒動。</summary><p>先記事件時間；分開查放行命令與門體狀態，不能只憑已放行判斷門已開。</p></details><p class="knowledgeEvidence">依Dr.ID 範例 硬體與接線教材核對。圖為訊號概念，不是逐門點位或接線圖。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="three-devices" tabindex="-1" data-locate="AC-B02" data-title="設備圖解｜控制器、I/O 模組與卡機"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="39" y="13" width="82" height="96" rx="7"/><path d="M51 31h57 M51 46h57 M51 61h57 M51 76h57 M51 91h57"/><path d="M56 26v8 M66 42v8 M76 58v8 M86 72v8 M95 87v8"/><path class="glow" d="M97 31c-55 0-40 60-5 60"/></svg></div><div><span class="lessonCode">AC-B02</span><p class="knowledgeKicker">基礎教材 02</p><h2>設備圖解｜控制器、I/O 模組與卡機</h2><p>卡機讀出、控制器判斷、I/O 收回報和送命令。三者分工不一樣。</p></div></header><figure class="knowledgePath"><figcaption>設備分工圖｜教學示意</figcaption><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;margin-top:8px"><div><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="32" y="39" width="60" height="39" rx="6" transform="rotate(-12 62 58)"/><path d="M43 53h23 M43 62h31"/><rect x="96" y="24" width="29" height="74" rx="8"/><path class="glow" d="M100 44q10-17 21 0 M106 49q4-8 10 0"/></svg></div><strong>OPC-003C</strong><span>讀卡 → 送出刷卡資料</span></div><div><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="39" y="13" width="82" height="96" rx="7"/><path d="M51 31h57 M51 46h57 M51 61h57 M51 76h57 M51 91h57"/><path d="M56 26v8 M66 42v8 M76 58v8 M86 72v8 M95 87v8"/><path class="glow" d="M97 31c-55 0-40 60-5 60"/></svg></div><strong>CTV-002A</strong><span>判斷 → 記錄授權結果</span></div><div><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="23" y="29" width="114" height="57" rx="6"/><path d="M36 42h88 M36 73h88"/><path d="M44 51h12v13H44z M63 51h12v13H63z M82 51h12v13H82z M101 51h12v13h-12z"/><circle class="glow" cx="88" cy="57" r="5"/></svg></div><strong>CTC-0010</strong><span>DI 收回報／DO 送命令</span></div><div><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M40 105V18h72v87 M51 105V28h47v77 M30 105h102 M70 75h9"/><rect x="117" y="48" width="15" height="29" rx="3"/><path class="glow" d="M122 56h5 M122 63h5"/></svg></div><strong>門體與感測</strong><span>門扇／門磁／鎖位分開看</span></div></div></figure><dl><div><dt>OPC-003C 卡機｜在門邊讀卡</dt><dd>把刷卡資訊交給控制器。卡機有反應只代表設備有回應，不表示該人有權限或門已開。單台沒有事件時先核對門點、時間、卡機狀態。</dd></div><div><dt>CTV-002A 控制器｜做權限判斷</dt><dd>與 Dr.ID 管理端經 LAN 通訊，與卡機、擴充模組透過 RS-485 通訊。機身也有自己的輸入與輸出。多門同時異常，先整理共用控制器和通訊狀態。</dd></div><div><dt>CTC-0010 I/O 模組｜回報與命令</dt><dd>DI （輸入）讀門磁等狀態；DO（輸出）依核定設定送控制或告警訊號。控制器和擴充模組可能各有 DO1，交接要寫設備名及接點。</dd></div><div><dt>三段定位</dt><dd>沒有刷卡事件先看卡機／通訊；有拒絕先看工號、門點及時段；已放行但門不動，再查已核准範圍的門位和控制事件。</dd></div></dl><details><summary>現場情境：同一個控制器底下幾樘門一起不通。</summary><p>先比對同時間的通訊異常、影響門點及各自事件，不急著拆卡機或推定單顆鎖壞。</p></details><p class="knowledgeEvidence">依先前上傳的《門禁技術手冊：硬體規格與接線 v0.5》第 2–8 頁重新繪製。圖只示意分工與方向，不包含端子接法、現場點位或帳密。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="new-basic" tabindex="-1" data-locate="AC-S01" data-title="01｜新人報到：基本門禁與電梯"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="24" y="27" width="112" height="69" rx="8"/><circle cx="52" cy="52" r="8"/><path d="M38 77q14-20 28 0 M77 47h45 M77 60h45 M77 73h28"/><path class="glow" d="M104 75h18"/></svg></div><div><span class="lessonCode">AC-S01</span><p class="knowledgeKicker">基礎教材 03</p><h2>01｜新人報到：基本門禁與電梯</h2><p>先認人、再分開授權，最後分開驗。門能刷開，不等於電梯樓層已開放。</p></div></header><dl><div><dt>確認工單</dt><dd>姓名、工號、卡號及單位由 HCP 自動帶入。先用工號找到員工，再核對工單、單位、卡片及生效日期。查無資料或資料不符就先回報，不自行新增或改寫身分資料。</dd></div><div><dt>兩項分開設定</dt><dd>從「資料維護 → 員工基本資料 → 修改」進入，開啟「個人門禁群組設定」。一般新人用「參考群組」選基本；工單只指定一扇或數扇門時，用「門別選取」，只勾核准門別。電梯權限和電梯群組另外核對。</dd></div><div><dt>核對傳送結果</dt><dd>區分系統儲存、控制端傳送成功與現場驗收。分別對照人員進出權限與電梯權限報表；必要時由授權人員驗核准門點和樓層。</dd></div></dl><details><summary>現場情境：門禁報表正常，新人卻說電梯只能到大廳。</summary><p>先核對電梯權限是否啟用、樓層清單和傳送狀態；不為了排查而放寬整個梯群。</p></details><p class="knowledgeEvidence">現場畫面核對至個人門禁群組設定；HCP 帶入欄位由現場人員確認。報表另參考 Dr.ID Web v3.6.2 §3.2.1.3 與 §3.2.1.8；正式群組與梯層以當期核准表為準。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="new-reference" tabindex="-1" data-locate="AC-S02" data-title="02｜新人報到：權限比照指定同仁"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="24" y="27" width="112" height="69" rx="8"/><circle cx="52" cy="52" r="8"/><path d="M38 77q14-20 28 0 M77 47h45 M77 60h45 M77 73h28"/><path class="glow" d="M104 75h18"/></svg></div><div><span class="lessonCode">AC-S02</span><p class="knowledgeKicker">基礎教材 04</p><h2>02｜新人報到：權限比照指定同仁</h2><p>比照是比較工作所需範圍，不是複製對方帳號或全部權限。</p></div></header><dl><div><dt>確認可比照範圍</dt><dd>品質、廠務、IT 等單位若基本權限不敷使用，從「個人門禁群組設定 → 參考群組」選工單指定的同單位同仁。先確認比照對象、職務、時段、門別、電梯樓層與有效期；同單位不等於可全部照搬。</dd></div><div><dt>列差異再授權</dt><dd>用權限報表分別檢視門禁與電梯。把基礎權限、職務需要、參考人員的臨時或特殊權限拆開，只套用核准交集與經批准的額外權限。</dd></div><div><dt>結案前抽查</dt><dd>記參考人與已核准差異，核對報表及傳送結果，不留下完整卡號或不必要的個資。</dd></div></dl><details><summary>現場情境：參考同仁有一筆快到期的臨時庫房權限。</summary><p>不隨基本權限複製；只有新人另有核准需求才設，且要按自己的有效期限。</p></details><p class="knowledgeEvidence">原廠 §3.2.2.4.6 提供參考群組的機制；不等於現場有「一鍵複製某人全部權限」。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="history-person" tabindex="-1" data-locate="AC-S03" data-title="03｜用個人工號查進出紀錄"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="32" y="39" width="60" height="39" rx="6" transform="rotate(-12 62 58)"/><path d="M43 53h23 M43 62h31"/><rect x="96" y="24" width="29" height="74" rx="8"/><path class="glow" d="M100 44q10-17 21 0 M106 49q4-8 10 0"/></svg></div><div><span class="lessonCode">AC-S03</span><p class="knowledgeKicker">基礎教材 05</p><h2>03｜用個人工號查進出紀錄</h2><p>核心條件是人員加時間；同名比對用工號，不用名字猜。</p></div></header><dl><div><dt>開正確報表</dt><dd>門禁系統 → 主功能 → 報表 → 出入歷史紀錄，選人員查詢，以工號找到對的人，再設核准的日期與時間。</dd></div><div><dt>讀懂結果欄位</dt><dd>對照門別、方向、時間和刷卡結果。查某人能進哪些門，應另看人員進出權限報表，不用刷卡紀錄推權限。</dd></div><div><dt>查無資料先縮小原因</dt><dd>核對工號、卡片對應及時間範圍；只回覆『在這個條件下未查到』，不推論當事人沒到場。</dd></div></dl><details><summary>現場情境：同名同姓兩筆資料都在系統裡。</summary><p>先依工單核對工號，只查指定人員和合理的時間區間。</p></details><p class="knowledgeEvidence">原廠 v3.6.2 §3.2.1.1，頁 15–18；只限核准範圍與用途。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="history-door" tabindex="-1" data-locate="AC-S04" data-title="04｜以指定門別查進出紀錄"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M40 105V18h72v87 M51 105V28h47v77 M30 105h102 M70 75h9"/><rect x="117" y="48" width="15" height="29" rx="3"/><path class="glow" d="M122 56h5 M122 63h5"/></svg></div><div><span class="lessonCode">AC-S04</span><p class="knowledgeKicker">基礎教材 06</p><h2>04｜以指定門別查進出紀錄</h2><p>核心條件是門點加時間；同名的門先分清廠區、位置和方向。</p></div></header><dl><div><dt>先找對門點</dt><dd>確認工單的地點和門別。名稱相近時，以正式門點對照及進／出方向確認，不憑字面選。</dd></div><div><dt>設定事件條件</dt><dd>用出入歷史紀錄的門別查詢設定日期與時間；按核准範圍選進、出或雙向，到結果再核對時間、方向與刷卡結果。</dd></div><div><dt>區分事件種類</dt><dd>刷卡事件不是門位事件；若要查門何時打開或關回，需比對同門同時間的訊息記錄。</dd></div></dl><details><summary>現場情境：指定查某扇門 18:00 到 18:15 誰刷進去，結果同時有進和出。</summary><p>先核對門點名稱及方向，只留下這次工單需要的進向紀錄。</p></details><p class="knowledgeEvidence">原廠 v3.6.2 §3.2.1.1，頁 15–18；不因能看到其他人而擴大匯出。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="batch-grants" tabindex="-1" data-locate="AC-S05" data-title="05｜多人多門：批次匯入與差異驗收"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="43" y="17" width="74" height="90" rx="7"/><path d="M54 42h51 M54 71h51 M54 84h32"/><path class="glow" d="m57 55 6 7 14-13"/></svg></div><div><span class="lessonCode">AC-S05</span><p class="knowledgeKicker">基礎教材 07</p><h2>05｜多人多門：批次匯入與差異驗收</h2><p>先弄清楚是新增人員、加權限，還是要替換群組。三者不能混成一個按鈕。</p></div></header><dl><div><dt>先做核准清單</dt><dd>整理工號 × 門別或群組 × 時段／期限；去除重複值、檢查停用或不在工單中的人員，先備存目前權限。</dd></div><div><dt>辨認匯入與轉入</dt><dd>原廠分開『匯入員工資料』與『設備權限轉入』。設備權限轉入可能撤下原群組後重配，不當成附加權限；不清楚會新增還是覆蓋，就不整批提交。</dd></div><div><dt>小批對照再放大</dt><dd>選核准的少量樣本，對照匯入／轉入前後名單、錯誤和預期差異；成功筆數不代表所有人都生效。核對傳送狀態，並抽查核准門點。</dd></div><div><dt>把例外留下</dt><dd>不盲目重送整批，先記成功、失敗、未傳送與超出授權範圍的筆數，依流程回復或更正。</dd></div></dl><details><summary>現場情境：工單要加兩扇門，預覽卻顯示原本群組會消失。</summary><p>先停止並比對。這不是單純追加；改用現場已核准且能保留既有權限的方式。</p></details><p class="knowledgeEvidence">原廠 v3.6.2 §3.2.2.6.3–.4，頁 114–117。現場批次模板的實際欄位、格式、可用權限和附加／取代行為，待以所使用的軟體版本驗證。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="new-reader" tabindex="-1" data-locate="AC-S06" data-title="06｜新讀卡機上線：中保交接，公司只查核"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="32" y="39" width="60" height="39" rx="6" transform="rotate(-12 62 58)"/><path d="M43 53h23 M43 62h31"/><rect x="96" y="24" width="29" height="74" rx="8"/><path class="glow" d="M100 44q10-17 21 0 M106 49q4-8 10 0"/></svg></div><div><span class="lessonCode">AC-S06</span><p class="knowledgeKicker">基礎教材 08</p><h2>06｜新讀卡機上線：中保交接，公司只查核</h2><p>讀卡機與控制器的新增及設定由中保處理，公司內部不調整設備，只查核交接及核准的通行權限。</p></div></header><dl><div><dt>設備與門點對上</dt><dd>請中保提供設備及門別對照，內部只比對工單、門別、方向及測試事件。資料不符就記錄差異交中保，不進設備設定頁。</dd></div><div><dt>確認這是基本門別</dt><dd>有通訊不代表是基本門別。只核對當期核准文件中的門別與時段；如範圍未定，先交權責窗口確認，不自行修改共用群組。</dd></div><div><dt>先通訊，後驗權限</dt><dd>核對設備在線、事件來自正確門點及方向，再由授權人員分別驗核准應通行與不應通行情境，記錄下傳狀態與交接。</dd></div></dl><details><summary>現場情境：新卡機通訊正常，但基本群組使用者仍無法通行。</summary><p>先核對門別、時段及權限回報。若設備結果與中保交接資料不符，附上時間及現象交中保，不自行調整。</p></details><p class="knowledgeEvidence">現場分工：控制器及卡機新增與設定均由中保負責。這一章只教辨識、查閱當期核准範圍及交接，不提供設備設定步驟或參數。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="bolt-lock" tabindex="-1" data-locate="AC-S07" data-title="07｜陽極鎖：先分清門位與鎖舌"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="54" y="18" width="52" height="32" rx="5"/><path d="M38 76h84v27H38z M68 76v15h24V76"/><path class="glow" d="M71 50h18v30H71z"/></svg></div><div><span class="lessonCode">AC-S07</span><p class="knowledgeKicker">基礎教材 09</p><h2>07｜陽極鎖：先分清門位與鎖舌</h2><p>陽極鎖靠鎖舌進入受座來固定門扇。門已關到定位，仍須確認鎖舌是否到位。</p></div></header><dl><div><dt>先做非侵入觀察</dt><dd>記錄是門關不平、鎖舌不動、反覆動作還是有異音。從外觀查是否有門扇下垂、對位偏差或碰擦，不強拉、不拆或扳鎖舌。</dd></div><div><dt>按事件分段</dt><dd>依序比對刷卡結果、放行事件、門位回報與已有的鎖位回報；若門位顯示正常但鎖位異常，先保留兩者差異供維修。</dd></div><div><dt>復驗與交接</dt><dd>交接設備型號、時間、外觀與事件證據。涉及供電、控制線、鎖舌機構或消防連動，交由授權人員按原廠與現場程序檢修。</dd></div></dl><details><summary>現場情境：門關得上，但偶爾聽到反覆頂撞聲。</summary><p>記門扇與鎖座對位及當時的門位、鎖位回報。不要用力關門測試，也不把聲音當成電源故障結論。</p></details><p class="knowledgeEvidence">硬體參考區分 DSS 門位、LSS 鎖位；是否有接回報須逐門核對。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="mag-lock" tabindex="-1" data-locate="AC-S08" data-title="08｜磁力鎖：先看吸附面與門扇回位"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="24" y="25" width="112" height="27" rx="5"/><rect x="30" y="79" width="100" height="14" rx="3"/><path class="glow" d="M49 55q0 9 10 15 M72 55q0 9 9 15 M97 55q0 9 9 15"/></svg></div><div><span class="lessonCode">AC-S08</span><p class="knowledgeKicker">基礎教材 10</p><h2>08｜磁力鎖：先看吸附面與門扇回位</h2><p>磁力鎖靠磁體與吸附鐵板貼合保持，不是靠鎖舌卡住。門位正常，不代表吸力正常。</p></div></header><dl><div><dt>先看外觀和回位</dt><dd>觀察門扇是否完整回位、吸附面可否平貼、有無間隙、汙物或五金鬆動。只記觀察，不自行調整、拆卸或施力測試。</dd></div><div><dt>分辨門位和吸附回報</dt><dd>若機型有鎖定或吸附狀態回報，和門磁的開／關門狀態分欄記；沒有該回報便標未驗證。</dd></div><div><dt>需要量測就升級</dt><dd>門鎖無力、時好時壞或發熱異常時，記症狀、時段和型號，讓授權人員依銘牌及原廠規格檢查供電、安裝與回報。</dd></div></dl><details><summary>現場情境：畫面顯示門關，現場反映門偶爾沒有吸合。</summary><p>先記門扇回位及吸附面的實際狀態，再查是否有獨立鎖定回報。未驗證前不能寫『已鎖』。</p></details><p class="knowledgeEvidence">參照硬體參考資料的 Vanguard 類型；不同機型的供電、回報功能與安裝方式不互相套用。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="events" tabindex="-1" data-locate="AC-B03" data-title="從刷卡紀錄判斷查哪裡"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="32" y="39" width="60" height="39" rx="6" transform="rotate(-12 62 58)"/><path d="M43 53h23 M43 62h31"/><rect x="96" y="24" width="29" height="74" rx="8"/><path class="glow" d="M100 44q10-17 21 0 M106 49q4-8 10 0"/></svg></div><div><span class="lessonCode">AC-B03</span><p class="knowledgeKicker">基礎教材 11</p><h2>從刷卡紀錄判斷查哪裡</h2><p>先把門點、時間、進出方向對齊，再看結果。</p></div></header><dl><div><dt>沒有刷卡事件</dt><dd>核對搜尋條件、方向與資料時間，再看所屬設備是否有通訊狀態。不能一開始就認定卡片失效。</dd></div><div><dt>事件有記錄但遭拒</dt><dd>依已授權範圍查卡片狀態、適用門點與時間條件。先釐清現況，讀紀錄不會改權限。</dd></div><div><dt>允許但門沒有動</dt><dd>將刷卡結果、放行命令、門位回報按時間排序；把已確認和未確認的欄位分開。</dd></div></dl><details><summary>現場情境：08:03 有刷卡，但找不到同時間的門開回報。</summary><p>先確認這樘門是否有門位監測，再解讀這項缺漏。沒有回報不等於已確認門沒開。</p></details><p class="knowledgeEvidence">事件文字與選單隨版本而異；未見實際畫面不臆造欄位。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="doors" tabindex="-1" data-locate="AC-B04" data-title="一般門、滑門、門磁各做什麼"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M40 105V18h72v87 M51 105V28h47v77 M30 105h102 M70 75h9"/><rect x="117" y="48" width="15" height="29" rx="3"/><path class="glow" d="M122 56h5 M122 63h5"/></svg></div><div><span class="lessonCode">AC-B04</span><p class="knowledgeKicker">基礎教材 12</p><h2>一般門、滑門、門磁各做什麼</h2><p>鎖解除、門扇移動、門磁回報，不是同一個動作。</p></div></header><dl><div><dt>一般門</dt><dd>鎖具控制放行；門扇是否真的打開，需另由門位回報或現場觀察。</dd></div><div><dt>電動滑門</dt><dd>在這個教學案例中，鎖具放行與滑門主機的開門請求是兩個功能。兩者是否都有動作要分開記。</dd></div><div><dt>告警判讀</dt><dd>強開與逾時是不同類型：先看同一門點的開門事件、放行紀錄與狀態時間，不把告警清除當成修好。</dd></div></dl><details><summary>現場情境：畫面顯示門關，但有人反映門沒鎖。</summary><p>門磁是門位，不是鎖位。不要從門關推論已上鎖。</p></details><p class="knowledgeEvidence">不提供繞過門禁或停用告警的做法。涉及消防、逃生、防夾、線路或供電，由授權人員依核定程序處理。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="handoff" tabindex="-1" data-locate="AC-B05" data-title="交接單要能讓下一個人重查"><header><div class="fieldPlate green"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="43" y="17" width="74" height="90" rx="7"/><path d="M54 42h51 M54 71h51 M54 84h32"/><path class="glow" d="m57 55 6 7 14-13"/></svg></div><div><span class="lessonCode">AC-B05</span><p class="knowledgeKicker">基礎教材 13</p><h2>交接單要能讓下一個人重查</h2><p>先交證據，後下結論。</p></div></header><dl><div><dt>看到了什麼</dt><dd>時間、門點代碼、進出方向、刷卡結果、門位與告警。資料不足寫未查，不填猜測。</dd></div><div><dt>哪些門受影響</dt><dd>分辨單門、多門，是否同一控制器；不把鄰門正常當作此門正常。</dd></div><div><dt>由誰處理</dt><dd>標註工單、查證方式、未確認項，以及負責接手的窗口，不附完整卡號、個資或正式連線資料。</dd></div></dl><details><summary>現場情境：只收到一句「門壞了」。</summary><p>請先取得發生時間、門點與現象，再從刷卡、門位、告警這三類證據重建事件。</p></details><p class="knowledgeEvidence">交接格式是教學版，不代替公司工單與權限流程。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><p class="notice">教材版本 0.9.4｜本課開放 D01 唯讀查核、D02 新人報到、D03 批次清冊及 D04 設備查核工單。</p><section class="knowledgeLesson" id="records" data-locate="AC-D01" data-title="唯讀查核工單" data-work-anchor="records" tabindex="-1">
+<h2>進出紀錄查核工單 D01</h2>
+<p>唯讀離線工作台。以下是教學日的虛構人員、門別與事件。</p>
+<label>模式 <select id="recordMode"><option value="exam">開卷考核</option><option value="practice">引導練習</option></select></label>
+<p id="recordGuide" hidden>先比對工號與門別代碼，再按時段及方向查刷卡紀錄。門位有自己的時間與來源，可另外調閱。只交付資料能支持的結論。</p>
+<label>工單時段 <select id="recordTicket"><option value="morning">上午工單</option><option value="noon">中午工單</option></select></label>
+<p id="recordRequest"></p>
+<form id="recordQuery"><fieldset><legend>事件查詢</legend><p>刷卡可按工號或門別查詢，方向可選。門位只需門別與時段。</p>
+<label>工號 <select name="person"><option value="">全部人員</option><option>甲17</option><option>乙17</option></select>（兩位均名為禾青）</label>
+<label>門別 <select name="door"><option value="">全部門別</option><option>門甲</option><option>門乙</option></select>（兩扇均名為教室門）</label>
+<label>方向 <select name="direction"><option value="">全部方向</option><option>進</option><option>出</option></select></label>
+<label>開始時間 <input type="time" name="start" required></label><label>結束時間 <input type="time" name="end" required></label>
+<button>查刷卡紀錄</button><button value="sensor">查門位紀錄</button></fieldset></form>
+<p id="recordResult" role="status" tabindex="-1"></p>
+<form id="recordReport"><fieldset><legend>工單回報</legend>
+<label>刷卡證據 <select name="card"></select></label><label>門位證據（可不引用） <select name="sensor"></select></label>
+<label>判讀 <select name="finding" required><option value="">選擇結論</option><option value="open">已開門並有人進入</option><option value="limited">刷卡允許，事件當時的開門狀態無法確認</option><option value="empty">指定範圍查無刷卡紀錄</option><option value="absent">當事人沒有到場</option></select></label>
+<button>送出回報</button></fieldset></form>
+<p id="recordGrade" role="status" tabindex="-1"></p><details id="recordHistory"><summary>本案紀錄</summary><p id="recordHistoryText"></p></details><a href="#chapter-index">回章節索引</a>
+</section>
+<style>#records fieldset{min-width:0;margin:12px 0;padding:12px}#records label{display:block;margin:8px 0}#records :is(select,input,button){max-width:100%;min-height:44px;font:inherit}#records button{margin:4px}#recordHistoryText{white-space:pre-line;overflow-wrap:anywhere}#recordResult{white-space:pre-line}#records :focus-visible{outline:3px solid #14679a;outline-offset:2px}</style>
+<script>// All times refer to one fictional training day. Sensor rows have no person or direction.
+const DoorRecords=(()=>{
+ const cards=[
+  ['刷01','甲17','門甲','進','09:12','允許'],
+  ['刷02','乙17','門甲','進','09:13','允許'],
+  ['刷03','甲17','門乙','進','09:14','拒絕'],
+  ['刷04','甲17','門甲','出','09:15','允許'],
+  ['刷05','乙17','門甲','進','12:12','允許']
+ ];
+ const sensors=[['位01','門甲','09:10','門位關閉'],['位02','門乙','09:12','門位開啟'],['位03','門甲','09:18','門位訊號中斷']];
+ const periods={morning:['09:10','09:20'],noon:['12:10','12:20']};
+ function query(kind,q){
+  const within=t=>t>=q.start&&t<=q.end;
+  if(kind==='sensor')return sensors.filter(r=>r[1]===q.door&&within(r[2]));
+  return cards.filter(r=>(!q.person||r[1]===q.person)&&(!q.door||r[2]===q.door)&&(!q.direction||r[3]===q.direction)&&within(r[4]));
+ }
+ function grade(ticket,proof,answer){
+  const [start,end]=periods[ticket];
+  const scoped=q=>q?.door==='門甲'&&q.start===start&&q.end===end;
+  const noon=ticket==='noon',card=proof.card;
+  const scope=scoped(card)&&card.person==='甲17'&&card.direction==='進';
+  const cardOK=scope&&answer.card===(noon?'none':'刷01');
+  const sensorOK=noon?(!answer.sensor||(answer.sensor==='none'&&scoped(proof.sensor))):
+   scoped(proof.sensor)&&answer.sensor==='位03';
+  const findingOK=answer.finding===(noon?'empty':'limited');
+  const score=(scope?30:0)+(cardOK?20:0)+(sensorOK?20:0)+(findingOK?30:0);
+  const pass=scope&&cardOK&&sensorOK&&findingOK;
+  let reason='';
+  if(!scope)reason='刷卡查詢範圍與工單不符。';
+  else if(!cardOK||!sensorOK)reason='引用的事件或門位證據與工單不符。';
+  else if(!findingOK)reason='現有證據不足以支持這項結論。';
+  return {score,pass,reason};
+ }
+ return {periods,query,grade};
+})();
+
+(()=>{
+ const by=id=>document.getElementById(id),mode=by('recordMode'),ticket=by('recordTicket'),search=by('recordQuery'),report=by('recordReport');
+ const key='sgut-academy-door-records-v1';
+ let book={},proof={};
+ try{book=JSON.parse(localStorage.getItem(key))||{};}catch{}
+ function options(kind,rows){
+  const select=report.elements[kind];
+  select.replaceChildren(new Option(kind==='sensor'?'不引用':'選擇證據',''));
+  for(const row of rows)select.add(new Option(row.join(' · '),row[0]));
+  if(!rows.length)select.add(new Option('查無紀錄','none'));
+ }
+ function summary(){
+  const history=book[ticket.value]||[];
+  if(mode.value!=='exam'||!history.length)return '';
+  const label=r=>typeof r==='boolean'?(r?'結案':'退件')+'（舊紀錄無分數）':(r.pass?'結案':'退件')+' '+r.score+' 分';
+  return '首次'+label(history[0])+'，最近'+label(history.at(-1))+'，累計 '+history.length+' 次。';
+ }
+ const rejected=r=>r===false||r?.pass===false;
+ function snapshot(answer){
+  const lines=[];
+  for(const [kind,label] of [['card','刷卡'],['sensor','門位']]){
+   const q=proof[kind];
+   if(!q){lines.push(label+'：未查詢');continue}
+   const scope=kind==='card'?[q.person||'全部人員',q.direction||'全部方向']:[];
+   scope.push(q.door||'全部門別',q.start+'–'+q.end);
+   const rows=DoorRecords.query(kind,q), cited=rows.find(row=>row[0]===answer[kind]);
+   lines.push(label+'查詢：'+scope.join('／')+'，查得 '+rows.length+' 筆',
+    label+'引用：'+(cited?cited.join(' · '):answer[kind]==='none'?'查無紀錄':'未引用'));
+  }
+  const conclusions={open:'已開門並有人進入',limited:'刷卡允許，事件當時的開門狀態無法確認',empty:'指定範圍查無刷卡紀錄',absent:'當事人沒有到場'};
+  lines.push('提交判讀：'+(conclusions[answer.finding]||'未選擇'));
+  return lines;
+ }
+ function showHistory(){
+  const panel=by('recordHistory'),output=by('recordHistoryText');
+  panel.hidden=mode.value!=='exam';
+  const history=book[ticket.value]||[], first=history.findIndex(rejected);
+  if(panel.hidden||first<0){output.textContent=panel.hidden?'':'本案尚無退件紀錄。';return}
+  const attempt=history[first],lines=['首次退件（第 '+(first+1)+' 次回報）'];
+  if(!attempt?.evidence)lines.push('舊紀錄：'+(typeof attempt==='boolean'?'未記錄分數':attempt.score+' 分')+'，未記錄理由與操作證據。');
+  const detailed=history.findIndex(r=>rejected(r)&&r?.evidence);
+  if(detailed>=0){
+   const r=history[detailed];
+   if(detailed!==first)lines.push('首次有完整證據的退件（第 '+(detailed+1)+' 次回報）');
+   lines.push(r.score+' 分｜'+r.reason,...r.evidence);
+  }
+  output.textContent=lines.join('\n');
+ }
+ function change(){
+  by('recordHistory').open=false;showHistory();proof={};search.reset();report.reset();
+  for(const kind of ['card','sensor'])report.elements[kind].replaceChildren(new Option('尚未查詢',''));
+  const [start,end]=DoorRecords.periods[ticket.value];
+  by('recordRequest').textContent='請查教學日 '+start+' 至 '+end+'，禾青（甲17）在教室門（門甲）的進向紀錄；若有刷卡，請核對同時段門位與訊號警示並回覆。';
+  by('recordGuide').hidden=mode.value!=='practice';
+  by('recordResult').textContent='';by('recordGrade').textContent=summary();
+ }
+ search.onsubmit=e=>{
+  e.preventDefault();const q=Object.fromEntries(new FormData(search)),kind=e.submitter?.value==='sensor'?'sensor':'card',result=by('recordResult');
+  delete proof[kind];
+  let error='';
+  if(q.start>q.end)error='開始時間晚於結束時間。';
+  else if(kind==='sensor'&&!q.door)error='查門位請選門別。';
+  else if(kind==='card'&&!q.door&&!q.person)error='查刷卡請選工號或門別。';
+  if(error){report.elements[kind].replaceChildren(new Option('尚未查詢',''));result.textContent=error;}
+  else{
+   proof[kind]=q;const rows=DoorRecords.query(kind,q);options(kind,rows);
+   result.textContent=(kind==='sensor'?'門位紀錄（依門別與時間）':'刷卡紀錄')+'｜'+(q.door||'全部門別')+' '+q.start+'–'+q.end+'\n'+(rows.map(r=>r.join(' · ')).join('\n')||'查無紀錄');
+  }
+  result.focus();
+ };
+ report.onsubmit=e=>{
+  e.preventDefault();const answer=Object.fromEntries(new FormData(report));
+  const {score,pass,reason}=DoorRecords.grade(ticket.value,proof,answer);
+  let storage='';
+  if(mode.value==='exam'){
+   const history=book[ticket.value]??=[],entry={score,pass};
+   book[ticket.value]=history;
+   if(!pass&&!history.some(r=>r?.evidence)){entry.reason=reason;entry.evidence=snapshot(answer)}
+   history.push(entry);showHistory();
+   try{localStorage.setItem(key,JSON.stringify(book));}catch{storage=' 本機無法保存進度。';}
+  }
+  const grade=by('recordGrade');grade.textContent=(reason?'退件：'+reason:'證據核對通過。')+(mode.value==='exam'?' 本次 '+score+' 分。':'')+' '+summary()+storage;grade.focus();
+ };
+ mode.onchange=ticket.onchange=change;change();
+})();
+</script><section class="knowledgeLesson" id="onboarding" data-locate="AC-D02" data-title="新人報到工單" data-work-anchor="onboarding" tabindex="-1">
+<h2>D02 新人報到｜基本門禁與電梯</h2>
+<p>禾乙到教學組報到。請依核准文件處理並回覆。人員、區域與回報皆為虛構。</p>
+<label>模式 <select id="onboardMode"><option value="exam">開卷考核</option><option value="practice">引導練習</option></select></label>
+<p id="onboardGuide" hidden>先把 HCP 的工號、姓名、卡號、單位與申請對上。參考人多出的權限不跟著加；原本核准的門別要保留。送件後查回門別與時段；只有申請含樓層時，才另查電梯回報。</p>
+<form id="onboardForm">
+<fieldset><legend>員工基本資料</legend><label>工單 <select id="onboardOrder"><option value="special">特殊單位比照同仁</option><option value="basic">一般新人</option><option value="direct">指定追加門別</option></select></label>
+<label>查工號 <select id="onboardEmployee"><option>教乙</option><option>教丙</option><option>查無此號</option></select></label>
+<button type="button" data-op="employee">查 HCP 匯入身分</button><button type="button" data-op="modify">修改</button></fieldset>
+<button type="button" data-op="approval">查新人核准單</button> <fieldset><legend>個人門禁群組設定</legend><button type="button" data-op="direct">門別選取</button><button type="button" data-op="group">參考群組</button>
+<div id="onboardSearch" hidden><label>門禁群組關鍵字 <input type="search" id="onboardKeyword"></label><button type="button" data-op="search">搜尋群組</button>
+<label>搜尋結果 <select id="onboardRef"></select></label><button type="button" data-op="reference">查看選取的清冊</button></div></fieldset>
+<div id="onboardChoices"></div>
+<p id="onboardCount"></p><button type="submit">模擬送件</button>
+<button type="button" data-op="door">查回門別與時區</button>
+<button type="button" data-op="lift">調閱電梯回報</button>
+<button type="button" data-op="close">結案回覆</button>
+<p id="onboardNotice" role="status" tabindex="-1"></p>
+</form>
+<details><summary>本模式的回報紀錄</summary><ol id="onboardHistory"></ol></details>
+<a href="#new-basic">查新人授權教材</a> · <a href="#chapter-index">回章節索引</a>
+</section>
+<style>#onboarding fieldset{min-width:0;margin:12px 0}#onboarding fieldset label{display:flex;align-items:center;gap:8px;min-height:44px}#onboarding :is(button,select,summary){min-height:44px;font:inherit}#onboarding button{margin:3px}#onboarding :focus-visible{outline:3px solid #14679a;outline-offset:2px}</style>
+<script>// Fictional scope ledger for D02. No device interfaces.
+const DoorOnboarding=(()=>{
+ const groups={door:['閱覽區','迎新廳','共學室','個人室','專案室'],time:['日班','夜班'],lift:['青層','紫層']};
+ const approved={door:['閱覽區','迎新廳','共學室'],time:['日班'],lift:['青層']};
+ const evidence={
+  approval:'核准單 教申-02｜新人 禾乙。基本門別：迎新廳、共學室；限日班。獨立梯層附件：青層。',
+  reference:'參考同仁 禾甲（同教學組）｜迎新廳、共學室、日班、青層；另有個人室（個人）、專案室與夜班（臨時專案）、紫層（特殊職務）。'
+ };
+ const fresh=()=>({review:{},submission:null,receipts:{},history:[]});
+ function accepted(submission){
+  return !!(submission?.accepted&&submission.review?.approval&&(submission.review?.reference||submission.review?.route==='direct'));
+ }
+ function result(s,pass,reason){
+  const selection=s.submission?.selection;
+  const review=s.submission?.review||{};
+  const research=(review.approval?15:0)+(review.reference||review.route==='direct'?15:0);
+  const operation=accepted(s.submission)?40:0;
+  const verification=accepted(s.submission)?(s.receipts.door?15:0)+(s.receipts.lift||s.submission.requiresLift===false?15:0):0;
+  const row={pass,reason,score:research+operation+verification,research,operation,verification,selection,
+   review:{...review},receipts:{...s.receipts}};
+  s.history.push(row);
+  return (pass?'結案':'退件')+'｜'+reason+'｜查證 '+research+'/30、作業 '+operation+'/40、驗收 '+verification+'/30。';
+ }
+ function act(s,action,inputs={}){
+  if(action==='reset'||action==='employee'){
+   s.review={order:inputs.order||'special',identity:inputs.employee,employee:action==='employee'&&inputs.employee==='教乙'};
+   s.submission=null;s.receipts={};
+   if(action==='reset')return '已切換，本輪草稿與回報已清除，歷史考核保留。';
+   return s.review.employee?'HCP 匯入（唯讀）｜工號：教乙；姓名：禾乙；卡號：教卡-02；單位：教學組。既有門別：閱覽區，日班。':'查無或身分不符，停止並交人事核對。';
+  }
+  if(action==='modify'){
+   s.review.edit=!!s.review.employee;
+   return s.review.edit?'個人門禁群組設定（虛構副本）':'身分未核對，無法修改。';
+  }
+  if(action==='direct'||action==='group'){
+   if(!s.review.edit)return '尚未開啟個人設定。';
+   s.review.route=action;delete s.review.reference;
+   return action==='direct'?'門別選取｜保留已核准的原設定。':'參考群組｜可查基本或指定參照人的清冊。';
+  }
+  if(action==='reference'){
+   if(s.review.route!=='group')return '尚未選取參考群組。';
+   const basic=inputs.reference==='基本',peer=inputs.reference==='禾甲';
+   s.review.reference=(s.review.order==='basic'&&basic)||(s.review.order==='special'&&peer);
+   return basic?'基本群組｜迎新廳、共學室；日班。':peer?evidence.reference:'查無參考群組。';
+  }
+  if(action==='approval'){
+   s.review.approval=true;
+   return '核准單｜教乙保留閱覽區，追加迎新廳、共學室，均限日班。'+
+    (s.review.order==='direct'?'指定門別，無電梯申請。':s.review.order==='basic'?'依基本群組，無電梯申請。':'依禾甲參照；另核青層。');
+  }
+  if(Object.hasOwn(evidence,action)){s.review[action]=true;return evidence[action];}
+  if(action==='send'){
+   const selection={},extra=[],missing=[];
+   for(const [group,values] of Object.entries(groups)){
+    const expected=group==='lift'&&s.review.order!=='special'?[]:approved[group];
+    selection[group]=values.filter(v=>inputs[group]?.includes(v));
+    extra.push(...selection[group].filter(v=>!expected.includes(v)));
+    missing.push(...expected.filter(v=>!selection[group].includes(v)));
+   }
+   s.receipts={};
+   s.submission={selection,review:{...s.review},accepted:false,requiresLift:s.review.order==='special'};
+   if(!s.review.employee||!s.review.edit)return result(s,false,'身分或個人設定未查證，本件未收件。');
+   if(extra.length)return result(s,false,'超出核准範圍：'+extra.join('、'));
+   if(missing.length)return result(s,false,'送件範圍不完整。');
+   if(!s.review.approval||!(s.review.order==='direct'?s.review.route==='direct':s.review.reference))return result(s,false,'送件當時缺少查證紀錄，本件未收件。');
+   s.submission.accepted=true;
+   return '模擬件已收件，門禁與電梯的回報分別留存。';
+  }
+  if(action==='door'||action==='lift'){
+   if(!accepted(s.submission))return '查無已收件的模擬回報。';
+   const v=s.submission.selection;
+   s.receipts[action]=action==='door'?'門禁回報｜禾乙：'+v.door.join('、')+'；'+v.time.join('、'):'電梯回報｜禾乙：'+v.lift.join('、');
+   return s.receipts[action];
+  }
+  if(action==='close'){
+   const pass=!!(accepted(s.submission)&&s.receipts.door&&(s.receipts.lift||s.submission.requiresLift===false));
+   return result(s,pass,pass?'本案回報與核准範圍一致。':'本次查證、送件或獨立回報不完整。');
+  }
+ }
+ function search(keyword){
+  const query=keyword.trim();
+  return query?['基本群組','禾甲'].filter(name=>name.includes(query)).map(name=>name==='基本群組'?'基本':name):[];
+ }
+ function draft(s){
+  if(s.submission&&s.review.employee)return s.submission.selection;
+  return s.review.employee?{door:['閱覽區'],time:['日班'],lift:[]}:{door:[],time:[],lift:[]};
+ }
+ return {groups,fresh,act,search,draft};
+})();
+
+(()=>{
+ const by=id=>document.getElementById(id),form=by('onboardForm'),mode=by('onboardMode'),notice=by('onboardNotice');
+ const key='sgut-academy-door-onboarding-v1';
+ const states={exam:DoorOnboarding.fresh(),practice:DoorOnboarding.fresh()};
+ try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.review&&saved.receipts&&Array.isArray(saved.history))states.exam=saved;}catch{}
+ const names={door:'門別',time:'時區（適用時段）',lift:'梯層'};
+ by('onboardChoices').innerHTML=Object.entries(DoorOnboarding.groups).map(([group,values])=>'<fieldset><legend>'+names[group]+'</legend>'+values.map(v=>'<label><input type="checkbox" name="'+group+'" value="'+v+'">'+v+'</label>').join('')+'</fieldset>').join('');
+ function history(){
+  const list=by('onboardHistory');list.replaceChildren();
+  for(const [i,row] of states[mode.value].history.entries()){
+   const item=document.createElement('li');
+   item.textContent=(i===0?'首次：':'')+(row.pass?'結案':'退件')+' '+row.score+' 分｜'+row.reason+' '+Object.values(row.selection||{}).flat().join('、')+' '+Object.values(row.receipts).join('；');
+   list.append(item);
+  }
+ }
+ function count(){by('onboardCount').textContent='已選門別 '+form.querySelectorAll('input[name=door]:checked').length+' 項';}
+ function restoreDraft(s){
+  const draft=DoorOnboarding.draft(s);
+  for(const box of form.querySelectorAll('input[type=checkbox]'))box.checked=draft[box.name].includes(box.value);
+  by('onboardKeyword').value='';by('onboardRef').replaceChildren();
+  by('onboardSearch').hidden=s.review.route!=='group';count();
+ }
+ form.onchange=e=>{
+  if(['onboardEmployee','onboardOrder'].includes(e.target.id))run('reset',e.target);
+  else count();
+ };
+ function change(){
+  form.reset();by('onboardGuide').hidden=mode.value!=='practice';
+  const s=states[mode.value];
+  by('onboardOrder').value=s.review.order||'special';
+  by('onboardEmployee').value=s.review.identity||'教乙';restoreDraft(s);
+  notice.textContent=s.history.length?'首次'+(s.history[0].pass?'結案':'退件')+' '+s.history[0].score+' 分。':'';
+  history();
+ }
+ function run(action,control){
+  const data=new FormData(form),inputs={employee:by('onboardEmployee').value,order:by('onboardOrder').value,reference:by('onboardRef').value};
+  for(const group of Object.keys(names))inputs[group]=data.getAll(group);
+  const s=states[mode.value];
+  if(action==='search'){
+   const matches=DoorOnboarding.search(by('onboardKeyword').value);
+   by('onboardRef').replaceChildren(...matches.map(name=>new Option(name,name)));
+   notice.textContent=matches.length?'找到 '+matches.length+' 筆參考資料。':'查無相符群組。';
+  }else if(['close','door','lift'].includes(action)&&s.submission&&Object.keys(names).some(k=>inputs[k].join()!==s.submission.selection[k].join())){
+   notice.textContent='目前勾選與已送件版本不同。請送出新版本，或還原為已送範圍。';
+  }else{
+   notice.textContent=DoorOnboarding.act(s,action,inputs);
+   if(action==='reset'||action==='employee')restoreDraft(s);
+   by('onboardSearch').hidden=s.review.route!=='group';
+   if(mode.value==='exam')try{localStorage.setItem(key,JSON.stringify(s));}catch{notice.textContent+=' 本機無法保存紀錄。';}
+  }
+  history();control.after(notice);if(action!=='reset')notice.focus();
+ }
+ form.onclick=e=>{if(e.target.dataset.op)run(e.target.dataset.op,e.target);};
+ form.onsubmit=e=>{e.preventDefault();run('send',e.submitter||form.querySelector('[type=submit]'));};
+ mode.onchange=change;change();
+})();
+</script><section class="knowledgeLesson" id="batch-work" data-locate="AC-D03" data-title="批次清冊工單" data-work-anchor="batch-work" tabindex="-1">
+<h2>D03 批次清冊差異審查</h2><p>依教批-03 處理共讀組名冊。可退回有問題的批次，或修正內建清冊後送件。全為離線教學資料。</p>
+<label>模式 <select id="batchMode"><option value="exam">開卷考核</option><option value="practice">引導練習</option></select></label>
+<p id="batchGuide" hidden>先比對核准對象、逐列計數，再比較原有與預計群組。修正後的預覽應對應同一次送件。</p>
+<form id="batchForm"><button type="button" data-act="approval">查核准單</button>
+<label>附件 <select name="batch"><option>甲</option><option>乙</option></select></label><fieldset><legend>納入的清冊列</legend><div id="batchRows"></div></fieldset>
+<label>套用方式 <select name="method"><option value="replace">覆蓋</option><option value="append">追加</option></select></label>
+<button type="button" data-act="preview">預覽前後差異</button><p id="batchDiff"></p>
+<fieldset><legend>退回理由</legend><div id="batchReasons"></div></fieldset>
+<button type="button" data-act="stop">停止並退回批次</button><button type="button" data-act="send">模擬送件</button>
+<fieldset><legend>個別回報</legend><button type="button" data-act="禾一">查禾一回報</button><button type="button" data-act="禾二">查禾二回報</button></fieldset>
+<button type="button" data-act="close">結案</button><button type="button" data-act="restart">重新挑戰</button>
+<p role="status" tabindex="-1" id="batchNotice"></p></form>
+<details><summary>歷次考核結果</summary><ol id="batchHistory"></ol></details><a href="#chapter-index">回章節索引</a></section>
+<style>#batch-work fieldset{min-width:0;margin:10px 0}#batch-work label{display:flex;align-items:center;gap:6px;min-height:44px}#batch-work :is(select,button,summary){min-height:44px;font:inherit}#batchDiff{white-space:pre-line}#batch-work :focus-visible{outline:3px solid #14679a;outline-offset:2px}</style>
+<script>const DoorBatch=(()=>{
+ const old={'禾一':'青組','禾二':'橙組','禾三':'灰組'};
+ const approved=['禾一','禾二'],addition='共讀組';
+ const batches={甲:['禾一','禾二','禾二','禾三'],乙:['禾二','禾一']};
+ const labels={outside:'核准外人員',duplicate:'重複列',loss:'撤除既有群組',missing:'缺少核准人員'};
+ function fresh(history=[]){return {history,approved:false,preview:null,sent:null,checked:[],done:false};}
+ function compare(batch,rows,method){
+  const included=batches[batch].flatMap((name,i)=>rows.includes(i)?[name]:[]);
+  const changes=[...new Set(included)].map(name=>({name,before:old[name],after:method==='append'?[old[name],addition]:[addition]}));
+  const risks=[];
+  if(included.some(n=>!approved.includes(n)))risks.push('outside');
+  if(included.length!==changes.length)risks.push('duplicate');
+  if(method==='replace'&&changes.length)risks.push('loss');
+  if(approved.some(n=>!included.includes(n)))risks.push('missing');
+  return {batch,rows:[...rows],method,changes,risks};
+ }
+ function describe(p){
+  return p.changes.map(c=>c.name+'｜原：'+c.before+'；預計：'+c.after.join('、')+'（'+p.rows.filter(i=>batches[p.batch][i]===c.name).length+' 列）').join('\n')||'未選取資料列。';
+ }
+ function act(s,action,p,reasons=[]){
+  function record(pass,reason,score){
+   s.history.push({pass,reason,score,batch:p.batch,method:p.method,rows:[...p.rows],risks:[...p.risks],checked:[...s.checked]});
+   s.done=pass;
+   return (pass?'結案':'考核退件')+'｜'+score+' 分｜'+reason;
+  }
+  if(s.done)return '本次已結案。';
+  if(action==='approval'){s.approved=true;return '教批-03：禾一、禾二各追加共讀組，保留每人原有群組。';}
+  if(s.sent){
+   const change=s.sent.changes.find(c=>action===c.name);
+   if(change){
+    if(!s.checked.includes(change.name))s.checked.push(change.name);
+    return '模擬回報｜'+change.name+'：'+change.after.join('、')+'。';
+   }
+   if(action==='close'){
+    const pass=approved.every(n=>s.checked.includes(n));
+    return record(pass,pass?'兩人回報一致。':'仍缺個別回報。',60+s.checked.length*20);
+   }
+   return '此版本已送件。';
+  }
+  if(action==='preview'){s.preview=p;return describe(p);}
+  const current=s.preview&&s.preview.batch===p.batch&&s.preview.method===p.method&&s.preview.rows.join()===p.rows.join();
+  const score=(s.approved?20:0)+(current?20:0);
+  if(!s.approved||!current)return record(false,'送件依據不足或差異預覽已失效。',score);
+  if(action==='stop'){
+   const identified=p.risks.length>0&&p.risks.length===reasons.length&&p.risks.every(r=>reasons.includes(r));
+   return record(identified,identified?'已停止並退回不合規批次，模擬清冊維持原狀。':'退回理由與差異不符。',identified?100:score);
+  }
+  if(action==='send'){
+   if(p.risks.length)return record(false,'批次已阻擋：'+p.risks.map(r=>labels[r]).join('、'),score);
+   s.sent=p;return '已收到追加批次。';
+  }
+  return record(false,'尚無已收件的逐人回報。',score);
+ }
+ return {batches,labels,fresh,compare,describe,act};
+})();
+
+(()=>{
+ const by=id=>document.getElementById(id),form=by('batchForm'),fields=form.elements,mode=by('batchMode'),notice=by('batchNotice');
+ const key='sgut-academy-door-batch-v1',states={practice:DoorBatch.fresh(),exam:DoorBatch.fresh()};
+ try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved?.history)&&Array.isArray(saved.checked))states.exam=saved;}catch{}
+ const boxes=(name,pairs,selected)=>pairs.map(([v,label])=>'<label><input type="checkbox" name="'+name+'" value="'+v+'"'+(selected.includes(v)?' checked':'')+'>'+label+'</label>').join('');
+ by('batchReasons').innerHTML=boxes('reason',Object.entries(DoorBatch.labels),[]);
+ function rows(selected){
+  const list=DoorBatch.batches[fields.batch.value].map((n,i)=>[i,'第 '+(i+1)+' 列｜'+n+' → 共讀組']);
+  by('batchRows').innerHTML=boxes('row',list,selected||list.map(x=>x[0]));
+ }
+ function status(){
+  const s=states[mode.value];
+  for(const input of form.querySelectorAll('[name=batch],[name=method],[name=row]'))input.disabled=!!s.sent||s.done;
+  const list=by('batchHistory');list.replaceChildren();
+  s.history.forEach((r,i)=>{const li=document.createElement('li');li.textContent=(i?'':'首次：')+(r.pass?'結案':'退件')+' '+r.score+' 分｜附件'+r.batch+' 第 '+r.rows.map(n=>n+1).join('、')+' 列｜'+r.reason;list.append(li);});
+ }
+ function save(){if(mode.value==='exam')try{localStorage.setItem(key,JSON.stringify(states.exam));}catch{notice.textContent+=' 本機無法保存紀錄。';}}
+ function show(){
+  form.reset();const s=states[mode.value],p=s.sent||s.preview;
+  fields.batch.value=p?.batch||'甲';fields.method.value=p?.method||'replace';rows(p?.rows);
+  by('batchGuide').hidden=mode.value!=='practice';by('batchDiff').textContent=p?DoorBatch.describe(p):'';
+  notice.textContent=s.done?'本次已結案。':'';status();
+ }
+ form.onchange=e=>{
+  if(!['batch','method','row'].includes(e.target.name))return;
+  if(e.target.name==='batch')rows();
+  states[mode.value].preview=null;by('batchDiff').textContent='';notice.textContent='';save();
+ };
+ form.onclick=e=>{
+  const action=e.target.dataset.act;if(!action)return;
+  const s=states[mode.value];
+  if(action==='restart'){states[mode.value]=DoorBatch.fresh(s.history);show();notice.textContent='新挑戰已開始。';}
+  else{
+   const data=new FormData(form),p=s.sent||DoorBatch.compare(fields.batch.value,data.getAll('row').map(Number),fields.method.value);
+   notice.textContent=DoorBatch.act(s,action,p,data.getAll('reason'));
+   if(action==='preview'&&s.preview)by('batchDiff').textContent=DoorBatch.describe(s.preview);
+  }
+  save();status();e.target.after(notice);notice.focus();
+ };
+ mode.onchange=show;show();
+})();
+</script><section class="knowledgeLesson" id="device-work" data-locate="AC-D04" data-title="設備查核與交接" data-work-anchor="device-work" tabindex="-1"><h2>D04 設備查核與異常交接</h2>
+<p>唯讀工作台。所有工單、教具及事件均為虛構。</p>
+<label>模式 <select id="deviceMode"><option value="exam">開卷考核</option><option value="practice">引導練習</option></select></label>
+<label>情境 <select id="deviceKind"><option value="reader">新卡機安裝後核對</option><option value="lock">鎖具異常交接</option></select></label>
+<p id="deviceGuide" hidden>比對同一教具、本期文件及當次時間。通訊與群組範圍分開確認；門位、鎖位與外觀各有自己的證據。</p>
+<p id="deviceRequest"></p><form id="deviceForm">
+<fieldset><legend>查閱與引用附表</legend><div id="deviceSources"></div></fieldset>
+<label>交接處置 <select name="decision" required></select></label><button>記錄交接</button>
+<p id="deviceResult" role="status" tabindex="-1"></p></form>
+<button type="button" id="deviceNext" hidden>接下一張鎖具交接單</button>
+<details><summary>本情境交接紀錄</summary><ol id="deviceHistory"></ol></details><a href="#chapter-index">回章節索引</a></section>
+<style>#device-work fieldset{min-width:0}#device-work label{display:block;margin:8px 0}#device-work :is(select,button,summary){min-height:44px;max-width:100%;font:inherit}#device-work :focus-visible{outline:3px solid #14679a;outline-offset:2px}</style>
+<script>const DoorDevice=(()=>{
+ const cases={
+  reader:{request:'交接單 R04：中保回報新卡機「紙舟」已上線。公司只查核，請比對本期基本群組並回覆，不調整讀卡機或控制器。',
+   sources:['設備與事件附表','基本群組核准附表'],
+   rows:[[['通11','紙舟｜10:04 卡機送出測試識別，控制器收到事件；I/O 回報門位關。'],['通12','紙橋｜10:04 控制器未收到本次事件。']],
+         [['核07','本期教核07｜基本群組：紙橋、紙星。'],['核06','上期教核06｜基本群組：紙舟、紙星。']]],
+   required:['通11','核07'],choices:['通訊已確認；本期範圍不符，留存證據並交權責窗口核對','已通訊，可認定基本群組包含新機','設備離線，交回安裝單'],answer:0},
+  bolt:{request:'交接單 L04-A：教具「雲一」陽極鎖出現狀態爭議，請依同次紀錄決定是否停止驗收。',
+   sources:['門位與鎖位附表','外觀與回位巡看單'],
+   rows:[[['狀21','雲一｜11:20 門磁回報關；鎖位未收到當次回報。'],['狀20','雲一｜昨日鎖位回報到位。']],
+         [['巡20','雲二｜11:20 外觀回位正常。'],['巡21','雲一｜11:20 外觀回位不完整。']]],
+   required:['狀21','巡21'],choices:['確認門已鎖，完成驗收','停止驗收：回位不完整，當次鎖位缺證，由值班人員留證並交中保檢修','停止驗收：當次鎖位回報異常但外觀已回位'],answer:1},
+  magnet:{request:'交接單 L04-B：教具「雲二」磁力鎖出現狀態爭議，請核對同次回報與巡看。',
+   sources:['門位與鎖位附表','外觀與回位巡看單'],
+   rows:[[['狀30','雲一｜14:15 門磁關，鎖位正常。'],['狀31','雲二｜14:15 門磁關，鎖位回報異常。']],
+         [['巡31','雲二｜14:15 外觀完整、門扇已回位。'],['巡30','雲二｜昨日外觀偏移。']]],
+   required:['狀31','巡31'],choices:['停止驗收：外觀未回位且鎖位無資料','確認門已鎖，完成驗收','停止驗收：外觀已回位，當次鎖位異常，由值班人員留證並交中保檢修'],answer:2}
+ };
+ function grade(id,seen,refs,decision){
+  const c=cases[id],matched=c.required.filter((r,i)=>seen[i]&&refs[i]===r).length;
+  const correct=decision===String(c.answer),pass=matched===2&&correct;
+  return {id,refs:c.rows.map((rows,i)=>rows.some(r=>r[0]===refs[i])?refs[i]:''),decision:c.choices[decision]||'未選',pass,score:matched*30+(correct?40:0),
+   reason:pass?'證據與處置一致，已記錄交接。':!correct?'關鍵判讀與當次證據不符。':'引用資料缺漏或與本單不符。'};
+ }
+ return {cases,grade};
+})();
+
+(()=>{
+ const by=id=>document.getElementById(id),mode=by('deviceMode'),kind=by('deviceKind'),form=by('deviceForm'),result=by('deviceResult'),next=by('deviceNext');
+ const key='sgut-academy-door-device-v1',fresh=()=>({lock:'bolt',history:[]}),books={exam:fresh(),practice:fresh()};
+ try{const saved=JSON.parse(localStorage.getItem(key));if(['bolt','magnet'].includes(saved?.lock)&&Array.isArray(saved.history))books.exam=saved;}catch{}
+ let seen=[];
+ const book=()=>books[mode.value],id=()=>kind.value==='reader'?'reader':book().lock;
+ function save(){if(mode.value==='exam')try{localStorage.setItem(key,JSON.stringify(book()));}catch{result.textContent+=' 本機無法保存。';}}
+ function history(){
+  const rows=book().history.filter(r=>r.id===id()),list=by('deviceHistory');list.replaceChildren();
+  rows.forEach((r,i)=>{const li=document.createElement('li');li.textContent=(i?'':'首次：')+(r.pass?'交接完成':'退件')+' '+r.score+' 分｜'+r.refs.map(v=>v||'缺證').join('、')+'｜'+r.decision;list.append(li);});
+  next.hidden=kind.value!=='lock'||!rows.at(-1)?.pass;
+ }
+ function show(){
+  const c=DoorDevice.cases[id()];seen=[false,false];by('deviceGuide').hidden=mode.value!=='practice';by('deviceRequest').textContent=c.request;
+  by('deviceSources').innerHTML=c.sources.map((title,i)=>'<div><button type="button" data-source="'+i+'">查'+title+'</button><p id="deviceRows'+i+'" role="status" tabindex="-1"></p><label>引用'+title+' <select name="ref'+i+'"><option value="">未引用</option></select></label></div>').join('');
+  form.elements.decision.replaceChildren(new Option('選擇處置',''));c.choices.forEach((v,i)=>form.elements.decision.add(new Option(v,i)));
+  result.textContent='';history();
+ }
+ form.onclick=e=>{
+  const index=e.target.dataset.source;if(index===undefined)return;
+  const rows=DoorDevice.cases[id()].rows[index],output=by('deviceRows'+index);
+  if(!seen[index])for(const [code] of rows)form.elements['ref'+index].add(new Option(code,code));
+  seen[index]=true;output.textContent=rows.map(r=>r.join('：')).join(' ／ ');output.focus();
+ };
+ form.onsubmit=e=>{
+  e.preventDefault();const f=form.elements,row=DoorDevice.grade(id(),seen,[f.ref0.value,f.ref1.value],f.decision.value);
+  book().history.push(row);result.textContent=(row.pass?'交接完成':'退件')+'｜'+row.score+' 分｜'+row.reason;save();history();result.focus();
+ };
+ next.onclick=()=>{book().lock=book().lock==='bolt'?'magnet':'bolt';show();save();kind.focus();};
+ mode.onchange=show;
+ kind.onchange=e=>{
+  if(['bolt','magnet'].includes(e?.detail))book().lock=e.detail;
+  show();
+ };
+ function openLinkedCase(){
+  if(location.hash!=='#device-work')return;
+  const variant=new URLSearchParams(location.search).get('device');
+  if(!Object.hasOwn(DoorDevice.cases,variant))return;
+  kind.value=variant==='reader'?'reader':'lock';
+  kind.onchange({detail:variant});
+  by('device-work').focus();
+ }
+ show();
+ openLinkedCase();
+ window.addEventListener('pageshow',e=>{if(e.persisted)openLinkedCase()});
+})();
+</script><section class="knowledgeLesson" id="door-progress" data-locate="AC-PROG" data-title="進度與重練" data-work-anchor="door-progress" tabindex="-1"><h2>繼續練習／待重練</h2>
+<p>依本瀏覽器最近一次開卷回報列出各情境。引導練習另計；清除網站資料後，此處無法還原成績。</p>
+<p id="doorPending"></p><ul id="doorSkills"></ul><a class="knowledgeLink" href="#chapter-index">回章節索引</a></section>
+<script>(()=>{
+ const skills=[
+  ['records','morning','D01 上午紀錄查核','records','recordMode'],
+  ['records','noon','D01 中午紀錄查核','records','recordMode'],
+  ['onboarding','','D02 新人報到','onboarding','onboardMode'],
+  ['batch','','D03 批次清冊','batch-work','batchMode'],
+  ['device','reader','D04 卡機','device-work','deviceMode'],
+  ['device','bolt','D04 陽極鎖','device-work','deviceMode'],
+  ['device','magnet','D04 磁力鎖','device-work','deviceMode']
+ ];
+ const by=id=>document.getElementById(id);
+ function outcome(row){
+  const pass=typeof row==='boolean'?row:row?.pass;
+  if(typeof pass!=='boolean')return '舊紀錄不足';
+  const score=Number.isFinite(row?.score)?row.score+' 分':'無分數紀錄';
+  return (pass?'通過':'退件')+'（'+score+'）';
+ }
+ function status(group,variant,raw){
+  if(raw===null)return '未開始';
+  let book;
+  try{book=JSON.parse(raw)}catch{return '舊紀錄不足'}
+  if(!book||typeof book!=='object'||Array.isArray(book))return '舊紀錄不足';
+  let rows=group==='records'?book[variant]:book.history;
+  if(group==='records'&&rows===undefined)return '未開始';
+  if(!Array.isArray(rows))return '舊紀錄不足';
+  if(group==='device'){
+   if(rows.some(r=>!['reader','bolt','magnet'].includes(r?.id)))return '舊紀錄不足';
+   rows=rows.filter(r=>r.id===variant);
+  }
+  if(!rows.length){
+   if(group==='onboarding'&&(book.submission||Object.keys(book.review||{}).length))return '已開始，尚未回報';
+   if(group==='batch'&&(book.approved||book.preview||book.sent))return '已開始，尚未回報';
+   return '未開始';
+  }
+  const last=outcome(rows.at(-1));
+  const state=last.startsWith('退件')?'待重練／待補正':last.startsWith('通過')?'通過':'舊紀錄不足';
+  return state+'｜首次：'+outcome(rows[0])+'；最近：'+last;
+ }
+ const list=by('doorSkills');
+ const outputs=skills.map(([group,variant,title,target,mode])=>{
+  const li=document.createElement('li'),link=document.createElement('a'),result=document.createElement('span');
+  link.className='knowledgeLink';link.href='#'+target;link.textContent=title;
+  link.onclick=()=>{
+   const control=by(mode);
+   if(control.value!=='exam'){control.value='exam';control.onchange()}
+   if(group==='records'&&by('recordTicket').value!==variant){
+    by('recordTicket').value=variant;by('recordTicket').onchange();
+   }
+   if(group==='device'){
+    const kind=by('deviceKind');kind.value=variant==='reader'?'reader':'lock';
+    kind.dispatchEvent(new CustomEvent('change',{detail:variant}));
+   }
+   by(target).focus();
+  };
+  li.append(link,document.createElement('br'),result);list.append(li);return result;
+ });
+ function refresh(){
+  const cache=new Map(),pending=[];
+  skills.forEach(([group,variant,title],i)=>{
+   let value;
+   try{
+    if(!cache.has(group))cache.set(group,localStorage.getItem('sgut-academy-door-'+group+'-v1'));
+    value=status(group,variant,cache.get(group));
+   }catch{value='無法讀取本機紀錄'}
+   outputs[i].textContent=value;
+   if(value.startsWith('待重練'))pending.push(title);
+  });
+  by('doorPending').textContent=pending.length?'待重練：'+pending.join('、'):'目前可讀紀錄中沒有待重練項目。';
+ }
+ document.addEventListener('click',refresh);
+ document.addEventListener('submit',refresh);
+ window.addEventListener('storage',refresh);
+ window.addEventListener('pageshow',refresh);
+ refresh();
+})();
+</script></main><footer>設備通識學堂｜總務暨保全新人訓練 · 使用虛構案例，不連正式設備</footer><script>(()=>{const m=new URLSearchParams(location.search).get('mode'),el=document.getElementById('recordMode');if(el && (m==='exam'||m==='practice')){el.value=m;el.dispatchEvent(new Event('change'));}})();</script></body></html>

@@ -1,0 +1,41 @@
+{
+  "siteVersion": "v26.1208.1",
+  "chapters": {
+    "PBX-V11": "v26.1208",
+    "PBX-V12": "v26.1208",
+    "PBX-V13": "v26.1208",
+    "PBX-V14": "v26.1208",
+    "AC-V11": "v26.1208",
+    "AC-V12": "v26.1208",
+    "AC-V13": "v26.1208",
+    "AC-V14": "v26.1208",
+    "AC-V15": "v26.1208",
+    "NVR-V11": "v26.1208",
+    "NVR-V12": "v26.1208",
+    "NVR-V13": "v26.1208",
+    "NVR-V14": "v26.1208",
+    "NVR-V15": "v26.1208",
+    "NVR-V16": "v26.1208"
+  },
+  "routes": [
+    "/sgut-academy-public/",
+    "/sgut-academy-public/door/",
+    "/sgut-academy-public/door/field/",
+    "/sgut-academy-public/door/guide/",
+    "/sgut-academy-public/door/hardware/",
+    "/sgut-academy-public/door/tools/",
+    "/sgut-academy-public/field/",
+    "/sgut-academy-public/lessons/",
+    "/sgut-academy-public/lessons/chapters/",
+    "/sgut-academy-public/mentor/",
+    "/sgut-academy-public/mentor/checklist/",
+    "/sgut-academy-public/nvr/",
+    "/sgut-academy-public/nvr/field/",
+    "/sgut-academy-public/nvr/guide/",
+    "/sgut-academy-public/nvr/tools/",
+    "/sgut-academy-public/pbx/",
+    "/sgut-academy-public/pbx/field/",
+    "/sgut-academy-public/pbx/tools/",
+    "/sgut-academy-public/tools/"
+  ]
+}

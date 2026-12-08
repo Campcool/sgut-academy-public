@@ -1,0 +1,719 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>監控 NVR｜設備通識學堂</title><script defer src="/sgut-academy-public/assets/locator.js"></script><style>
+.academyBrand{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px}.academyTool{display:inline-flex;align-items:center;min-height:44px;color:#17567e;font-size:.9rem;text-underline-offset:4px}.academyPurpose{display:flex;flex-wrap:wrap;gap:8px 24px;width:min(1120px,calc(100% - 32px));margin:auto;border-top:1px solid #e1eaf2}.academyPurpose a{display:inline-flex;align-items:center;min-height:44px;color:#214f72;text-underline-offset:4px}
+.academyHeader{background:#fdfefe;border-bottom:1px solid #d5e2ef}.academyInner{width:min(1120px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 18px;min-height:70px}.academyWord{color:#142f52;text-decoration:none;font-size:1rem;white-space:nowrap;letter-spacing:.04em;font-weight:900}.academyWord span{font-size:.69rem;letter-spacing:.13em;color:#395772}.academyNav{display:flex;gap:14px}.academyNav a{min-height:44px;display:inline-flex;gap:6px;align-items:center;border-bottom:3px solid transparent;padding:5px 7px;border-radius:0;text-decoration:none;font-size:.92rem;color:#294969;font-weight:730;white-space:nowrap}.academyNav a[aria-current]{background:none;border-color:#17669c;color:#104674}.academyNav a:hover{color:#0873ad}.academyNav svg{width:18px;height:18px;flex:none}.academyHeader a:focus-visible{outline:3px solid #016cb1;outline-offset:2px}@media(max-width:650px){.academyInner{padding:8px 0 0;gap:0;align-items:flex-start;flex-direction:column}.academyNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:3px}.academyNav a{justify-content:center;padding:5px 3px;font-size:.83rem}.academyNav svg{width:16px;height:16px}}@media print{.academyHeader{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition{pointer-events:none}
+ ::view-transition-old(root){animation:110ms ease-in both academy-out}
+ ::view-transition-new(root){animation:185ms cubic-bezier(.16,.8,.35,1) both academy-in}
+ @keyframes academy-out{to{opacity:0}}
+ @keyframes academy-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+
+.fieldSvg{width:100%;height:100%;min-height:60px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.fieldSvg .gridlines{stroke:currentColor;stroke-width:.6;opacity:.22}.fieldSvg .glow,.sceneDevice .glow{stroke:var(--signal,#41aaff);stroke-width:3.4}.fieldPlate{background:radial-gradient(ellipse at 60% -20%,#294e6f,#112a44 73%);color:#c2e5ff;border-radius:14px;min-height:100px;overflow:hidden;display:grid;place-items:center;padding:6px}.fieldPlate .fieldSvg{max-height:132px}.fieldPlate.green{--signal:#6de6b5;color:#b6f7de;background:radial-gradient(ellipse at 60% -20%,#285853,#102c33 73%)}.fieldPlate.amber{--signal:#ffbe6e;color:#ffe1af;background:radial-gradient(ellipse at 60% -20%,#5d483a,#2d283a 73%)}.fieldScene{width:100%;height:auto;max-height:320px;display:block}.sceneDevice{fill:#102d4b;stroke:#a4d8ff;stroke-width:2.5;stroke-linejoin:round}.sceneDevice.mint{--signal:#6de6b5;stroke:#aff2d5}.sceneDevice.gold{--signal:#ffbe6e;stroke:#ffe2b5}
+
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#162f4d;background:#edf3fa}main,footer{width:min(1150px,calc(100% - 32px));margin:auto}main{padding:24px 0 42px}footer{border-top:1px solid #cfdeed;padding:16px 0 22px;color:#405871}h1,h2,h3,p{margin:0 0 12px}h1{line-height:1.08;font-size:clamp(2.5rem,5.1vw,4.6rem);letter-spacing:-.045em}h2,h3{line-height:1.28}a:focus-visible,summary:focus-visible{outline:3px solid #0083c9;outline-offset:3px}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:white;color:#193955;z-index:5;padding:8px}.hero{display:grid;grid-template-columns:1fr .95fr;gap:22px;align-items:center;background:radial-gradient(ellipse at 73% 5%,#21476d,#112a44 67%);color:white;border-radius:24px;padding:clamp(23px,4.5vw,54px);margin:0 0 27px;overflow:hidden}.hero p{max-width:32em;color:#e0edf9}.eyebrow{display:block;color:#9cd7ff;letter-spacing:.15em;font-size:.85rem;font-weight:800;margin:0 0 13px}.hero figure{margin:0;min-width:0}.hero figcaption{text-align:center;color:#d0e6f8;font-size:.88rem}.action{display:inline-flex;align-items:center;min-height:45px;padding:7px 14px;border-radius:9px;background:#e7f2ff;color:#134c80;text-decoration:none;font-weight:800}.action:hover{background:#cfe8ff}.trackGrid,.introFlow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.track{background:#fff;border:1px solid #ccdcea;border-radius:17px;overflow:hidden;display:flex;flex-direction:column}.track .fieldPlate{border-radius:0;min-height:130px}.trackBody{padding:17px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.track p{color:#3e5b78}.track .action{margin-top:auto}.pill{font-size:.85rem;font-weight:780;color:#20486e;background:#e3effc;padding:2px 9px;border-radius:18px;margin:0 0 10px;display:inline-block}.scenario{font-weight:760}.introFlow{list-style:none;padding:0}.introFlow li{min-width:0;background:#fff;border:1px solid #caddeb;padding:13px;border-radius:13px}.introFlow .fieldPlate{margin-bottom:10px}.introFlow p{color:#415c77;margin:6px 0 0}.notice{background:#fff;border-left:4px solid #156193;padding:12px 15px;margin:18px 0}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:8px}.fieldScene{max-height:220px}.trackGrid,.introFlow{grid-template-columns:1fr}.track{display:grid;grid-template-columns:minmax(95px,30%) 1fr}.track .fieldPlate{height:100%}}
+@media(max-width:365px){.track{display:flex}.track .fieldPlate{min-height:93px}}
+ .knowledgeHero h1{font-size:clamp(1.95rem,4.6vw,3.75rem)}.knowledgePath{margin:0 0 20px;background:#fff;padding:17px;border-radius:15px;border:1px solid #caddec}.knowledgePath figcaption,.knowledgeLesson dt{font-weight:800}.knowledgePath ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0}.knowledgePath li{position:relative}.knowledgePath li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:45px;color:#567690;font-weight:800}.knowledgePath strong,.knowledgePath span{display:block}.knowledgePath strong{margin-top:6px}.knowledgePath p,.knowledgeEvidence{color:#3b5771}.knowledgePath p{margin:10px 0 0}.knowledgeToc{margin:12px 0;color:#162f4d;background:white;border:1px solid #caddec;border-radius:12px;padding:0 14px}.knowledgeToc summary{padding:10px 0;min-height:44px;cursor:pointer;font-weight:800}.knowledgeLinks{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 17px}.knowledgeLink{display:inline-flex;align-items:center;min-height:44px;color:#0f558a;text-underline-offset:4px}.knowledgeLesson{background:white;border:1px solid #caddec;border-radius:16px;margin-bottom:17px;padding:clamp(13px,3vw,25px);scroll-margin:12px}.knowledgeLesson header{display:grid;grid-template-columns:minmax(90px,23%) 1fr;gap:14px;align-items:center}.knowledgeLesson header p{margin-bottom:3px}.knowledgeKicker{color:#365c79;font-weight:730;font-size:.9rem}.knowledgeLesson dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.knowledgeLesson dl div{border-top:2px solid #b6d7ec;padding:8px;background:#f3f8fc;border-radius:5px}.knowledgeLesson dd{margin:3px 0 0;color:#243c55}.knowledgeLesson details{background:#e7f3ff;padding:8px 12px;border-radius:8px}.knowledgeLesson details p{margin:6px 0 0}.knowledgeLesson summary{cursor:pointer;min-height:44px;align-content:center;font-weight:730}.knowledgeEvidence{margin:12px 0 0;font-size:.9rem}
+ @media(max-width:640px){.knowledgePath ol,.knowledgeLesson dl{grid-template-columns:1fr}.knowledgePath li{display:grid;grid-template-columns:minmax(88px,31%) 1fr;gap:3px 9px;align-items:center}.knowledgePath li .fieldPlate{grid-row:span 2;min-height:66px}.knowledgePath .fieldSvg,.knowledgeLesson header .fieldSvg{max-height:72px}.knowledgePath li:not(:last-child)::after{content:"↓";top:auto;right:auto;left:calc(15% - 4px);bottom:-17px}.knowledgeLesson header .fieldPlate{min-height:76px}}
+ @media print{.academyHeader,.knowledgeToc,.knowledgeReturn,.action{display:none}.knowledgeLesson{break-inside:avoid}}
+ @media(prefers-reduced-motion:no-preference){.hero figure{animation:academy-in .28s both}}
+:root{--atlas-paper:#f9faf8;--atlas-white:#fff;--atlas-ink:#162e3d;--atlas-muted:#425d69;--atlas-border:#ced9d9;--atlas-link:#205d73;--atlas-strong:#193f4f}
+html:has(.academyLobby) body{background:var(--atlas-paper);color:var(--atlas-ink)}
+.academyLobby{font:1rem/1.6 system-ui,sans-serif}.academyLobby p{color:var(--atlas-muted)}.academyLobby h1,.academyLobby h2,.academyLobby h3{letter-spacing:-.025em}.academyLobby h2{font-size:clamp(1.42rem,3vw,2.16rem)}
+.editorialHero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:clamp(20px,5vw,60px);border:1px solid var(--atlas-border);border-radius:24px;background:#edf3f1;overflow:hidden}.editorialHero h1{font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;font-size:clamp(2.2rem,5.9vw,5rem);font-weight:760;line-height:1.18;letter-spacing:-.055em}.editorialHero figure{margin:0;background:#e3edeb;border:1px solid #c8d7d5;border-radius:16px;padding:12px}.editorialHero svg{width:100%;display:block}.editorialHero .eyebrow,.overline{color:var(--atlas-link);font-weight:800;font-size:.87rem;letter-spacing:.09em;margin:0 0 8px}.heroLead{max-width:36ch}.heroActions,.shortHero nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.academyLobby .major,.academyLobby .minor{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:8px 14px;border-radius:7px;font-weight:720;text-decoration:none;border:1px solid var(--atlas-strong)}.academyLobby .major{background:var(--atlas-strong);color:#fff}.academyLobby .major:hover{background:#255b6b}.academyLobby .minor{color:var(--atlas-strong);background:#fff}.academyLobby .minor:hover{background:#dcebe8}
+.editorialBlock{margin-top:clamp(25px,4vw,51px);scroll-margin-top:70px}.sectionHead,.mentorStrip{display:flex;justify-content:space-between;align-items:flex-end;gap:9px 18px;flex-wrap:wrap;margin-bottom:11px}.sectionHead h2,.mentorStrip h2{margin:0}.subLink{color:var(--atlas-link);font-weight:750;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px}
+.lobbyGrid,.videoGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.lobbyCard,.lessonFilm{border:1px solid var(--atlas-border);background:#fff;border-radius:16px;overflow:hidden;min-width:0}.lobbyCard>header{display:flex;align-items:center;gap:13px;padding:15px;background:#e6eff6;min-height:82px}.lobbyCard:nth-child(2)>header{background:#e3f1e9}.lobbyCard:nth-child(3)>header{background:#f6ece0}.lobbyCard>header h2{margin:0;font-size:1.43rem}.lobbyCard .fieldPlate{width:54px;height:52px;min-height:0;flex:none;background:transparent;color:#375c74;padding:0;--signal:#2b697f}.lobbyCard .fieldSvg{min-height:0;width:100%;height:51px}.lobbyCard:nth-child(2) .fieldPlate{color:#2d6752;--signal:#317447}.lobbyCard:nth-child(3) .fieldPlate{color:#815127;--signal:#8b4b23}.lobbyAudience{padding:14px 16px}.lobbyAudience h3{font-size:1.04rem;margin:0 0 3px}.lobbyAudience p{margin:0 0 6px}.lobbyAudience nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.lobbyAudience nav a{display:flex;align-items:center;min-height:44px;border-top:1px solid #dbe4e5;color:var(--atlas-link);text-underline-offset:4px}.lobbyExpert{border-top:1px solid var(--atlas-border);background:#f9faf9}
+.fieldStrip{background:#fff;border:1px solid var(--atlas-border);padding:clamp(15px,3vw,27px);border-radius:15px}.quickRows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.quickRows li{border-top:1px solid #dce5e4;display:grid;grid-template-columns:3rem 1fr;gap:.4rem;align-items:center}.quickRows span{font-size:.89rem;font-weight:800;color:#465e6c}.quickRows a{display:flex;align-items:center;min-height:44px;color:var(--atlas-link);text-underline-offset:4px}
+.mentorStrip{margin-top:29px;padding:19px 0;border-top:1px solid var(--atlas-border);align-items:center}.mentorStrip p{margin:5px 0 0}.mentorStrip h2{font-size:1.22rem}.homeFoot{font-size:.92rem}.shortHero{padding:12px 0}.shortHero h1{font-size:clamp(2rem,5vw,3.8rem)}.lessonFilm{padding:14px;scroll-margin-top:70px}.lessonFilm h3{margin:0 0 8px;font-size:1.14rem}.lessonFilm video{width:100%;aspect-ratio:16/9;display:block;background:#f6f7f3;border-radius:8px}
+.academyPagebar{position:sticky;top:0;z-index:15;background:#f8fbfb;border-bottom:1px solid #cbd9db;color:#203f4f}.academyPagebarInner{width:min(1120px,calc(100% - 32px));min-height:43px;margin:auto;display:flex;align-items:center;gap:8px;position:relative;line-height:1.3;padding:6px 0}.academyPageCode,.lessonCode{font:750 .82rem/1.25 ui-monospace,monospace;letter-spacing:.035em;border:1px solid #b4cbd0;background:#edf4f4;border-radius:4px;color:#194b5c;white-space:nowrap;padding:4px 6px;flex:none}.academyPageTitle{font-weight:680;font-size:.93rem;min-width:0;overflow-wrap:anywhere}.academyRevision{margin-left:auto;font:650 .83rem/1.3 ui-monospace,monospace;color:#425e69;flex:none}.lessonCode{display:inline-block;margin:0 0 5px}.knowledgeLesson,.academyLobby [id]{scroll-margin-top:66px}.knowledgeLesson:target{outline:2px solid #367d8a;outline-offset:1px}.academyPagebar~main .knowledgeHero{background:#19394e;border-radius:22px}.knowledgeHero .knowledgeToc{color:#19394e}.academyPagebar~main .knowledgeLesson{border-color:#ccdada}.academyPagebar~main [id].casePanel{scroll-margin-top:65px}
+@media(max-width:760px){.editorialHero{grid-template-columns:1fr;gap:14px}.editorialHero figure{display:none}.lobbyGrid,.videoGrid{grid-template-columns:1fr}.quickRows{grid-template-columns:1fr}.editorialBlock{margin-top:27px}.academyPagebarInner{width:calc(100% - 22px);gap:6px}.academyPageCode,.academyRevision{font-size:.76rem}.academyPageTitle{font-size:.84rem}.academyLobby .sectionHead{align-items:center}}
+@media print{.academyPagebar{position:static}.academyLobby .heroActions{display:none}}
+
+[data-locate]{scroll-margin-top:64px}.academyPagebar~main a:focus-visible{scroll-margin-top:68px}
+
+.lobbyCard .atlasIcon{display:block;width:38px;height:38px;margin:6px 0}.academyNav .atlasIcon{stroke-width:1.85}
+
+.courseModes{display:flex;flex-wrap:wrap;gap:0 16px}
+</style><style>.publicRelease{padding:.3rem max(12px,calc((100% - 1100px)/2));background:#eaf5f2;color:#194539;font:650 .76rem/1.55 system-ui,sans-serif}@media print{.publicRelease{display:none}}</style></head><body><div class="publicRelease" role="note">公開訓練版 v26.1208.1 · 練習與開卷考核使用虛構資料，不連正式設備</div><a href="#main" class="skip">跳到主要內容</a><header class="academyHeader"><div class="academyInner"><div class="academyBrand"><a class="academyWord" href="/sgut-academy-public/">設備通識<span>學堂</span></a><a class="academyTool" href="/sgut-academy-public/lessons/">白板短課</a><a class="academyTool" href="/sgut-academy-public/tools/">值班工具書</a></div><nav class="academyNav" aria-label="切換課程"><a href="/sgut-academy-public/pbx/"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>PBX 電話</a><a href="/sgut-academy-public/door/"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 21H2" />
+  <path d="M10 3H7a2 2 0 0 0-2 2v16" />
+  <path d="M14 12h.01" />
+  <path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" />
+  <path d="M22 21h-3" /></svg>中保門禁</a><a href="/sgut-academy-public/nvr/" aria-current="page"><svg class="atlasIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97" />
+  <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" />
+  <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" />
+  <path d="M2 21v-4" />
+  <path d="M7 9h.01" /></svg>監控 NVR</a></nav></div><nav class="academyPurpose" aria-label="監控 NVR使用目的"><a href="/sgut-academy-public/nvr/">新人教育訓練</a><a href="/sgut-academy-public/nvr/field/">現場進階</a><a href="/sgut-academy-public/nvr/tools/">熟手查修工具書</a></nav></header><div class="academyPagebar" aria-label="截圖定位資訊" data-default-code="NVR-INDEX" data-default-title="監控 NVR"><div class="academyPagebarInner"><span class="academyPageCode">NVR-INDEX</span><span class="academyPageTitle">監控 NVR</span><span class="academyRevision">v0.9.7</span></div></div><main id="main"><section class="hero knowledgeHero"><div><span class="eyebrow">監控 NVR · 架構與基礎知識</span><h1>從鏡頭到硬碟，再到可交付的片段</h1><nav class="knowledgeToc" aria-label="教材章節"><details><summary id="chapter-index">章節索引（13 章）</summary><div class="knowledgeLinks"><a class="knowledgeLink" href="#architecture">影像、供電、儲存是不同路徑</a><a class="knowledgeLink" href="#network">01｜網路基礎：IP、LAN、WAN</a><a class="knowledgeLink" href="#recorder-basics">02｜NVR 基礎與功能操作</a><a class="knowledgeLink" href="#ipc-basics">03｜IPC 基礎與功能操作</a><a class="knowledgeLink" href="#enroll-camera">04｜把 IPC 加到 NVR</a><a class="knowledgeLink" href="#replace-camera">05｜IPC 故障：快速更換流程</a><a class="knowledgeLink" href="#cms-access">06｜CMS 帳號申請與權限開放</a><a class="knowledgeLink" href="#poe">07｜PoE：同一條線，資料和供電</a><a class="knowledgeLink" href="#location-map">08｜主機與 PoE 分布：沿圖找設備</a><a class="knowledgeLink" href="#inventory">09｜主機與鏡頭一覽表</a><a class="knowledgeLink" href="#playback">回放用頻道、日期和時間定位</a><a class="knowledgeLink" href="#export">匯出後還要驗檔</a><a class="knowledgeLink" href="#camera-spec">讀懂攝影機規格：IP4 3A3Z（NOVA）</a></div></details></nav><p><a class="action" href="/sgut-academy-public/lessons/#video-nvr">白板短課</a> </p><p><a class="action" id="nvr-guide-entry" href="/sgut-academy-public/nvr/guide/">NVR 隨身快查</a> <a class="action" href="#nvr-progress">繼續練習／待重練</a> <a class="action" href="#midnight">跨午夜回放工單</a> <a class="action" href="#ipc-work">IPC 新增與更換工單</a> <a class="action" href="#cms-work">CMS 權限工單</a> <a class="action" href="#poe-work">PoE 與台帳排障</a></p><p>從網路、NVR、IPC 和 PoE 基礎開始，對照實際工作：接入、換機、CMS 授權、點位圖和台帳。</p><p>教材與隨身手冊可以反覆查閱。模擬和考核另行驗證判斷、流程與複核；不把背完內容或線上通過當作正式上機授權。</p></div><figure><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M27 40h71l15 11v25H40L27 63z M99 52l25-9v43l-25-9 M64 77v17h-24"/><circle class="glow" cx="76" cy="59" r="10"/></svg></div><figcaption>設備示意，不代表現場配置</figcaption></figure></section><figure class="knowledgePath"><figcaption>系統架構｜依序認識設備分工</figcaption><ol><li><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M27 40h71l15 11v25H40L27 63z M99 52l25-9v43l-25-9 M64 77v17h-24"/><circle class="glow" cx="76" cy="59" r="10"/></svg></div><strong>IP 攝影機</strong><span>取像與編碼</span></li><li><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="23" y="29" width="114" height="57" rx="6"/><path d="M36 42h88 M36 73h88"/><path d="M44 51h12v13H44z M63 51h12v13H63z M82 51h12v13H82z M101 51h12v13h-12z"/><circle class="glow" cx="88" cy="57" r="5"/></svg></div><strong>交換網路</strong><span>傳送影像串流</span></li><li><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="39" y="13" width="82" height="96" rx="7"/><path d="M51 31h57 M51 46h57 M51 61h57 M51 76h57 M51 91h57"/><path d="M56 26v8 M66 42v8 M76 58v8 M86 72v8 M95 87v8"/><path class="glow" d="M97 31c-55 0-40 60-5 60"/></svg></div><strong>NVR 與硬碟</strong><span>收流、索引與儲存</span></li><li><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="22" y="22" width="116" height="78" rx="8"/><path d="M36 83h88 M55 79v8 M80 79v8 M105 79v8"/><path class="glow" d="m72 40 22 16-22 16z"/></svg></div><strong>回放與匯出</strong><span>查事件與驗檔</span></li></ol><p>設備圖與路徑為教學示意。箭頭代表資訊流向，實際線路與設定以已核對資料為準。</p></figure><article class="knowledgeLesson" id="architecture" tabindex="-1" data-locate="NVR-B01" data-title="影像、供電、儲存是不同路徑"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M27 40h71l15 11v25H40L27 63z M99 52l25-9v43l-25-9 M64 77v17h-24"/><circle class="glow" cx="76" cy="59" r="10"/></svg></div><div><span class="lessonCode">NVR-B01</span><p class="knowledgeKicker">基礎教材 01</p><h2>影像、供電、儲存是不同路徑</h2><p>鏡頭拍得到、螢幕看得到、錄影查得到，要分別驗證。</p></div></header><dl><div><dt>攝影機｜取像與編碼</dt><dd>鏡頭取景，編碼器把畫面轉成串流。解析度、幀率、位元率和編碼格式不是同一件事。</dd></div><div><dt>網路｜把串流送至 NVR</dt><dd>交換器承載資料；PoE 可同線供電，但前提是攝影機與交換設備相容且供電預算足夠。若非 PoE，要另核對攝影機電源。</dd></div><div><dt>NVR｜錄影與儲存</dt><dd>NVR 接收已設定的頻道，依排程、事件或機型設定寫入硬碟並建立索引。多分割畫面顯示的串流未必是實際錄下的串流。</dd></div><div><dt>時間｜跨設備對同一事件</dt><dd>對照攝影機畫面時間、NVR 回放時間、工單時間。跨午夜或設備時間偏差，要記錄差異，不從單一時間戳直接定論。</dd></div></dl><details><summary>現場情境：即時畫面正常，但昨天沒有影片。</summary><p>先確認頻道、日期與時間，再查錄影時段、儲存狀態與保留範圍；不要只憑現在有畫面就認定昨天有錄。</p></details><p class="knowledgeEvidence">系統圖是教學示意，不包含實際機房、IP、鏡頭點位或帳密。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="network" tabindex="-1" data-locate="NVR-S01" data-title="01｜網路基礎：IP、LAN、WAN"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="23" y="29" width="114" height="57" rx="6"/><path d="M36 42h88 M36 73h88"/><path d="M44 51h12v13H44z M63 51h12v13H63z M82 51h12v13H82z M101 51h12v13h-12z"/><circle class="glow" cx="88" cy="57" r="5"/></svg></div><div><span class="lessonCode">NVR-S01</span><p class="knowledgeKicker">基礎教材 02</p><h2>01｜網路基礎：IP、LAN、WAN</h2><p>用三句話記：IP 是地址，LAN 是本地網路，WAN 是通往其他網路的一側。</p></div></header><dl><div><dt>IP 與子網</dt><dd>用 IP 和子網遮罩判斷裝置是否在同一子網；跨子網是否能通，還要看閘道、路由與核准規則。地址不能跟既有設備重複。</dd></div><div><dt>LAN 與 WAN</dt><dd>LAN 通常用來連本地設備；WAN 是遠端或上游網路方向，不等於一定是公開網際網路。NVR 上的 LAN／WAN 標示要按該機型說明及網路圖辨識，不把監控設備直接連外。</dd></div><div><dt>分層看問題</dt><dd>先看是否有電與連線，再核對地址及正確網段，最後查 NVR 是否收到影像。單一網路測試成功，不等於已錄影。</dd></div></dl><details><summary>現場情境：攝影機已插線，NVR 卻找不到。</summary><p>先核對供電、交換器連線與核准的網路配置；不要先改閘道、把設備移出監控網段或開放對外連線。</p></details><p class="knowledgeEvidence">通用網路概念。正式網段、IP、閘道及實際 LAN／WAN 口用途不寫在訓練網站。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="recorder-basics" tabindex="-1" data-locate="NVR-S02" data-title="02｜NVR 基礎與功能操作"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="39" y="13" width="82" height="96" rx="7"/><path d="M51 31h57 M51 46h57 M51 61h57 M51 76h57 M51 91h57"/><path d="M56 26v8 M66 42v8 M76 58v8 M86 72v8 M95 87v8"/><path class="glow" d="M97 31c-55 0-40 60-5 60"/></svg></div><div><span class="lessonCode">NVR-S02</span><p class="knowledgeKicker">基礎教材 03</p><h2>02｜NVR 基礎與功能操作</h2><p>工作台分即時、回放、匯出和健康狀態；四者各回答不同問題。</p></div></header><dl><div><dt>即時監看</dt><dd>看頻道名稱、設備狀態和現在的畫面，先確認不是切錯主機或頻道。</dd></div><div><dt>回放與匯出</dt><dd>從回放選頻道、日期、時間；使用時間軸確認片段，按核准範圍匯出並另開驗檔。</dd></div><div><dt>檢查錄影</dt><dd>即時有畫面時，也要能查排程、儲存與錄影缺段。介面視機型與版本，不以單一指示燈代替驗證。</dd></div><div><dt>讀懂主機規格｜NVR 3H16（HISI）</dt><dd>規格表列 16 路網路影像、輸入／輸出各 320 Mbps、獨立標示 WAN 與 LAN 各一埠，並有 8 個 SATA 硬碟介面。16 路是可接入的頻道數，不等於可同時解碼 16 路高解析影像；規格表分別列出 8 MP × 4 路與 1080p × 16 路。也不要把網路埠當成 PoE 供電埠。</dd></div></dl><details><summary>現場情境：即時畫面有，凌晨紀錄沒有。</summary><p>回到正確日期與頻道查時間軸，再記錄排程、儲存或通訊異常的證據，不先改設定。</p></details><p class="knowledgeEvidence">回放及單頻道備份：《NVR3 系列基本簡易操作手冊》第 8–9 頁。主機規格：中保科《NVR 3H16（HISI）》第 2–3 頁。實際選單與設定仍依現場版本確認。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="ipc-basics" tabindex="-1" data-locate="NVR-S03" data-title="03｜IPC 基礎與功能操作"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M27 40h71l15 11v25H40L27 63z M99 52l25-9v43l-25-9 M64 77v17h-24"/><circle class="glow" cx="76" cy="59" r="10"/></svg></div><div><span class="lessonCode">NVR-S03</span><p class="knowledgeKicker">基礎教材 04</p><h2>03｜IPC 基礎與功能操作</h2><p>IPC 是網路攝影機。畫面取景、串流品質、供電和時間要分開看。</p></div></header><dl><div><dt>圖像</dt><dd>核對取景、焦距、日夜切換與逆光效果。型錄上限不等於現場畫質；不要擅自變更角度、遮罩或錄音。</dd></div><div><dt>串流</dt><dd>主／子串流可能採不同畫質與流量。要確認 NVR 在錄哪一路、使用的解析度和幀率，不只看即時小格畫面。</dd></div><div><dt>設備管理</dt><dd>依授權查完整型號、版本、時間及供電狀態。攝影機規格範例見下方「讀懂攝影機規格」；不同型號不共用數值。</dd></div></dl><details><summary>現場情境：小畫面模糊，回放卻清楚。</summary><p>先核對顯示與錄影使用的串流，勿先認定鏡頭壞了。</p></details><p class="knowledgeEvidence">通用 IPC 概念。各機型的選單、功能和規格需有版本或現場證據。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="enroll-camera" tabindex="-1" data-locate="NVR-S04" data-title="04｜把 IPC 加到 NVR"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M27 40h71l15 11v25H40L27 63z M99 52l25-9v43l-25-9 M64 77v17h-24"/><circle class="glow" cx="76" cy="59" r="10"/></svg></div><div><span class="lessonCode">NVR-S04</span><p class="knowledgeKicker">基礎教材 05</p><h2>04｜把 IPC 加到 NVR</h2><p>現場說的『學進 NVR』就是讓授權的 NVR 新增或綁定正確 IPC 到指定頻道。</p></div></header><dl><div><dt>加之前</dt><dd>核對工單、主機與目標頻道、攝影機型號、相容性、授權網路與供電；既有頻道先查是否仍有錄影或其他用途。</dd></div><div><dt>依核准方式登錄</dt><dd>由授權人員照該機型的新增或綁定方式，核對設備和頻道。帳密只在正式受控環境交付，不在教材給預設憑證。</dd></div><div><dt>一定要驗回放</dt><dd>現場確認名稱、視野、日夜、時間、即時影像，再等錄下一小段後回放，確認在正確頻道與時間。</dd></div></dl><details><summary>現場情境：NVR 顯示頻道在線，但畫面是隔壁鏡頭。</summary><p>不要結案；回工單核對標籤、視野和頻道綁定，確認後再測即時及回放。</p></details><p class="knowledgeEvidence">通用上架流程，以現場主流 IP4 系列入門。任何型號的實際選單、認證方式及相容性，仍依同型號資料與現場核對；未收齊所有型錄不影響這項練習。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="replace-camera" tabindex="-1" data-locate="NVR-S05" data-title="05｜IPC 故障：快速更換流程"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="43" y="17" width="74" height="90" rx="7"/><path d="M54 42h51 M54 71h51 M54 84h32"/><path class="glow" d="m57 55 6 7 14-13"/></svg></div><div><span class="lessonCode">NVR-S05</span><p class="knowledgeKicker">基礎教材 06</p><h2>05｜IPC 故障：快速更換流程</h2><p>快不是跳過驗收，而是先留回復資料，避免換到錯的鏡頭或接錯頻道。</p></div></header><dl><div><dt>先保留對照資料</dt><dd>記工單、故障時間、原主機／頻道／鏡頭資產代號、原視野、查到的故障證據與採用的替換型號。先排除共用 PoE 或網路異常。</dd></div><div><dt>確認相容再換</dt><dd>同型或核准替代機先核對供電、安裝、視野、串流及錄影支援。經授權按維護時窗更換；若位於高處、帶電或受管制空間，由合格人員處理。</dd></div><div><dt>保留歷史與終驗</dt><dd>不可把清除頻道或重設主機當作快速更換。同一主機與頻道分別播放最後一段舊錄影及第一段新錄影；另核對新即時視野。用實測首尾與缺段填交接，不因即時畫面恢復就判定錄影不中斷；最後更新新舊資產對照。</dd></div></dl><details><summary>現場情境：換完看得到即時畫面，歷史錄影找不到。</summary><p>先保留原紀錄及設定，不再清除頻道；核對主機、原頻道和時間，交由授權人員處理。</p></details><p class="knowledgeEvidence">訓練用核對流程；機型是否支援保留頻道與歷史索引，必須以現場證明，不先承諾。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="cms-access" tabindex="-1" data-locate="NVR-S06" data-title="06｜CMS 帳號申請與權限開放"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="24" y="27" width="112" height="69" rx="8"/><circle cx="52" cy="52" r="8"/><path d="M38 77q14-20 28 0 M77 47h45 M77 60h45 M77 73h28"/><path class="glow" d="M104 75h18"/></svg></div><div><span class="lessonCode">NVR-S06</span><p class="knowledgeKicker">基礎教材 07</p><h2>06｜CMS 帳號申請與權限開放</h2><p>申請不是開管理帳號；先界定人員、工作目的、要看的範圍和期限。</p></div></header><dl><div><dt>工單填清楚</dt><dd>列申請人、承辦角色、目的、核准的主機或攝影機、功能與有效期限。檢視即時、回放、匯出及管理不要視為同一種權限。</dd></div><div><dt>核准後最小開放</dt><dd>只授核准功能和範圍，避免共用帳號；受控地交付邀請或憑證，不在聊天或工單貼明碼。</dd></div><div><dt>從使用者角度驗證</dt><dd>由授權人員確認該角色能看正確範圍，而且看不到未授權的主機或功能。調職、到期和離職依流程回收。</dd></div></dl><details><summary>現場情境：主管只批准即時監看，但申請人也要下載影片。</summary><p>不先給匯出權；另外核對是否有經核准的調閱用途與授權範圍。</p></details><p class="knowledgeEvidence">權限控管教學。CMS 的申請入口、核准角色及畫面依內部流程，未驗證的不寫成固定選單。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="poe" tabindex="-1" data-locate="NVR-S07" data-title="07｜PoE：同一條線，資料和供電"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="23" y="29" width="114" height="57" rx="6"/><path d="M36 42h88 M36 73h88"/><path d="M44 51h12v13H44z M63 51h12v13H63z M82 51h12v13H82z M101 51h12v13h-12z"/><circle class="glow" cx="88" cy="57" r="5"/></svg></div><div><span class="lessonCode">NVR-S07</span><p class="knowledgeKicker">基礎教材 08</p><h2>07｜PoE：同一條線，資料和供電</h2><p>PoE 能用網路線送電，但設備、單埠供電與整台交換器的電力預算都要相容。</p></div></header><dl><div><dt>看相容性</dt><dd>先查 IPC 的 PoE 支援、交換器供電能力及適用標準；不要把外型相同的插頭或未核准的供電器視為可互換。</dd></div><div><dt>看兩種預算</dt><dd>比較攝影機需求、單埠額定和設備總預算；夜視或其他功能使用時，耗電可能不同，照型錄與實測值評估。</dd></div><div><dt>看影響範圍</dt><dd>只有一支異常時先查該支與該線；多支同一時段異常，優先查共用 PoE、上游連線與電源警示，不先重啟整台。</dd></div></dl><details><summary>現場情境：白天正常，晚上多支攝影機反覆斷線。</summary><p>對照發生時段及 PoE 告警，核對各埠和整機負載。現象只是線索，不直接認定供電不足。</p></details><p class="knowledgeEvidence">PoE 通用概念。生產配線、實際額定與出口操作僅供授權人員依場內圖面及設備規格檢核。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="location-map" tabindex="-1" data-locate="NVR-S08" data-title="08｜主機與 PoE 分布：沿圖找設備"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="23" y="29" width="114" height="57" rx="6"/><path d="M36 42h88 M36 73h88"/><path d="M44 51h12v13H44z M63 51h12v13H63z M82 51h12v13H82z M101 51h12v13h-12z"/><circle class="glow" cx="88" cy="57" r="5"/></svg></div><div><span class="lessonCode">NVR-S08</span><p class="knowledgeKicker">基礎教材 09</p><h2>08｜主機與 PoE 分布：沿圖找設備</h2><p>主機、PoE 交換器和鏡頭用資產代號串起來。例子只用虛構區域，不公開正式點位。</p></div></header><figure class="knowledgePath"><figcaption>設備分工圖｜教學示意</figcaption><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;margin-top:8px"><div><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="23" y="29" width="114" height="57" rx="6"/><path d="M36 42h88 M36 73h88"/><path d="M44 51h12v13H44z M63 51h12v13H63z M82 51h12v13H82z M101 51h12v13h-12z"/><circle class="glow" cx="88" cy="57" r="5"/></svg></div><strong>教學區 A｜POE-A</strong><span>供電與網路</span></div><div><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M27 40h71l15 11v25H40L27 63z M99 52l25-9v43l-25-9 M64 77v17h-24"/><circle class="glow" cx="76" cy="59" r="10"/></svg></div><strong>CAM-A01、CAM-A02</strong><span>影像來源</span></div><div><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="39" y="13" width="82" height="96" rx="7"/><path d="M51 31h57 M51 46h57 M51 61h57 M51 76h57 M51 91h57"/><path d="M56 26v8 M66 42v8 M76 58v8 M86 72v8 M95 87v8"/><path class="glow" d="M97 31c-55 0-40 60-5 60"/></svg></div><strong>REC-A｜CH01、CH02</strong><span>錄影主機／頻道</span></div></div></figure><dl><div><dt>點位圖怎麼讀</dt><dd>區域 → 機櫃 → PoE 交換器 → 鏡頭資產；錄影對應另記 NVR → 頻道。交換器的實體埠號不是 NVR 頻道號。</dd></div><div><dt>先查兩端再到現場</dt><dd>從事件鏡頭回查主機和頻道，再從鏡頭資產查所屬交換器與機櫃。能從台帳與標籤互相對上才算完成。</dd></div><div><dt>正式圖留內部</dt><dd>教學頁展示圖例與對照方法；正式內網、點位與生產資產清單放在已核准的內部位置，不隨訓練網站或原始碼發布。</dd></div></dl><details><summary>現場情境：一個模擬區域同時有三支攝影機離線。</summary><p>先用分布圖找有沒有共用交換器，再查監控狀態，避免先假定三台攝影機同時壞。</p></details><p class="knowledgeEvidence">下方點位圖只用虛構代號。實際點位及來源表目前未核對，不用假資料冒充現場。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="inventory" tabindex="-1" data-locate="NVR-S09" data-title="09｜主機與鏡頭一覽表"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="43" y="17" width="74" height="90" rx="7"/><path d="M54 42h51 M54 71h51 M54 84h32"/><path class="glow" d="m57 55 6 7 14-13"/></svg></div><div><span class="lessonCode">NVR-S09</span><p class="knowledgeKicker">基礎教材 10</p><h2>09｜主機與鏡頭一覽表</h2><p>台帳要能從主機找鏡頭，也能從鏡頭查回主機、頻道和 PoE。</p></div></header><div role="region" aria-label="可左右捲動的教學台帳" tabindex="0" style="overflow-x:auto;margin:12px 0"><table style="border-collapse:collapse;width:100%;min-width:640px;text-align:left"><caption style="text-align:left;font-weight:800;padding:8px 0">主機、頻道與鏡頭對照｜全為虛構</caption><thead><tr><th scope="col" style="padding:8px;background:#e7f1fb">主機</th><th scope="col" style="padding:8px;background:#e7f1fb">頻道</th><th scope="col" style="padding:8px;background:#e7f1fb">鏡頭</th><th scope="col" style="padding:8px;background:#e7f1fb">PoE／實體埠</th><th scope="col" style="padding:8px;background:#e7f1fb">區域</th><th scope="col" style="padding:8px;background:#e7f1fb">核對狀態</th></tr></thead><tbody><tr><td style="padding:8px;border-bottom:1px solid #caddec">REC-A</td><td style="padding:8px;border-bottom:1px solid #caddec">CH01</td><td style="padding:8px;border-bottom:1px solid #caddec">CAM-A01</td><td style="padding:8px;border-bottom:1px solid #caddec">POE-A／P04</td><td style="padding:8px;border-bottom:1px solid #caddec">教學區 A</td><td style="padding:8px;border-bottom:1px solid #caddec">示例已核對</td></tr><tr><td style="padding:8px;border-bottom:1px solid #caddec">REC-A</td><td style="padding:8px;border-bottom:1px solid #caddec">CH02</td><td style="padding:8px;border-bottom:1px solid #caddec">CAM-A02</td><td style="padding:8px;border-bottom:1px solid #caddec">POE-A／P07</td><td style="padding:8px;border-bottom:1px solid #caddec">教學區 A</td><td style="padding:8px;border-bottom:1px solid #caddec">示例待複核</td></tr><tr><td style="padding:8px;border-bottom:1px solid #caddec">REC-B</td><td style="padding:8px;border-bottom:1px solid #caddec">CH01</td><td style="padding:8px;border-bottom:1px solid #caddec">CAM-B01</td><td style="padding:8px;border-bottom:1px solid #caddec">POE-B／P02</td><td style="padding:8px;border-bottom:1px solid #caddec">教學區 B</td><td style="padding:8px;border-bottom:1px solid #caddec">示例已核對</td></tr></tbody></table></div><dl><div><dt>欄位建議</dt><dd>分兩張表：鏡頭清單用資產編號或點位找主機與頻道；主機列表用主機代號查管理側 IP 與鏡頭側網段。管理側 IP 是辨認主機用的，不填在替換鏡頭。實際位址與點位只留在受控台帳。</dd></div><div><dt>如何查回和更換</dt><dd>同一鏡頭網段可能出現在多台主機，只能縮小範圍，不能靠網段定歸屬。先核對鏡頭編號、頻道和視野；替換前再確認鏡頭側網段、子網路遮罩與核准可用位址。不從台帳上的簡寫猜遮罩。</dd></div></dl><details><summary>現場情境：兩台教學主機同列「鏡頭網段 A」。報修只寫 CAM-A01，怎麼確定是哪一台？</summary><p>用 CAM-A01 查鏡頭清單，再比對主機、原頻道與視野。REC-A 和 REC-B 都有 CH01，只有資產清單和視野相符，才可確認是 REC-A／CH01。如果台帳與畫面不一致，就先保留原表，交接核對。換機後還要驗即時與回放，再回填新舊對照與日期。</p></details><p class="knowledgeEvidence">表格資料全為教學示例，沒有正式設備、IP、位置或帳號。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="playback" tabindex="-1" data-locate="NVR-B02" data-title="回放用頻道、日期和時間定位"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><rect x="22" y="22" width="116" height="78" rx="8"/><path d="M36 83h88 M55 79v8 M80 79v8 M105 79v8"/><path class="glow" d="m72 40 22 16-22 16z"/></svg></div><div><span class="lessonCode">NVR-B02</span><p class="knowledgeKicker">基礎教材 11</p><h2>回放用頻道、日期和時間定位</h2><p>不是從最新畫面找事件，是從正確的日期和頻道查。</p></div></header><dl><div><dt>選回放，不是在即時畫面倒轉</dt><dd>NVR3 手冊第 8 頁：從下方選項開啟回放，再選要看的攝影機和回放日期。</dd></div><div><dt>用時間跳轉或拖曳時間軸</dt><dd>查找事件可先輸入時間跳轉，再用時間軸與前後跳轉縮小。先以正常速度確認起點，再用倍速略過無關片段。</dd></div><div><dt>少一段先保留證據</dt><dd>核對是否跨日、錯選鏡頭或查錯主機。畫面缺段依時間軸和系統狀態記錄，無法確認就寫未查到。</dd></div></dl><details><summary>現場情境：要找 23:58 到次日 00:07。</summary><p>兩個日期都要核對，記各段的起訖，避免只把第一天尾端當成完整片段。</p></details><p class="knowledgeEvidence">《NVR3系列 基本簡易操作手冊》 第 8 頁。手冊主畫面標示 NVR3H16，列適用 NVR3G16、NVR3G32、NVR3I08、NVR3H16；現場仍依機型及版本核對。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="export" tabindex="-1" data-locate="NVR-B03" data-title="匯出後還要驗檔"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M79 19h17l21 23v58H43V19z M96 19v25h21 M52 86h55"/><path class="glow" d="M80 41v32m-10-11 10 11 11-11"/></svg></div><div><span class="lessonCode">NVR-B03</span><p class="knowledgeKicker">基礎教材 12</p><h2>匯出後還要驗檔</h2><p>備份按鈕有反應，不代表影片正確或可播放。</p></div></header><dl><div><dt>設定開始與結束</dt><dd>NVR3 手冊第 9 頁的單一頻道範例：選時間軸尺度、標開始、拖到結束、標結束，核對頻道和起訖再儲存。1h 是該示範的時間軸選項，不是所有機型的匯出上限。</dd></div><div><dt>估容量，保留餘裕</dt><dd>粗估十進位 GB＝平均位元率（Mbps）× 秒數 ÷ 8000，再加容器、音訊與波動餘裕。單路 2 Mbps 錄 12 小時約 10.8 GB，實際以檔案或主機估算為準。</dd></div><div><dt>另開檔案，驗對內容</dt><dd>在授權的驗檔環境逐個開啟匯出檔，核對來源頻道、首尾與中間缺段。跨午夜分別比對前後兩天的片段與交界；任何一檔不能播放或少了一段，就記錄缺口，不寫成已完整交付。</dd></div></dl><details><summary>現場情境：匯出完成，但交付端播不開。</summary><p>先核對檔案大小、完整性與支援的播放器／格式。保留原始匯出檔及交付紀錄，不把轉檔當作唯一原件。</p></details><p class="knowledgeEvidence">匯出操作參考《NVR3系列 基本簡易操作手冊》第 9 頁；驗檔流程為教學建議，正式調閱依內部授權。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><article class="knowledgeLesson" id="camera-spec" tabindex="-1" data-locate="NVR-B04" data-title="讀懂攝影機規格：IP4 3A3Z（NOVA）"><header><div class="fieldPlate amber"><svg class="fieldSvg" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="gridlines" d="M20 30h120 M20 60h120 M20 90h120 M40 15v90 M80 15v90 M120 15v90"/><path d="M27 40h71l15 11v25H40L27 63z M99 52l25-9v43l-25-9 M64 77v17h-24"/><circle class="glow" cx="76" cy="59" r="10"/></svg></div><div><span class="lessonCode">NVR-B04</span><p class="knowledgeKicker">基礎教材 13</p><h2>讀懂攝影機規格：IP4 3A3Z（NOVA）</h2><p>目前以現場主流的 IP4 系列入門。以有型錄可查的 IP4 3A3Z（檔名寫 IP43A3Z）為例；IPC3A3Z 是另一款，不共用這份規格。</p></div></header><dl><div><dt>辨認同系列與不同尾碼</dt><dd>完整型號、硬體版、型錄版本或銘牌要對得上。即使都是 IP4 系列也不能直接沿用下列數值；IPC3A3Z 要另查。</dd></div><div><dt>規格讀法</dt><dd>這款攝影機列 5 MP（2880 × 1620、25 fps）、2.7–13.5 mm 電動變焦、H.265／H.264、IEEE 802.3af PoE 或 DC 12 V、IP67。換機時，逐項確認所需的視野、供電方式和錄影設定，不只比對畫素。</dd></div><div><dt>規格與現場設定分開</dt><dd>型錄的上限不等於現場已啟用。錄影品質以 NVR 的頻道、串流設定和實際回放為準。</dd></div></dl><details><summary>現場情境：兩台外型相同，但銘牌尾碼不一樣。</summary><p>先記完整型號；不要拿其中一台的供電或鏡頭參數推定另一台。</p></details><p class="knowledgeEvidence">中保科技《規格書 IP43A3Z（NOVA）》第 1–2 頁。其他廠內型號依資料取得逐步補入設備索引，不是完成課程或學習基本維修查核的前置條件。</p><a class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></article><p class="notice">教材版本 0.9.4｜本課開放 N01 回放驗檔、N02 IPC 新增與更換、N03 CMS 權限及 N04 PoE 排障。</p><section class="knowledgeLesson" id="midnight" data-locate="NVR-N01" data-title="跨午夜回放工單" data-work-anchor="midnight" tabindex="-1"><h2>N01 跨午夜回放與驗檔</h2>
+<p>工單：交付紙星主機、頻道乙，自教學日一 23:57 至教學日二 00:03 的回放，並交代中斷。本題每格代表一分鐘，首尾格均包含在範圍內。所有片段都是合成事件卡。</p>
+<label>模式 <select id="replayMode"><option value="exam">開卷考核</option><option value="practice">引導練習</option></select></label>
+<p hidden id="replayGuide">在兩日時間軸各選一段並播放，再將該段加入清單。分別開啟每一檔，核對來源、首尾及逐格連續性；兩檔要另外核對交界。不能播放或缺段就記錄缺口。</p>
+<fieldset id="replayControls"><legend>回放時間軸</legend>
+<label>主機 <select id="replayHost"><option>紙月</option><option>紙星</option></select></label>
+<label>頻道 <select id="replayChannel"><option>甲</option><option>乙</option></select></label>
+<label>時間軸 <select id="replayDay"><option value="A">教學日一</option><option value="B">教學日二</option></select></label>
+<label>起格 <select id="replayStart"></select></label><label>尾格 <select id="replayEnd"></select></label>
+<ol id="replayMinutes" aria-label="分鐘時間軸"></ol><label><input type="checkbox" id="replayManual"> 手動逐格播放</label><button id="replayPlay">播放所選區間</button><button id="replayNext" disabled>播放下一格</button><button id="replayExport">匯出此日示意段</button>
+<p id="replayFrame" role="status"></p></fieldset>
+<h3>示意匯出清單</h3><ul id="replayFiles"></ul><p>每個教學日保留一段。重新匯出該日會更新版本並清除該段的驗檔紀錄。</p>
+<details id="replayInspector"><summary>開啟驗檔工具</summary><label>清單項目 <select id="replayItem"><option value="A">第一日片段</option><option value="B">第二日片段</option></select></label>
+<button data-inspect="source">讀取來源</button><button data-inspect="first">播放首格</button><button data-inspect="last">播放尾格</button><button data-inspect="scan">逐格檢查</button><p id="replayRead" role="status" aria-live="polite"></p></details>
+<label>交接缺段 <select id="replayGap"><option value="">未填</option><option value="none">兩段皆連續</option><option value="A4">教學日一 23:59</option><option value="B1">教學日二 00:01</option><option value="B2">教學日二 00:02</option></select></label>
+<button id="replayReport">提交交接</button><p id="replayResult" role="status" tabindex="-1"></p><details><summary>操作紀錄（最近 40 筆）</summary><p id="replayFirstFail"></p><ol id="replayLog"></ol></details><a href="#chapter-index">回章節索引</a></section>
+<style>#midnight fieldset{min-width:0}#midnight label{display:block;margin:8px 0}#midnight :is(select,button,summary){min-height:44px;max-width:100%;font:inherit}#replayRead{white-space:pre-line}#midnight :focus-visible{outline:3px solid #14679a;outline-offset:2px}
+#replayMinutes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;list-style:none;gap:2px}
+#replayMinutes li{min-width:0;text-align:center;border:1px solid #9cabb9;border-radius:4px;padding:5px 0;font-size:.8rem}
+#replayMinutes span{display:block}#replayMinutes .symbol{font-size:1.65rem;line-height:1.25}
+#replayMinutes [aria-current]{outline:2px solid #174c79;outline-offset:-2px;background:#e7f1fb}
+</style>
+<script>const Replay=(()=>{
+ const fresh=()=>({files:{},history:[],log:[],firstFail:null,pending:false});
+ const time=(day,i)=>(day==='A'?'教學日一 23:'+String(55+i):'教學日二 00:'+String(i).padStart(2,'0'));
+ function restore(s){
+  s.log=Array.isArray(s.log)?s.log.slice(-40):[];
+  s.firstFail=s.firstFail||s.history.find(r=>!r.pass)||null;
+  if(s.history.length>40)s.history=[s.history[0],...s.history.slice(-39)];
+  return s;
+ }
+ function record(s,text){s.log.push(text);if(s.log.length>40)s.log.shift();}
+ function source(host,channel,day,start,end){
+  if(!['紙星','紙月'].includes(host)||!['甲','乙'].includes(channel)||!['A','B'].includes(day)||
+   !Number.isInteger(start)||!Number.isInteger(end)||start<0||end>4||start>end)return null;
+  const frames=[];
+  for(let i=start;i<=end;i++){
+   const gap=host==='紙星'&&channel==='乙'&&day==='B'&&i===1;
+   frames.push({i,card:gap?null:['圓形','方形','三角形'][(i+(channel==='乙'?1:0)+(day==='B'?1:0))%3]});
+  }
+  return {host,channel,day,start,end,frames};
+ }
+ function frame(clip,f){return time(clip.day,f.i)+'｜'+(f.card?'事件卡 '+f.card:'無事件卡（錄段中斷）');}
+ function exportClip(state,clip,played){
+  if(!clip||played!==clip.frames.length)return '本段尚未播放完畢。';
+  state.files[clip.day]={...clip,played,checks:{}};
+  state.pending=true;
+  return '已加入示意清單：'+clip.host+'／'+clip.channel+'，'+time(clip.day,clip.start)+' 至 '+time(clip.day,clip.end)+'。';
+ }
+ function inspect(file,part){
+  if(!file)return '此日尚無示意片段。';
+  file.checks[part]=true;
+  if(part==='source')return '來源：'+file.host+'／頻道'+file.channel;
+  if(part==='first'||part==='last')return frame(file,part==='first'?file.frames[0]:file.frames.at(-1));
+  return file.frames.map(f=>frame(file,f)).join('\n');
+ }
+ function grade(s,gap){
+  let score=0;const issues=[];
+  for(const day of ['A','B']){
+   const f=s.files[day],label=day==='A'?'第一日':'第二日';
+   if(!f){issues.push(label+'缺少匯出片段');continue;}
+   if(f.host!=='紙星'||f.channel!=='乙'||f.start!==(day==='A'?2:0)||f.end!==(day==='A'?4:3)||f.played!==f.frames.length){
+    issues.push(label+'來源、起訖或回放證據不符');continue;
+   }
+   score+=25;
+   if(['source','first','last','scan'].every(k=>f.checks[k]))score+=15;
+   else issues.push(label+'驗檔紀錄不完整');
+  }
+  const second=s.files.B;
+  const observed=second?.host==='紙星'&&second.channel==='乙'&&second.checks.scan&&second.frames.some(f=>f.i===1&&f.card===null);
+  if(observed&&gap==='B1')score+=20;else issues.push('缺段交接缺少逐格證據或與事件卡不符');
+  const row={score,pass:issues.length===0,issues,gap};
+  s.pending=false;
+  s.history.push(row);if(!s.firstFail&&!row.pass)s.firstFail=row;
+  if(s.history.length>40)s.history.splice(1,1);return row;
+ }
+ return {fresh,restore,record,time,source,frame,exportClip,inspect,grade};
+})();
+
+(()=>{
+ const by=s=>document.getElementById('replay'+s),mode=by('Mode'),day=by('Day');
+ const states={exam:Replay.fresh(),practice:Replay.fresh()},key='sgut-academy-nvr-replay-v1';
+ try{const old=JSON.parse(localStorage.getItem(key));if(old?.files&&Array.isArray(old.history))states.exam=Replay.restore(old);}catch{}
+ let clip=null,played=0,timer;
+ const state=()=>states[mode.value];
+ function save(){if(mode.value==='exam')try{localStorage.setItem(key,JSON.stringify(state()));}catch{by('Result').textContent+=' 本機無法保存。';}}
+ function list(){
+  const files=by('Files');files.replaceChildren();
+  for(const d of ['A','B']){
+   const f=state().files[d],li=document.createElement('li'),label=d==='A'?'第一日':'第二日';
+   let status=clip?.day===d&&played===clip.frames.length?'已回放，待匯出':'待回放';
+   if(f){
+    const checked=['source','first','last','scan'].every(k=>f.checks[k]);
+    status='已匯出／'+(checked?'已驗':'待驗檔')+'｜'+f.host+'／'+f.channel+'｜'+Replay.time(d,f.start)+' 至 '+Replay.time(d,f.end);
+   }
+   li.textContent=label+'：'+status;files.append(li);
+  }
+ }
+ function journal(){
+  const s=state(),log=by('Log');log.replaceChildren();
+  for(const text of s.log){const item=document.createElement('li');item.textContent=text;log.append(item);}
+  by('FirstFail').textContent=s.firstFail?'首次退件 '+s.firstFail.score+' 分｜'+s.firstFail.issues.join('；'):'';
+ }
+ function note(text){Replay.record(state(),text);journal();save();}
+ function minutes(){
+  const symbols={'圓形':'●','方形':'■','三角形':'▲'};
+  by('Minutes').innerHTML=Array.from({length:5},(_,i)=>{
+   const f=clip?.frames.slice(0,played).find(frame=>frame.i===i),current=!!f&&clip.frames[played-1]===f;
+   const selected=i>=+by('Start').value&&i<=+by('End').value;
+   return '<li'+(current?' aria-current="time"':'')+'><span>'+Replay.time(day.value,i).slice(-5)+'</span><span class="symbol" aria-hidden="true">'+(f?(symbols[f.card]||'×'):'·')+'</span><span>'+(f?(f.card||'缺段'):(selected?'待播':'範圍外'))+'</span><span>'+(current?'播放格':'')+'</span></li>';
+  }).join('');
+ }
+ function cancel(){clearTimeout(timer);clip=null;played=0;by('Next').disabled=true;by('Frame').textContent='';}
+ function axis(){
+  for(const id of ['Start','End']){
+   const el=by(id);el.replaceChildren();for(let i=0;i<5;i++)el.add(new Option(Replay.time(day.value,i),i));
+   el.value=id==='Start'?'0':'4';
+  }
+ }
+ function summary(){const s=state(),h=s.history;return (s.pending?'片段已更新，待重新提交驗檔結果。':'')+(h.length?'首次'+(h[0].pass?'結案':'退件')+' '+h[0].score+' 分；最近'+(h.at(-1).pass?'結案':'退件')+' '+h.at(-1).score+' 分。':'');}
+ function show(){cancel();axis();minutes();list();journal();by('Guide').hidden=mode.value!=='practice';by('Read').textContent='';by('Gap').value='';by('Inspector').open=false;by('Result').textContent=summary();}
+ by('Controls').onchange=e=>{cancel();if(e.target===day)axis();minutes();list();};
+ const manual=by('Manual');
+ manual.checked=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function advance(){
+  if(!clip||played>=clip.frames.length)return;
+  by('Frame').textContent=Replay.frame(clip,clip.frames[played++]);minutes();
+  by('Next').disabled=!manual.checked||played===clip.frames.length;
+  if(played===clip.frames.length){
+   by('Frame').textContent+='｜本段播放完畢';list();note('回放完成｜'+clip.host+'／'+clip.channel+' '+Replay.time(clip.day,clip.start)+' 至 '+Replay.time(clip.day,clip.end));
+  }else if(!manual.checked)timer=setTimeout(advance,650);
+ }
+ by('Next').onclick=advance;
+ by('Play').onclick=()=>{
+  cancel();clip=Replay.source(by('Host').value,by('Channel').value,day.value,+by('Start').value,+by('End').value);minutes();
+  if(!clip){by('Frame').textContent='起格不可晚於尾格。';note('回放拒絕｜起格晚於尾格');return;}
+  note('開始回放｜'+clip.host+'／'+clip.channel+' '+Replay.time(clip.day,clip.start));advance();
+ };
+ by('Export').onclick=()=>{
+  const msg=Replay.exportClip(state(),clip,played);by('Frame').textContent=msg;
+  if(clip&&played===clip.frames.length){by('Read').textContent='';by('Result').textContent=summary();list();}
+  note('匯出｜'+msg);
+ };
+ by('Inspector').onclick=e=>{
+  const part=e.target.dataset.inspect;if(!part)return;
+  const d=by('Item').value,msg=Replay.inspect(state().files[d],part);
+  by('Read').textContent=msg;list();note('驗檔｜'+(d==='A'?'第一日':'第二日')+' '+({source:'來源',first:'首格',last:'尾格',scan:'逐格'})[part]+'｜'+msg);
+ };
+ by('Item').onchange=()=>{by('Read').textContent='';};
+ by('Report').onclick=()=>{const r=Replay.grade(state(),by('Gap').value),out=by('Result');out.textContent=(r.pass?'結案':'退件')+' '+r.score+' 分。'+r.issues.join('；')+' '+summary();out.focus();note('交接｜'+(r.pass?'結案':'退件')+r.score+' 分 '+r.issues.join('；'));};
+ mode.onchange=show;show();
+})();
+</script><section class="knowledgeLesson" id="ipc-work" data-locate="NVR-N02" data-title="IPC 新增與更換工單" data-work-anchor="ipc-work" tabindex="-1"><h2>N02 IPC 新增與故障更換</h2>
+<p>在工作副本核對教學展牌。主機、資產、格式及錄段全部虛構。位址選單只是預設教材資料，不會掃描或連接網路。</p>
+<label>模式 <select id="ipcMode"><option value="exam">開卷考核</option><option value="practice">引導練習</option></select></label>
+<label>工單 <select id="ipcCase"><option value="add">新增｜共讀展牌</option><option value="replace">更換｜紙船展牌</option></select></label>
+<p id="ipcGuide" hidden>先用資產或點位查主機與頻道，再核對鏡頭側與核准資料；網段相同不是主機歸屬證據。更換時分別播放舊、新錄影，記下中斷與台帳對照。</p>
+<p id="ipcState"></p><form id="ipcForm">
+<button type="button" data-op="ticket">查核准工單</button><button type="button" data-op="inventory">查頻道與相容清冊</button>
+<fieldset><legend>虛構鏡頭清單與離線搜尋</legend>
+<label>鏡頭編號或點位 <select name="lookup"><option>展01</option><option>展02</option><option>紙舟角</option><option>折帆角</option><option>未列點位</option></select></label><button type="button" data-op="lookup">反查主機與頻道</button>
+<label>搜尋側 <select name="side"><option>管理側</option><option>鏡頭側</option></select></label><label>遮罩 <select name="mask"><option>未明</option><option>/24</option></select></label>
+<label>候選位址 <select name="address"><option>192.0.2.30</option><option>192.0.2.41</option><option>192.0.2.42</option></select></label>
+<button type="button" data-op="discover">搜尋模擬設備</button></fieldset>
+<fieldset><legend>工作副本與台帳草稿</legend>
+<label>主機 <select name="host"><option>紙星</option><option>紙月</option></select></label>
+<label>頻道 <select name="channel"><option>一</option><option>二</option><option>三</option></select></label>
+<label>資產 <select name="asset"><option>霧片</option><option>雲片</option><option>帆片</option></select></label>
+<label>展牌視野 <select name="view"><option>三角</option><option>雙圓</option><option>方帆</option></select></label>
+<label id="ipcArchive">副本歷史索引 <select name="archive"><option>保留索引</option><option>空白索引</option></select></label>
+<button type="button" data-op="map">產生模擬映射</button><button type="button" data-op="ledger">核對並正式登錄台帳</button></fieldset>
+<fieldset><legend>視野與錄段</legend><button type="button" data-op="live">查看即時卡</button><button type="button" data-op="new">播放新錄段卡</button>
+<div id="ipcReplace"><button type="button" data-op="old">播放舊錄段卡</button><label>中斷期間 <select name="gap"><option>無中斷</option><option>09:56–10:08</option><option>09:54–10:10</option></select></label><button type="button" data-op="gap">登錄中斷</button></div>
+<figure id="ipcCard" hidden><div id="ipcScene" aria-hidden="true"></div><figcaption id="ipcCaption"></figcaption></figure></fieldset>
+<button type="button" data-op="stop">停止並交接</button><button type="button" data-op="close">提交驗收</button><button type="button" data-op="retry">重開本單副本</button>
+<p id="ipcNotice" role="status"></p></form>
+<details><summary>首次退件與最近 40 筆操作</summary><p id="ipcFirst"></p><ol id="ipcLog"></ol></details><a href="#chapter-index">回章節索引</a></section>
+<style>#ipc-work fieldset{min-width:0;margin:12px 0}#ipc-work label{display:block;margin:8px 0}#ipc-work :is(button,select,summary){min-height:44px;max-width:100%;font:inherit}#ipcCard:not([hidden]){display:block;padding:14px;background:#e6f1fa;border:1px solid #315e83;border-radius:8px}#ipc-work :focus-visible{outline:3px solid #14679a;outline-offset:2px}
+#ipcCard{margin:10px 0}#ipcScene{display:flex;gap:8px;align-items:center}
+.ipcShot{display:inline-flex;position:relative;align-items:center;justify-content:center;gap:4px;width:75px;height:48px;border:2px solid #294662;background:white}
+.ipcShot i{width:17px;height:17px;background:#294662}.ipcRound{border-radius:50%}.ipcSail{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ipcFilm{border-block:5px dotted #294662}.ipcPast{border-inline:double 5px #294662}.ipcNow{border-radius:12px}
+</style>
+<script>const Ipc=(()=>{
+ const cases={
+  add:{lookup:'展01',site:'紙舟角',address:'192.0.2.41',side:'鏡頭側',mask:'/24',host:'紙星',channel:'三',asset:'雲片',view:'雙圓',old:'空',title:'新增｜共讀展牌'},
+  replace:{lookup:'展02',site:'折帆角',address:'192.0.2.42',side:'鏡頭側',mask:'/24',host:'紙月',channel:'二',asset:'帆片',view:'方帆',old:'舊帆',title:'更換｜紙船展牌'}
+ };
+ const assets={雲片:['L','雙圓'],帆片:['L','方帆'],霧片:['Q','三角']};
+ const pictures={雙圓:'● ●',方帆:'■ ▲',三角:'▲ ▲'};
+ const fresh=()=>({revision:2,assessment:{phase:'new',first:null,latest:null},read:{},mapping:null,seen:{},ledger:null,first:null,log:[],status:'待處理',fault:''});
+ function act(id,s,op,p={}){
+  const c=cases[id],replacement=id==='replace';
+  const target=c.host+'／'+c.channel;
+  const snapshot=target+'｜'+c.old+' → '+c.asset;
+  const score=()=>20*Number(!!(s.read.ticket&&s.read.inventory))+20*Number(!!s.mapping)+20*Number(!!(s.seen.live&&s.seen.new))+20*Number(replacement?!!(s.seen.old&&s.seen.gap):!!s.seen.live)+20*Number(!!s.ledger);
+  // Older snapshots may mix operation rejections and submitted assessments.
+  const assessment=s.assessment??={phase:s.status==='已結案'?'passed':s.status==='停止交接'?'stopped':'working',legacy:true,first:null,latest:null};
+  if(assessment.legacy&&!assessment.latest&&s.status==='已結案')assessment.latest={pass:true};
+  function submitted(pass,score){
+   const row={pass,score};
+   if(!assessment.legacy)assessment.first??=row;
+   assessment.latest=row;assessment.phase=pass?'passed':'returned';
+  }
+  function log(message){s.log.push(message);if(s.log.length>40)s.log.shift();return message;}
+  function reject(reason){if(op==='close')submitted(false,score());s.first??={reason,score:score()};s.fault=reason;return log('退件｜'+reason+'（'+score()+' 分）');}
+  if(op==='retry'){const first=s.first,logbook=s.log;Object.assign(s,fresh(),{first,log:logbook,assessment});assessment.phase='reopened';return log('重新開單，已回到原始模擬配置。');}
+  if(['已結案','停止交接'].includes(s.status))return '本次已結束。';
+  if(op!=='close')assessment.phase=assessment.phase==='returned'||assessment.phase==='correcting'?'correcting':'working';
+  if(op==='ticket'){s.read.ticket=true;return log('核准單｜'+target+'；鏡頭 '+c.lookup+'／'+c.site+'；原資產 '+c.old+'；本次 '+c.asset+'；展牌 '+c.view+'。');}
+  if(op==='inventory'){s.read.inventory=true;return log('教學專用｜兩主機鏡頭側皆為 192.0.2.0/24；管理側另列。192.0.2.30 已占用。查核附件｜紙星三空閒、紙月二綁定舊帆，其餘頻道占用。兩主機示例格式 L；雲片、帆片為 L，霧片為 Q。');}
+  if(op==='lookup'){
+   const row=Object.values(cases).find(r=>r.lookup===p.lookup||r.site===p.lookup);
+   s.read.lookup=row?.lookup||'';s.read.discovery=null;
+   return log(row?'鏡頭清單｜'+row.lookup+'／'+row.site+' → '+row.host+'／'+row.channel+'；核准候選 '+row.address+'。':'查無鏡頭清單資料，停止核對。');
+  }
+  if(op==='discover'){
+   s.read.discovery=null;
+   if(!s.read.inventory||s.read.lookup!==c.lookup)return reject('鏡頭清單或資產附件不足。');
+   if(p.side!==c.side)return reject('所選網段查無結果。');
+   if(p.mask!==c.mask||p.address!==c.address)return reject('位址衝突、遮罩未明或未列入本案核准範圍。');
+   if(p.host!==c.host||p.channel!==c.channel)return reject('共用網段的主機與頻道須回查鏡頭清單。');
+   s.read.discovery=[p.host,p.channel,p.address,p.mask,p.side].join('|');
+   return log('純離線搜尋發現｜'+c.lookup+'／'+target+'。');
+  }
+  if(op==='stop'){assessment.phase='stopped';s.status='停止交接';return log('停止交接｜'+(s.fault||'驗收尚未完成').replace(/[。]+$/,'')+'。'+(s.mapping?'保留工作副本 '+s.mapping.host+'／'+s.mapping.channel+'／'+s.mapping.asset+' 與當次紀錄。':'尚無工作副本，保留原始配置與當次紀錄。'));}
+  if(op==='map'){
+   if(!s.read.ticket||!s.read.inventory||s.read.discovery!==[p.host,p.channel,p.address,p.mask,p.side].join('|'))return reject('送件前查證不足。');
+   if(p.host!==c.host||p.channel!==c.channel)return reject('位置不在本單核准範圍，或頻道已有其他映射。');
+   if(assets[p.asset]?.[0]!=='L')return reject('資產格式不相容。');
+   if(p.asset!==c.asset)return reject('資產代號不符。');
+   if(!Object.hasOwn(pictures,p.view))return reject('視野標記不明。');
+   s.mapping={host:p.host,channel:p.channel,asset:p.asset,view:p.view,archive:p.archive==='保留索引'};
+   s.seen={};s.ledger=null;s.fault='';s.status='待驗收';return log('模擬工作副本｜'+snapshot+'，即時串流待核對。');
+  }
+  if(!s.mapping)return reject('尚無本單模擬映射。');
+  if(!s.read.discovery)return reject('鏡頭清單或搜尋證據失效，請重新核對或停止交接。');
+  if((op==='new'||op==='old')&&!s.seen.live)return reject('尚未核對即時視野。');
+  if(op==='live'||op==='new'){
+   const frame=pictures[s.mapping.view]+' '+s.mapping.view;
+   if(s.mapping.view!==c.view)return reject('視野不符：'+frame);
+   s.seen[op]=true;return log((op==='live'?'即時 10:10':'新錄段 10:09 → 10:10')+'｜'+frame+'｜'+s.mapping.asset);
+  }
+  if(op==='old'&&replacement){
+   if(!s.mapping.archive)return reject('原頻道的舊錄段在此副本查無索引。');
+   s.seen.old=true;return log('舊錄段 09:54 → 09:55｜'+target+'｜舊帆｜■ ▲ 方帆');
+  }
+  if(op==='gap'&&replacement){
+   if(!s.seen.old||!s.seen.new)return reject('缺少當次副本的新舊回放證據，中斷尚未登錄。');
+   if(p.gap!=='09:56–10:08')return reject('中斷紀錄與新舊錄段不符。');
+   s.seen.gap=true;return log('已登錄中斷：'+p.gap+'。');
+  }
+  if(op==='ledger'){
+   if(!s.seen.live||!s.seen.new||(replacement&&(!s.seen.old||!s.seen.gap)))return reject('當次副本證據不足，台帳草稿尚未登錄。');
+   if(p.host!==c.host||p.channel!==c.channel||p.asset!==c.asset)return reject('台帳草稿與模擬映射不符。');
+   s.ledger=snapshot;return log('台帳已登錄｜'+snapshot);
+  }
+  if(op==='close'){
+   if(!s.seen.live||!s.seen.new||!s.ledger||(replacement&&(!s.seen.old||!s.seen.gap)))return reject('視野、回放、台帳或中斷驗收不完整。');
+   submitted(true,100);s.status='已結案';return log('驗收通過｜100 分｜'+snapshot);
+  }
+  return '無此操作。';
+ }
+ return {cases,fresh,act};
+})();
+
+(()=>{
+ const by=id=>document.getElementById('ipc'+id),mode=by('Mode'),ticket=by('Case'),form=by('Form'),notice=by('Notice');
+ const key='sgut-academy-nvr-ipc-v1',books={exam:{},practice:{}};
+ try{const old=JSON.parse(localStorage.getItem(key));if(old&&typeof old==='object'){
+  books.exam=old;
+  for(const s of Object.values(old))if(s.revision!==2){
+   if(s.status==='待驗收'){delete s.seen.gap;s.ledger=null;}
+   s.revision=2;
+  }
+ }}catch{}
+ const state=()=>books[mode.value][ticket.value]??=Ipc.fresh();
+ function draw(){
+  const s=state(),m=s.mapping;
+  by('State').textContent='工單狀態：'+s.status+'｜映射：'+(m?m.host+'／'+m.channel+'／'+m.asset:'原始配置')+'｜台帳：'+(s.ledger||'原始清冊');
+  by('First').textContent=s.first?'首次操作或驗收退件｜當時 '+s.first.score+' 分｜'+s.first.reason:'尚無退件';
+  const log=by('Log');log.replaceChildren();
+  for(const text of s.log){const li=document.createElement('li');li.textContent=text;log.append(li);}
+ }
+ function show(){
+  form.reset();notice.textContent='';by('Card').hidden=true;by('Guide').hidden=mode.value!=='practice';
+  by('Archive').hidden=by('Replace').hidden=ticket.value!=='replace';draw();
+ }
+ function showCard(op,s,message){
+  const card=by('Card'),c=Ipc.cases[ticket.value],m=s.mapping;
+  const verified={live:'即時 10:10｜',new:'新錄段 10:09 → 10:10｜',old:'舊錄段 09:54 → 09:55｜'};
+  // A rejected probe must not manufacture a playable recording card.
+  if(!m||!message.startsWith(verified[op])){card.hidden=true;return;}
+  const old=op==='old',view=old?c.view:m.view;
+  const shapes={雙圓:['ipcRound','ipcRound'],方帆:['ipcSquare','ipcSail'],三角:['ipcSail','ipcSail']};
+  const marks=shapes[view].map(shape=>'<i class="'+shape+'"></i>').join('');
+  const border=old?'ipcFilm ipcPast':op==='new'?'ipcFilm':'ipcNow';
+  const shot='<span class="ipcShot '+border+'">'+marks+'</span>';
+  const missing=old&&!m.archive;
+  by('Scene').innerHTML=missing?'':op==='live'?shot:shot+' → '+shot;
+  const period=old?'舊錄段 09:54–09:55':op==='new'?'新錄段 10:09–10:10':'即時 10:10';
+  by('Caption').textContent=period+'｜'+m.host+'／'+m.channel+'／'+(old?c.old:m.asset)+'｜'+(missing?'無可播放畫格':view);
+  card.hidden=false;
+ }
+ form.onclick=e=>{
+  const op=e.target.dataset.op;if(!op)return;
+  const message=Ipc.act(ticket.value,state(),op,Object.fromEntries(new FormData(form)));
+  notice.textContent=message;e.target.after(notice);
+  if(['live','new','old'].includes(op))showCard(op,state(),message);
+  if((op==='map'&&message.startsWith('模擬工作副本'))||op==='retry')by('Card').hidden=true;
+  draw();if(mode.value==='exam')try{localStorage.setItem(key,JSON.stringify(books.exam));}catch{notice.textContent+=' 本機無法保存紀錄。';}
+ };
+ mode.onchange=ticket.onchange=show;show();
+})();
+</script><section class="knowledgeLesson" id="cms-work" data-locate="NVR-N03" data-title="CMS 權限工單" data-work-anchor="cms-work" tabindex="-1"><h2>N03 CMS 帳號與權限</h2>
+<p>請處理星禾的臨時觀展申請。工作副本使用教學時鐘、虛構頻道及合成展牌。</p>
+<label>模式 <select id="cmsMode"><option value="exam">開卷考核</option><option value="practice">引導練習</option></select></label>
+<p id="cmsGuide" hidden>比對申請與核准的差異。使用啟用中的帳號，每次只換一個條件：固定頻道換操作，再固定操作換頻道。授權結束後，分別複查原有權限與臨時權限。</p>
+<form id="cmsForm"><button type="button" data-op="request">查申請單</button><button type="button" data-op="approval">查核准單</button>
+<fieldset><legend>臨時權限草案</legend><label>角色 <select name="role"><option>維護員</option><option>觀察員</option></select></label>
+<label>截止時間 <select name="until"><option>不限期</option><option>12:00</option><option>18:00</option></select></label>
+<table><caption>依主機與頻道選取操作</caption><thead><tr><th>範圍</th><th>即時</th><th>回放</th><th>匯出</th><th>管理</th></tr></thead><tbody id="cmsRows"></tbody></table>
+<button type="button" data-op="apply">送出草案</button></fieldset>
+<p id="cmsState"></p>
+<fieldset><legend>申請人視角｜星禾</legend><label>檢視範圍 <select name="scope"><option>紙月／甲</option><option>紙星／乙</option><option>紙星／丙</option></select></label>
+<label>嘗試操作 <select name="action"><option>即時</option><option>回放</option><option>匯出</option><option>管理</option></select></label><button type="button" data-op="probe">以星禾執行</button></fieldset>
+<fieldset><legend>教學狀態</legend><button type="button" data-op="account" id="cmsToggle">停用帳號</button><button type="button" data-op="expire">將教學時間調至 12:00</button><button type="button" data-op="revoke">回收臨時授權</button></fieldset>
+<button type="button" data-op="close">提交驗收</button><button type="button" data-op="restart">重開本案</button>
+<p id="cmsNotice" role="status"></p></form><details><summary>首次退件與最近 40 筆操作</summary><p id="cmsFirst"></p><ol id="cmsLog"></ol></details><a href="#chapter-index">回章節索引</a></section>
+<style>#cms-work fieldset{min-width:0;margin:12px 0;padding:8px}#cms-work table{width:100%;border-collapse:collapse;table-layout:fixed}#cms-work td,#cms-work th{text-align:center;border-bottom:1px solid #caddec}#cms-work td label{display:grid;min-height:44px;place-items:center}#cms-work :is(select,button,summary){min-height:44px;max-width:100%;font:inherit}#cms-work :focus-visible{outline:3px solid #14679a;outline-offset:2px}#cmsState,#cmsNotice:not(:empty){background:#e6f1fa;border-radius:8px;padding:12px}</style>
+<script>const Cms=(()=>{
+ const scopes=['紙月／甲','紙星／乙','紙星／丙'];
+ const actions=['即時','回放','匯出','管理'];
+ const approved={role:'觀察員',scope:'紙星／乙',until:'12:00',action:'即時'};
+ const baseline='紙月／甲';
+ const required=['allow','operationDenied','channelDenied','after','baselineAfter'];
+ const fresh=()=>({revision:2,assessment:{phase:'new',first:null,latest:null},read:{},grant:null,version:0,phase:'有效時段',enabled:true,checks:{},blocked:false,closed:false,first:null,log:[]});
+ function restore(s){
+  if(s.revision!==2){
+   s.checks={};s.closed=false;s.revision=2;
+   s.log=[...s.log,'驗收項目已更新，舊紀錄供查閱。請重新驗證；已到期或回收的工單請重開。'].slice(-40);
+  }
+  return s;
+ }
+ function act(s,op,p={}){
+  // Older snapshots may mix operation rejections and submitted assessments.
+  const assessment=s.assessment??={phase:s.closed?'passed':'working',legacy:true,first:null,latest:null};
+  if(assessment.legacy&&!assessment.latest&&s.closed)assessment.latest={pass:true};
+  function submitted(pass,score){
+   const row={pass,score};
+   if(!assessment.legacy)assessment.first??=row;
+   assessment.latest=row;assessment.phase=pass?'passed':'returned';
+  }
+  function log(text){s.log.push(text);if(s.log.length>40)s.log.shift();return text;}
+  function fail(reason){const score=points(s);if(op==='close')submitted(false,score);s.first??={reason,score};return log('退件｜'+reason+'（'+score+' 分）');}
+  if(op==='restart'){const {first,log:entries}=s;Object.assign(s,fresh(),{first,log:entries,assessment});assessment.phase='reopened';return log('已重開工單，保留首次退件與操作紀錄。');}
+  if(s.closed)return '本次已結案。';
+  if(op!=='close')assessment.phase=assessment.phase==='returned'||assessment.phase==='correcting'?'correcting':'working';
+  if(op==='request'){s.read.request=true;return log('申請人 星禾｜本日希望以維護員查看紙星全部頻道，可即時、回放及匯出，希望不限期。');}
+  if(op==='approval'){s.read.approval=true;return log('教核03｜限觀察員於紙星／乙查看即時，至教學日 12:00 止。原紙月／甲即時權限維持。其餘申請未核准。');}
+  if(op==='apply'){
+   let reason='';
+   if(!s.read.request||!s.read.approval)reason='送件前缺少查證';
+   else if(p.role!==approved.role)reason='角色與核准單不符';
+   else if(p.until!==approved.until)reason='期限與核准單不符';
+   else if(p.cells?.length!==1||p.cells[0]!==approved.scope+'|'+approved.action)reason='主機、頻道或操作範圍與核准單不符';
+   if(reason){s.blocked=true;return fail(reason+'；原有效設定保留。');}
+   if(s.phase!=='有效時段')return fail('本案臨時授權已結束。');
+   s.version++;s.grant={role:p.role,until:p.until,cells:[...p.cells]};s.checks={};s.blocked=false;
+   return log('已套用工作副本第 '+s.version+' 版，原有範圍保留。');
+  }
+  if(op==='account'){s.enabled=!s.enabled;return log('教學帳號現為'+(s.enabled?'啟用':'停用')+'。');}
+  if(op==='expire'||op==='revoke'){
+   if(!s.grant||s.phase!=='有效時段')return fail('目前沒有有效的臨時權限可結束。');
+   s.phase=op==='expire'?'12:00 已到期':'已回收';return log('臨時權限'+s.phase+'；原有範圍保留。');
+  }
+  if(op==='probe'){
+   if(!scopes.includes(p.scope)||!actions.includes(p.action))return fail('測試項目不在教學資料中。');
+   const test=p.scope+'|'+p.action,label='星禾｜'+p.scope+'／'+p.action;
+   if(!s.enabled)return log(label+'｜帳號停用，操作被阻擋，本次不列入權限驗證。');
+   const base=p.scope===baseline&&p.action==='即時';
+   const temporary=s.grant?.cells.includes(test),active=s.phase==='有效時段';
+   const allowed=base||(active&&temporary);
+   if(s.grant){
+    if(active&&temporary)s.checks.allow=true;
+    if(active&&!allowed&&p.scope===approved.scope&&p.action!==approved.action)s.checks.operationDenied=true;
+    if(active&&!allowed&&p.scope!==approved.scope&&p.action===approved.action)s.checks.channelDenied=true;
+    if(!active&&base&&allowed)s.checks.baselineAfter=true;
+    if(!active&&temporary&&!allowed)s.checks.after=true;
+   }
+   return log(label+(allowed?'｜允許：顯示合成展牌 ◇。':'｜拒絕：該操作沒有有效權限。'));
+  }
+  if(op==='close'){
+   if(!s.enabled||s.blocked||!s.grant||!required.every(key=>s.checks[key]))return fail('草案、帳號狀態或本版本的有效期內外驗證不完整。');
+   submitted(true,100);s.closed=true;return log('結案｜100 分。');
+  }
+ }
+ function points(s){return (s.read.request?10:0)+(s.read.approval?10:0)+(s.grant&&!s.blocked?20:0)+12*required.filter(key=>s.checks[key]).length;}
+ return {scopes,actions,fresh,restore,act};
+})();
+
+(()=>{
+ const by=id=>document.getElementById('cms'+id),mode=by('Mode'),form=by('Form'),notice=by('Notice');
+ const key='sgut-academy-nvr-cms-v1',books={exam:Cms.fresh(),practice:Cms.fresh()};
+ try{const old=JSON.parse(localStorage.getItem(key));if(old?.checks&&Array.isArray(old.log))books.exam=Cms.restore(old);}catch{}
+ by('Rows').innerHTML=Cms.scopes.map(scope=>'<tr><th scope="row">'+scope+'</th>'+Cms.actions.map(action=>'<td><label><input type="checkbox" name="cell" value="'+scope+'|'+action+'" aria-label="'+scope+' '+action+'"></label></td>').join('')+'</tr>').join('');
+ function draw(){
+  const s=books[mode.value],g=s.grant;
+  by('State').textContent='星禾｜'+(s.enabled?'啟用':'停用')+'｜原有：紙月／甲 即時｜臨時授權紀錄版本：'+(g?s.version+'（'+g.role+'，'+g.cells.join('、')+'，至 '+g.until+'）':'無')+'｜'+s.phase+(s.closed?'｜已結案':'');
+  by('Toggle').textContent=s.enabled?'停用帳號':'啟用帳號';by('First').textContent=s.first?'首次操作或驗收退件｜當時 '+s.first.score+' 分｜'+s.first.reason:'尚無退件';
+  const list=by('Log');list.replaceChildren();for(const entry of s.log){const li=document.createElement('li');li.textContent=entry;list.append(li);}
+ }
+ function show(){form.reset();by('Guide').hidden=mode.value!=='practice';notice.textContent='';draw();}
+ form.onclick=e=>{
+  const op=e.target.dataset.op;if(!op)return;
+  const data=new FormData(form),p=Object.fromEntries(data);p.cells=data.getAll('cell');
+  notice.textContent=Cms.act(books[mode.value],op,p);e.target.after(notice);draw();
+  if(mode.value==='exam')try{localStorage.setItem(key,JSON.stringify(books.exam));}catch{notice.textContent+=' 本機無法保存紀錄。';}
+ };
+ mode.onchange=show;show();
+})();
+</script><section id="poe-work" data-locate="NVR-N04" data-title="PoE 與台帳排障" data-work-anchor="poe-work" class="knowledgeLesson" tabindex="-1"><h2>N04 PoE 與台帳排障</h2>
+<p>唯讀教學示例。所有展牌、群組與功率均為虛構快照。模擬功率不代表任何 IP4 機型的實際耗電。PoE 有供電，不代表事發分鐘有錄影。</p>
+<style>#poe-work button,#poe-work select{max-width:100%;min-height:44px;white-space:normal}#poe-work fieldset{min-width:0;margin-block:1rem}#poe-work label{display:block;margin-block:.5rem}#poe-work .poe-map{border-inline-start:3px solid currentColor;padding-inline-start:1em;margin-block:1em}#poe-work :focus-visible{outline:3px solid currentColor;outline-offset:2px}.poe-topology{margin:0;max-width:26rem}.poe-topology svg{display:block;width:100%;height:auto}.poe-nodes{fill:white;stroke:currentColor;stroke-width:2}#poeBudget meter{width:6rem;max-width:100%}</style>
+<label>模式 <select id="poeMode"><option value="exam">開卷評量</option><option value="practice">引導練習</option></select></label>
+<label>工單 <select id="poeTicket"><option value="single">午間缺畫面</option><option value="night">夜間錄影斷續</option></select></label>
+<p id="poeRequest"></p><p hidden id="poeGuide">先比對異常點與對照點。台帳連起兩套編號；比對事件分鐘的單埠、群組需求與回放，寫下證據支持到哪裡。</p>
+<form id="poeForm"><fieldset><legend>展牌點位圖</legend>
+<figure class="poe-topology"><figcaption>展區設備與紙景主機</figcaption>
+<svg viewBox="0 0 270 240" role="img" aria-labelledby="poeDiagramTitle"><title id="poeDiagramTitle">藍匣供電給紙舟與紙帆，灰匣供電給紙燈。三個展牌的錄影均對照紙景 NVR。</title>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M62 62H75V42H90 M75 62V100H90 M62 174H90"/>
+<path stroke-dasharray="5 4" d="M150 42H172V174 M150 100H202 M150 174H172"/>
+</g><g class="poe-nodes"><rect x="1" y="41" width="61" height="42"/><rect x="1" y="153" width="61" height="42"/>
+<rect x="90" y="23" width="60" height="38" rx="12"/><rect x="90" y="81" width="60" height="38" rx="12"/><rect x="90" y="155" width="60" height="38" rx="12"/>
+<rect x="202" y="73" width="65" height="54"/></g>
+<g text-anchor="middle" font-size="15" fill="currentColor"><text x="31" y="67">藍匣</text><text x="31" y="179">灰匣</text><text x="120" y="47">紙舟</text><text x="120" y="105">紙帆</text><text x="120" y="179">紙燈</text><text x="234" y="95">紙景</text><text x="234" y="115">NVR</text><text x="31" y="217">供電群組</text><text x="120" y="217">展牌</text><text x="234" y="217">錄影主機</text></g></svg>
+<p>實線：實體供電線路　虛線：邏輯錄影對照</p></figure>
+<div aria-label="選取展牌" role="group"><button data-map="0" type="button">紙舟</button> <button data-map="1" type="button">紙帆</button> <button data-map="2" type="button">紙燈</button></div>
+<p id="poeSelected"></p><button type="button" data-source="ledger">查資產台帳</button> <button type="button" data-source="port">查單埠</button> <button type="button" data-source="replay">查事發回放</button> <button type="button" data-source="budget">查群組總預算</button>
+<p role="status" id="poeEvidence"></p><div id="poeBudget" hidden></div></fieldset><fieldset><legend>交接紀錄</legend><div id="poeFields"></div>
+<button type="submit">送出交接紀錄</button><p role="status" id="poeResult"></p></fieldset></form>
+<details><summary>首次退件與最近 40 筆紀錄</summary><p id="poeFirst"></p><ol id="poeLog"></ol></details><a id="poeReturn" class="knowledgeLink knowledgeReturn" href="#chapter-index">回章節索引</a></section>
+<script>const Poe = (() => {
+  const assets = [
+    {name:'紙舟', group:'藍匣', port:'P4', channel:'CH8'},
+    {name:'紙帆', group:'藍匣', port:'P7', channel:'CH2'},
+    {name:'紙燈', group:'灰匣', port:'P2', channel:'CH4'}
+  ];
+  const tickets = {
+    single:{title:'午間缺畫面', time:'教學日一 12:10', request:'紙舟展牌於午間沒有畫面，請界定影響範圍。', watts:[0,5,4], gaps:[true,false,false], budget:[['藍匣',5,18],['灰匣',4,12]], scope:'紙舟', finding:'單一路徑待查'},
+    night:{title:'夜間錄影斷續', time:'教學日一 21:10', request:'夜間巡展回報錄影斷續。教學日二 09:00 的即時畫面均已恢復，請核對事發時的範圍。', watts:[10,10,4], gaps:[true,true,false], budget:[['藍匣',20,18],['灰匣',4,12]], scope:'紙舟、紙帆', finding:'同組需求超出總預算'}
+  };
+  const sources=['map','ledger','port','replay'];
+  function fresh(){return {seen:{},firstAttempt:null,first:null,latest:null,log:[]}}
+  function restore(s){
+    if(Object.hasOwn(s,'firstAttempt'))return s;
+    s.firstAttempt=null;
+    if(s.log.length>=40||(!s.latest&&!s.first))return s;
+    const line=s.log.find(line=>typeof line==='string'&&/^(交接完成|退件)｜/.test(line));
+    const match=line?.match(/^(交接完成|退件)｜(100|80|60|40|20|0) 分｜(.+)$/);
+    if(match&&(match[1]==='交接完成')===(Number(match[2])===100)){
+      s.firstAttempt={passed:match[1]==='交接完成',score:Number(match[2]),reason:match[3]};
+    }
+    return s;
+  }
+  function record(s,msg){s.log.push(msg);s.log=s.log.slice(-40);return msg}
+  function inspect(s,id,source,index){
+    const t=tickets[id], asset=assets[index];
+    if(!t || !(source==='budget'||(asset && sources.includes(source))))return '';
+    const key=source==='budget'?source:source+index;
+    s.seen[key]=true;
+    if(source==='budget')return record(s,t.time+' 總表｜'+t.budget.map(([name,demand,limit])=>name+'需求 '+demand+' W／預算 '+limit+' W').join('；'));
+    const evidence={
+      map:'點位圖｜'+asset.name+'位於'+asset.group+'展區。',
+      ledger:'台帳｜'+asset.name+' → '+asset.group+' '+asset.port+' → 紙景主機 '+asset.channel+'。',
+      port:t.time+' 單埠｜'+asset.group+' '+asset.port+' 需求 '+t.watts[index]+' W，上限 12 W。'+(t.watts[index]===0?'此快照未判定線路或鏡頭故障。':''),
+      replay:t.time+' 回放｜紙景主機 '+asset.channel+' '+(t.gaps[index]?'事件分鐘缺段':'事件分鐘連續')+'。'
+    };
+    return record(s,evidence[source]);
+  }
+  function submit(s,id,p){
+    const t=tickets[id], missing=[];
+    if(!assets.every((_,i)=>sources.every(source=>s.seen[source+i]))||!s.seen.budget)missing.push('事發時的證據或對照點位不完整');
+    if(p.scope!==t.scope)missing.push('影響範圍與回放不符');
+    if(p.port!=='P4'||p.channel!=='CH8')missing.push('紙舟的實體埠或錄影頻道與台帳不符');
+    if(p.finding!==t.finding)missing.push('研判與供電紀錄不符');
+    if(p.action!=='保留現況與證據，交接複核')missing.push('處置超出證據或授權');
+    const result={score:100-20*missing.length,passed:!missing.length,reason:missing.join('、')||'範圍與證據核對完成'};
+    if(!s.firstAttempt&&!s.latest&&!s.first)s.firstAttempt=result;
+    s.latest=result;
+    if(!result.passed && !s.first)s.first=result;
+    return record(s,(result.passed?'交接完成':'退件')+'｜'+result.score+' 分｜'+result.reason);
+  }
+  return {assets,tickets,fresh,restore,inspect,submit};
+})();
+
+(() => {
+  const get=id=>document.getElementById('poe'+id);
+  const mode=get('Mode'), ticket=get('Ticket'), form=get('Form');
+  const fields=[
+    ['scope','影響範圍',['紙舟','紙帆','紙舟、紙帆','所有展牌']],
+    ['port','紙舟的實體埠',['P2','P4','P7','P8']],
+    ['channel','紙舟的錄影頻道',['CH2','CH4','CH8']],
+    ['finding','事發時的研判',['同組需求超出總預算','單一路徑待查','已證實鏡頭損壞']],
+    ['action','交接處置',['直接更換鏡頭','保留現況與證據，交接複核','重新啟動整組設備','依即時畫面判定已修復']]
+  ];
+  get('Fields').innerHTML=fields.map(([name,label,options])=>'<label>'+label+' <select name="'+name+'"><option value="">請選擇</option>'+options.map(o=>'<option>'+o+'</option>').join('')+'</select></label>').join('');
+  let state,selected;
+  const key=()=>'sgut-academy-nvr-poe-v1-'+ticket.value;
+  function render(){
+    const ticketData=Poe.tickets[ticket.value];
+    const chart=get('Budget');
+    chart.hidden=!state.seen.budget;
+    chart.innerHTML=chart.hidden?'':'<strong>'+ticketData.time+' 群組快照</strong>'+ticketData.budget.map(([group,demand,limit])=>
+      '<p>'+group+'<br>需求 '+demand+' W <meter aria-label="需求" min="0" max="24" value="'+demand+'"></meter><br>預算 '+limit+' W <meter aria-label="預算" min="0" max="24" value="'+limit+'"></meter></p>').join('');
+    get('First').textContent=state.first?'首次退件｜'+state.first.score+' 分｜'+state.first.reason:'尚無退件';
+    get('Log').replaceChildren(...state.log.map(msg=>{const li=document.createElement('li');li.textContent=msg;return li}));
+  }
+  function save(){
+    if(mode.value==='exam'){
+      try{localStorage.setItem(key(),JSON.stringify(state))}
+      catch{
+        const out=get('Result'),warning='本機無法保存紀錄；本輪結果仍在畫面，離開後可能遺失。';
+        if(!(out.textContent||'').includes(warning))out.textContent=(out.textContent||'')+' '+warning;
+      }
+    }
+    render();
+  }
+  function open(){
+    selected=null;state=Poe.fresh();
+    if(mode.value==='exam'){try{const stored=JSON.parse(localStorage.getItem(key()));if(stored?.seen&&Array.isArray(stored.log))state=Poe.restore(stored)}catch{}}
+    form.reset();get('Request').textContent=Poe.tickets[ticket.value].request;
+    get('Guide').hidden=mode.value!=='practice';get('Selected').textContent='尚未選取展牌';get('Evidence').textContent='';
+    get('Result').textContent=state.latest?(state.latest.passed?'交接完成':'退件')+'｜'+state.latest.score+' 分｜'+state.latest.reason:'';render();
+  }
+  form.onclick=e=>{
+    const {map,source}=e.target.dataset;
+    if(map!==undefined){selected=Number(map);get('Selected').textContent='目前展牌｜'+Poe.assets[selected].name}
+    if(map===undefined&&!source)return;
+    get('Evidence').textContent=Poe.inspect(state,ticket.value,source||'map',selected)||'請先在圖上選取展牌。';save();
+  };
+  form.onsubmit=e=>{e.preventDefault();get('Result').textContent=Poe.submit(state,ticket.value,Object.fromEntries(new FormData(form)));save()};
+  get('Return').onclick=()=>{
+    const index=document.getElementById('chapter-index');
+    index.closest('details').open=true;
+    index.focus();
+  };
+  mode.onchange=ticket.onchange=open;open();
+})();
+</script><section id="nvr-progress" data-locate="NVR-PROG" data-title="進度與重練" data-work-anchor="nvr-progress" class="knowledgeLesson" tabindex="-1"><h2>NVR 繼續練習／待重練</h2>
+<p>只讀取本機瀏覽器的開卷紀錄。進度無法跨裝置同步，清除網站資料也會清除進度。</p>
+<p id="nvrPending"></p><ul id="nvrSkills"></ul><a class="knowledgeLink" href="#chapter-index">回章節索引</a></section>
+<script>const NvrProgress=(()=>{
+ const cases=[
+  ['N01 跨午夜回放','replay','midnight'],
+  ['N02 新增 IPC','ipc','ipc-work','add'],
+  ['N02 更換 IPC','ipc','ipc-work','replace'],
+  ['N03 CMS 權限','cms','cms-work'],
+  ['N04 午間缺畫面','poe','poe-work','single'],
+  ['N04 夜間錄影斷續','poe','poe-work','night']
+ ];
+ function fromRow(row){
+  const pass=row?.pass??row?.passed;
+  if(typeof pass==='boolean')return {state:pass?'通過':'退件',score:row.score};
+ }
+ function fromLog(line){
+  if(typeof line!=='string')return;
+  if(line.startsWith('停止交接｜'))return {state:'工作暫停'};
+  const match=line.match(/^(退件|交接完成|驗收通過|結案)｜/);
+  if(match)return {state:match[1]==='退件'?'退件':'通過',score:line.match(/(?:｜|（)(\d+) 分/)?.[1]};
+ }
+ function label(result){
+  if(!result)return '紀錄不足';
+  return result.state+(result.score!=null&&result.score!==''&&Number.isFinite(Number(result.score))?' '+result.score+' 分':'（無分數紀錄）');
+ }
+ function workStatus(group,s){
+  if(!Array.isArray(s.log))return '舊紀錄不足';
+  const a=s.assessment,closed=group==='ipc'?s.status==='已結案':s.closed;
+  const phases={new:'未開始',working:'已操作未送件',returned:'退件',correcting:'補正中',passed:'通過',stopped:'工作暫停',reopened:'已重開未送件'};
+  const oldClose=group==='ipc'?s.log.some(x=>typeof x==='string'&&x.startsWith('驗收通過｜')):s.log.includes('結案｜100 分。');
+  let current=phases[a?.phase];
+  if(!current){
+   if(group==='cms'&&s.revision!==2)current='舊紀錄不足';
+   else if(s.status==='停止交接')current='工作暫停';
+   else if(closed)current='通過';
+   else if(s.log.includes('重新開單，已回到原始模擬配置。')||s.log.includes('已重開工單，保留首次退件與操作紀錄。'))current='已重開未送件';
+   else current=s.log.length?'已操作未送件':'未開始';
+  }
+  if(a&&!a.legacy&&!a.latest)return current+'｜尚無正式考核回報';
+  const latest=fromRow(a?.latest);
+  if(latest)return current+'｜正式考核首次：'+label(fromRow(a.first))+'；最新：'+label(latest);
+  if(oldClose||closed)return current+'｜正式考核首次：紀錄不足；'+(closed?'最新：通過（無分數紀錄）':'舊紀錄有結案，最新回報未明');
+  if(s.first||a?.legacy||s.status==='停止交接')return current+'｜舊紀錄未區分正式考核回報';
+  return current;
+ }
+ function summarize(group,variant,raw){
+  if(raw===null)return '未開始';
+  const book=JSON.parse(raw);
+  if(!book||typeof book!=='object'||Array.isArray(book))return '舊紀錄不足';
+  if(group==='ipc'&&!Object.hasOwn(book,variant))return '未開始';
+  const s=group==='ipc'?book[variant]:book;
+  if(!s||typeof s!=='object')return '舊紀錄不足';
+  if(group==='ipc'||group==='cms')return workStatus(group,s);
+  let first,latest,current,started;
+  if(group==='replay'){
+   if(!Array.isArray(s.history))return '舊紀錄不足';
+   first=fromRow(s.history[0]);latest=fromRow(s.history.at(-1));
+   started=s.log?.length||Object.keys(s.files||{}).length;
+   if(s.history.length&&!latest)current='舊紀錄不足';
+   else if(s.pending)current='已修改待重驗';
+  }else{
+   if(!Array.isArray(s.log))return '舊紀錄不足';
+   const entries=s.log.map(fromLog).filter(Boolean);
+   // A full rolling log may already have lost its earliest submission.
+   if(Object.hasOwn(s,'firstAttempt')){
+    const row=s.firstAttempt;
+    if(typeof row?.passed==='boolean'&&[0,20,40,60,80,100].includes(row.score)&&row.passed===(row.score===100))first=fromRow(row);
+   }else if(s.log.length<40&&(s.first||s.latest)){
+    const line=s.log.find(line=>typeof line==='string'&&/^(交接完成|退件)｜/.test(line));
+    const match=line?.match(/^(交接完成|退件)｜(100|80|60|40|20|0) 分｜(.+)$/);
+    if(match&&(match[1]==='交接完成')===(Number(match[2])===100))first=fromLog(line);
+   }
+   latest=group==='poe'?fromRow(s.latest):entries.at(-1);
+   started=s.log.length||Object.keys(s.seen||s.read||{}).length;
+   if(!latest&&(s.first||s.log.length>=40))current='舊紀錄不足';
+  }
+  const state=current||latest?.state||(started?'已操作未送件':'未開始');
+  if(!latest&&!first&&!s.first)return state;
+  return state+'｜首次：'+label(first)+'；最新：'+label(latest)
+    +(!first&&s.first?'；首次退件：'+label({state:'退件',score:s.first.score}):'');
+ }
+ return {cases,summarize};
+})();
+(()=>{
+ const by=id=>document.getElementById(id);
+ function openCase([,group,target,variant]){
+   const mode=by(group+'Mode'),picker=variant&&by(group+(group==='ipc'?'Case':'Ticket'));
+   const changed=mode.value!=='exam'||(picker&&picker.value!==variant);
+   mode.value='exam';if(picker)picker.value=variant;
+   if(changed)mode.onchange();
+   by(target).focus();
+ }
+ function openGuideLink(){
+  const location=window.location;
+  if(!location?.search)return;
+  const variant=new URLSearchParams(location.search).get('case');
+  const item=NvrProgress.cases.find(([,group,target,v])=>v&&v===variant&&'#'+target===location.hash);
+  if(item)openCase(item);
+ }
+ const rows=NvrProgress.cases.map(([title,group,target,variant])=>{
+  const li=document.createElement('li'),a=document.createElement('a'),output=document.createElement('span');
+  a.href='#'+target;a.className='knowledgeLink';a.textContent=title;
+  a.onclick=()=>openCase([title,group,target,variant]);
+  li.append(a,document.createElement('br'),output);by('nvrSkills').append(li);return output;
+ });
+ function refresh(){
+  const pending=[];
+  NvrProgress.cases.forEach(([title,group,target,variant],i)=>{
+   const key='sgut-academy-nvr-'+group+'-v1'+(group==='poe'?'-'+variant:'');
+   let status;
+   try{status=NvrProgress.summarize(group,variant,localStorage.getItem(key))}
+   catch(error){status=error instanceof SyntaxError?'舊紀錄不足':'無法讀取本機紀錄'}
+   rows[i].textContent=status;
+   if(/^(退件|補正中|工作暫停|已修改待重驗)/.test(status))pending.push(title);
+  });
+  by('nvrPending').textContent=pending.length?'待重練或續辦：'+pending.join('、'):'可讀紀錄中沒有待重練或暫停案件。';
+ }
+ document.addEventListener('click',refresh);document.addEventListener('submit',refresh);
+ window.addEventListener('storage',refresh);window.addEventListener('pageshow',e=>{refresh();if(e?.persisted)openGuideLink()});refresh();openGuideLink();
+})();
+</script></main><footer>設備通識學堂｜總務暨保全新人訓練 · 使用虛構案例，不連正式設備</footer><script>(()=>{const m=new URLSearchParams(location.search).get('mode'),el=document.getElementById('replayMode');if(el && (m==='exam'||m==='practice')){el.value=m;el.dispatchEvent(new Event('change'));}})();</script></body></html>

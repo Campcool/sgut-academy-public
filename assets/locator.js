@@ -1,0 +1,45 @@
+(()=>{
+ const bar=document.querySelector('.academyPagebar');
+ if(!bar)return;
+ const code=bar.querySelector('.academyPageCode'),title=bar.querySelector('.academyPageTitle');
+ const main=document.querySelector('main');
+ const prefix=bar.dataset.defaultCode.split('-')[0];
+ const data=main.querySelectorAll('[data-locate]');
+ const fieldMenu=main.querySelector('.fieldIndex details');
+ if(fieldMenu&&matchMedia('(max-width: 740px)').matches){
+  fieldMenu.open=false;
+  fieldMenu.addEventListener('click',event=>{if(event.target.closest('a[href^="#"]'))fieldMenu.open=false;});
+ }
+ const anchors=Object.fromEntries(Array.from(main.querySelectorAll('[data-work-anchor]')).map(el=>[el.dataset.workAnchor,el]));
+ const pbx={progress:'進度與重練',course:'課程路線',map:'設備架構',read:'圖文教材',lab:'離線操作台',quiz:'章節測驗',change:'改號練習',swap:'對調練習',fault:'故障排查',manual:'新人工作手冊',final:'總複習',jobs:'模擬工單',checks:'實戰考核'};
+ let pending=false;
+ function update(){
+  pending=false;
+  const hash=location.hash.slice(1);
+  let c=bar.dataset.defaultCode,t=bar.dataset.defaultTitle;
+  if(prefix==='PBX'&&location.pathname==='/pbx/'){
+   const key=hash.split('/')[0];const h=main.querySelector('h1, h2');
+   if(key){c='PBX-'+key.toUpperCase();t=h?.textContent.trim()||pbx[key]||t;if(hash.includes('/'))c+='-'+hash.split('/')[1].toUpperCase();}
+  } else {
+   const top=bar.getBoundingClientRect().bottom+34;
+   let active=null;
+   for(const block of data){const target=block.dataset.workAnchor?document.getElementById(block.dataset.workAnchor):block;
+    if(!target)continue;
+    const r=target.getBoundingClientRect();
+    if(r.top<=top&&r.bottom>bar.getBoundingClientRect().bottom)active=block;
+   }
+   const hashBlock=document.getElementById(hash);
+   if(hashBlock?.dataset.locate){const r=hashBlock.getBoundingClientRect();const atBottom=Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-2;if((r.top<=top+24||atBottom&&r.top<innerHeight-30)&&r.bottom>top)active=hashBlock;}
+   if(!active&&anchors[hash]&&window.scrollY===0)active=anchors[hash];
+   if(active){c=active.dataset.locate;t=active.dataset.title;}
+  }
+  if(code.textContent!==c)code.textContent=c;
+  if(title.textContent!==t)title.textContent=t;
+ }
+ function queue(){if(!pending){pending=true;requestAnimationFrame(update);}}
+ window.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('resize',queue);
+ window.addEventListener('hashchange',queue);
+ if(prefix==='PBX'&&location.pathname==='/pbx/')new MutationObserver(queue).observe(main,{childList:true,subtree:true});
+ queue();
+})();
