@@ -2,3 +2,45 @@
 .journeyHome{max-width:1040px;margin:auto;padding:clamp(15px,4vw,45px) clamp(15px,4vw,36px) 42px;box-sizing:border-box}.journeyHome h1{font-size:clamp(1.8rem,4.5vw,3rem);margin:.15em 0;line-height:1.23}.journeyHome>p,.journeyCard p,.journeyStage p{color:#405868;line-height:1.6}.journeyTag{font-weight:750;font-size:.84rem;color:#315b68!important;margin:0}.journeyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:.9rem 0}.journeyCard,.journeyStage{min-width:0;padding:clamp(12px,2.4vw,23px);background:#fff;border:1px solid #c3d2d9;border-left:4px solid #3c7480;border-radius:10px}.journeyCard{display:flex;flex-direction:column;align-items:flex-start}.journeyCard:nth-child(2){border-left-color:#536b97}.journeyCard h2,.journeyStage h3{margin:.25em 0;line-height:1.35}.journeyCard p,.journeyStage p{margin:.2em 0 .55em}.journeyCard .journeyBtn{margin-top:auto}.journeyBtn{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid #164351;border-radius:7px;color:#164351;background:#fff;font-weight:700;text-decoration:none;box-sizing:border-box}.journeyPrimary{color:white;background:#164351}.journeyBtn:focus-visible,.journeyVideo summary:focus-visible{outline:3px solid #b25b13;outline-offset:3px}.journeyExtra a,.journeyStage a,.journeyVideo a{display:inline-flex;align-items:center;min-height:44px}.journeyHeading{padding:10px 13px;background:#eaf2f1;border-left:4px solid #39737a;border-radius:7px;margin:1.3rem 0 .8rem;scroll-margin-top:var(--academy-anchor-offset,64px)}.journeyHeading :is(h2,p){margin:.2em 0}.journeyActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.journeyVideo{margin:.55rem 0;background:#f6faf9;border:1px solid #bcd0d3;border-radius:8px;padding:2px 10px;color:#193945}.journeyVideo summary{display:list-item;padding:10px 0;min-height:44px;line-height:1.5;box-sizing:border-box;cursor:pointer;font-weight:700}.journeyVideo summary small{display:inline-block;color:#405868;font-weight:550}.journeyVideo video{width:min(100%,760px);display:block;margin:.4rem 0 .55rem;background:#1e303a}
 
 .roleLanding .academyNav{display:none}.roleLanding .publicRelease{display:none}.roleLanding .academyInner{padding-block:7px}.journeyCard h2{font-size:clamp(1.23rem,2.5vw,1.55rem)}
+
+/* Course and role colors travel with their labels, not with grid position. */
+[data-tone="pbx"]{--entry-accent:#204f91;--entry-wash:#edf4ff;--entry-mark:#d7e7ff;--entry-line:#b7cceb}
+[data-tone="door"]{--entry-accent:#176147;--entry-wash:#eaf7ef;--entry-mark:#d2eddd;--entry-line:#aed5bf}
+[data-tone="nvr"]{--entry-accent:#86501a;--entry-wash:#fff4e6;--entry-mark:#f7e3c9;--entry-line:#e6c7a1}
+[data-tone="learn"]{--entry-accent:#19616b;--entry-wash:#eaf7f7;--entry-mark:#d1edf0;--entry-line:#a9d3d7}
+[data-tone="tools"]{--entry-accent:#285488;--entry-wash:#eff4fc;--entry-mark:#dbe7f9;--entry-line:#b8cdeb}
+[data-tone="mentor"]{--entry-accent:#59466e;--entry-wash:#f5f0f8;--entry-mark:#e9dff1;--entry-line:#d6c7e0}
+.entryRoles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.entrySystems{grid-template-columns:repeat(3,minmax(0,1fr))}
+.journeyGrid .journeyCard.entryCard{border:1px solid var(--entry-line);border-top:4px solid var(--entry-accent);border-radius:14px;background:var(--entry-wash);padding:clamp(14px,2.4vw,25px);gap:9px}
+.entryHead{display:flex;align-items:center;gap:11px;min-width:0}
+.entryHead>div{min-width:0}
+.entryHead .journeyTag,.entryCard .journeyTag{color:var(--entry-accent,#3a5971)!important;margin:0}
+.entryHead :is(h2,h3){margin:.1rem 0 0;color:#162f4d;letter-spacing:-.012em;overflow-wrap:anywhere}
+.entryIcon{display:inline-grid;place-items:center;flex:0 0 42px;height:42px;width:42px;box-sizing:border-box;border-radius:11px;background:var(--entry-mark,#e4edf4);color:var(--entry-accent,#375b73);vertical-align:middle}
+.entryIcon svg{display:block;width:24px;height:24px}
+.entryIconSmall{width:18px;height:18px;flex:0 0 18px;background:transparent;color:inherit}
+.entryIconSmall svg{width:17px;height:17px}
+.entryCard .entryDesc{margin:0 0 2px}
+.entryCard .journeyPrimary{background:var(--entry-accent);border-color:var(--entry-accent);color:#fff;gap:9px}
+.entryCard .journeyPrimary:hover{filter:brightness(1.15)}
+.entryLinks{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin:.35rem 0 .75rem}
+.entryTextLink{min-height:44px;display:inline-flex;align-items:center;gap:7px;color:var(--entry-accent,#254f69);font-weight:700;text-underline-offset:.21em;text-decoration-thickness:.08em}
+.entryTextLink:hover{text-decoration-thickness:.14em}
+.entryMentor{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin:1.45rem 0 .9rem;padding:14px 16px;border:1px solid var(--entry-line);border-radius:12px;background:var(--entry-wash)}
+.entryMentor h2,.entrySequence h2{font-size:1.15rem;margin:0 0 .3rem;color:#243d55}
+.entryMentor p{margin:0}
+.entryMentor .entryLinks{margin:0}
+.entrySequence{margin-top:1.65rem}
+.entryStages{list-style:none;padding:0}
+.entryStage.journeyStage{border-left:1px solid #c3d2d9;background:#f8fbfd}
+.entryStage .entryIcon{width:35px;height:35px;flex-basis:35px;border-radius:8px}
+.entryStage .entryIcon svg{width:20px;height:20px}
+.entryStage p:last-child{margin:.5rem 0 0}
+.mentorStation[data-tone]{border-color:var(--entry-line);border-top:3px solid var(--entry-accent);background:var(--entry-wash)}
+.mentorStation>.entryIcon{margin-bottom:7px;margin-right:5px}
+.entryChecklist .proofBlock[data-tone]{border-color:var(--entry-line);background:var(--entry-wash)}
+.entryChecklist .proofBlock[data-tone] legend{color:var(--entry-accent)}
+@media(max-width:670px){.entrySystems{grid-template-columns:1fr}.journeyGrid .journeyCard.entryCard{padding:13px 14px;gap:7px}.entryStage .entryHead h3{font-size:1.03rem}}
+@media(max-width:510px){.entryRoles{grid-template-columns:1fr}.journeyHome{width:min(1040px,calc(100% - 24px));padding-inline:0}.entryMentor{padding:12px;gap:9px}}
+@media print{.entryChecklist>.entryIcon{display:none}.entryChecklist .proofBlock[data-tone]{background:transparent;border-color:#777}.entryChecklist .proofBlock[data-tone] legend{color:#111}}
