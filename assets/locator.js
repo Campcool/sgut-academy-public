@@ -3,6 +3,7 @@
  if(!bar)return;
  const code=bar.querySelector('.academyPageCode'),title=bar.querySelector('.academyPageTitle');
  const main=document.querySelector('main');
+ const revision=bar.querySelector('.academyRevision'),defaultRevision=revision?.textContent.trim();
  const prefix=bar.dataset.defaultCode.split('-')[0];
  const data=main.querySelectorAll('[data-locate]');
  const fieldMenu=main.querySelector('.fieldIndex details');
@@ -22,7 +23,7 @@
  function update(){
   pending=false;
   const hash=location.hash.slice(1);
-  let c=bar.dataset.defaultCode,t=bar.dataset.defaultTitle;
+  let c=bar.dataset.defaultCode,t=bar.dataset.defaultTitle,v=defaultRevision;
   if(prefix==='PBX'&&['/pbx/','/sgut-academy-public/pbx/'].includes(location.pathname)){
    const key=hash.split('/')[0];const h=main.querySelector('h1, h2');
    if(key){c='PBX-'+key.toUpperCase();t=h?.textContent.trim()||pbx[key]||t;if(hash.includes('/'))c+='-'+hash.split('/')[1].toUpperCase();}
@@ -37,10 +38,11 @@
    const hashBlock=document.getElementById(hash);
    if(hashBlock?.dataset.locate){const r=hashBlock.getBoundingClientRect();const atBottom=Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-2;if((r.top<=top+24||atBottom&&r.top<innerHeight-30)&&r.bottom>top)active=hashBlock;}
    if(!active&&anchors[hash]&&window.scrollY===0)active=anchors[hash];
-   if(active){c=active.dataset.locate;t=active.dataset.title;}
+   if(active){c=active.dataset.locate;t=active.dataset.title;v=active.dataset.revision||v;}
   }
   if(code.textContent!==c)code.textContent=c;
   if(title.textContent!==t)title.textContent=t;
+  if(revision&&v&&revision.textContent!==v){revision.textContent=v;revision.setAttribute('aria-label',(v===defaultRevision?'網站版本 ':'章節版本 ')+v);}
  }
  function queue(){if(!pending){pending=true;requestAnimationFrame(update);}}
  window.addEventListener('scroll',queue,{passive:true});

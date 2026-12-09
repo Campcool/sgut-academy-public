@@ -1,0 +1,34 @@
+
+/* Shared wayfinding for the training, field and mentoring routes. */
+.academyPagebarInner{position:relative}
+.academyRoute{display:block;flex:none;margin:0;padding:0;border:0;background:transparent;min-width:0}
+.academyRoute>summary{display:flex;flex:none;min-height:44px;align-items:center;justify-content:center;gap:3px;cursor:pointer;margin:0;padding:0 5px;color:#21485a;list-style:none;font:700 .8rem/1.1 system-ui;white-space:nowrap}
+.academyRoute>summary::-webkit-details-marker{display:none}
+.academyRoute[open]>summary svg{transform:rotate(180deg)}
+.academyRoute>nav{position:absolute;z-index:30;inset:auto 8px auto auto;top:calc(100% + 3px);width:min(14rem,calc(100vw - 24px));display:grid;gap:2px;padding:6px;border:1px solid #b7cdd5;border-radius:10px;background:#fff;box-shadow:0 6px 18px #17394a26}
+.academyRoute:not([open])>nav{display:none}
+.academyRoute>nav a{display:flex;min-height:44px;align-items:center;padding:7px 12px;border-radius:6px;color:#173c50;text-decoration:none;font:650 .95rem/1.3 system-ui}
+.academyRoute>nav a[aria-current]{background:#e7f2f6;font-weight:800}
+.academyRoute>nav a:hover{background:#edf5f7}
+.academyRoute a:focus-visible,.academyRoute summary:focus-visible,.academyFastLink:focus-visible{outline:3px solid #0874b2;outline-offset:2px}
+.routeSrOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.academyRoleGrid>article.entryMentor{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0}
+.academyLearningSteps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;list-style:none;margin:1rem 0;padding:0;counter-reset:academy-step}
+.academyLearningSteps li{counter-increment:academy-step;display:flex;align-items:center;gap:7px;padding:8px;background:#edf4f8;border-radius:8px;color:#1a3b53;font-size:.9rem;font-weight:650}
+.academyLearningSteps li::before{content:counter(academy-step);display:grid;place-items:center;flex:0 0 1.4rem;height:1.4rem;border-radius:50%;background:#274c64;color:#fff;font-size:.8rem}
+.academyFastLink{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start;margin-top:3px;color:#194767;text-underline-offset:.2em;font-weight:650}
+@media screen and (min-width:930px){div.academyRoleGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (max-width:740px){
+ .academyPagebarInner{gap:5px!important}
+ .academyRevision{font-size:.69rem!important}
+ .academyRoute>summary{padding-inline:3px}
+ .academyRoute>summary svg{width:12px}
+ .academyLearningSteps ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{.academyRoute{display:none!important}}
+
+.track .lesson figure video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;background:#182b3b}
+.track,.track .lesson{scroll-margin-top:var(--academy-anchor-offset,62px)}
+.track .lesson details summary{min-height:44px;line-height:1.5;padding:10px 0}
+/* The video index has no inline page-bar rules; keep screenshot context visible there, too. */
+body>.academyPagebar{position:sticky;top:0;z-index:15}
