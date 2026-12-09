@@ -147,15 +147,18 @@
    by('previous').disabled=state.page===0;by('next').disabled=state.page===last;by('clear').disabled=!state.rows.length;
   }
   function replace(rows,source){generation++;state.rows=rows;state.source=source;state.page=0;error.textContent='';render();}
-  by('file').addEventListener('change',async event=>{
-   const file=event.target.files?.[0];if(!file)return;const input=event.target,request=++generation;
+  const fileInput=by('file');
+  async function importSelectedFile(){
+   const file=fileInput.files?.[0];if(!file)return;
+   fileInput.value='';
+   const request=++generation;
    try{
     if(file.size>MAX_BYTES)throw Error('檔案不可超過 2 MiB。');
     let source;try{source=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());}catch{throw Error('檔案需使用 UTF-8 編碼；請重新匯出 CSV UTF-8。');}
     const rows=parseDataset(source);if(request===generation)replace(rows,'已載入本機台帳：'+file.name);
    }catch(cause){if(request===generation)error.textContent='匯入失敗：'+cause.message+' 原有台帳保留。';}
-   finally{input.value='';}
-  });
+  }
+  fileInput.addEventListener('change',importSelectedFile);
   by('sample').addEventListener('click',()=>replace(parseDataset(JSON.stringify(demo)),'虛構範例｜非現場台帳'));
   function clear(){replace([],'');by('query').value='';picker.value='';by('file').value='';render();}
   by('clear').addEventListener('click',clear);
@@ -165,7 +168,11 @@
   by('previous').addEventListener('click',()=>{state.page--;render();});by('next').addEventListener('click',()=>{state.page++;render();});
   by('template').addEventListener('click',()=>{
    const blob=new Blob(['\uFEFF'+template(allowed.includes('pbx'))],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=root.ownerDocument.createElement('a');a.href=url;a.download='sgut-asset-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  });render();
+  });
+  render();
+  // Older cached HTML may allow picking a file before the deferred script runs.
+  if(fileInput.files?.length)void importSelectedFile();
+  fileInput.disabled=false;
  }
  const api={parseCSV,parseDataset,search,template,demo,MAX_BYTES,MAX_ROWS};
  if(typeof module==='object'&&module.exports)module.exports=api;

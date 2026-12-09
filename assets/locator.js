@@ -6,6 +6,7 @@
  const revision=bar.querySelector('.academyRevision'),defaultRevision=revision?.textContent.trim();
  const prefix=bar.dataset.defaultCode.split('-')[0];
  const data=main.querySelectorAll('[data-locate]');
+ const lastVideo=prefix==='VIDEO'?Array.from(main.querySelectorAll('.lesson[data-locate]')).at(-1):null;
  const fieldMenu=main.querySelector('.fieldIndex details');
  if(fieldMenu&&matchMedia('(max-width: 740px)').matches){
   fieldMenu.open=false;
@@ -28,15 +29,24 @@
    const key=hash.split('/')[0];const h=main.querySelector('h1, h2');
    if(key){c='PBX-'+key.toUpperCase();t=h?.textContent.trim()||pbx[key]||t;if(hash.includes('/'))c+='-'+hash.split('/')[1].toUpperCase();}
   } else {
-   const top=bar.getBoundingClientRect().bottom+34;
+   const barBottom=bar.getBoundingClientRect().bottom;
+   const top=barBottom+34;
+   const scroller=document.scrollingElement;
+   const atBottom=scroller&&Math.ceil(scroller.scrollTop+scroller.clientHeight)>=scroller.scrollHeight-2;
    let active=null;
    for(const block of data){const target=block.dataset.workAnchor?document.getElementById(block.dataset.workAnchor):block;
     if(!target)continue;
     const r=target.getBoundingClientRect();
-    if(r.top<=top&&r.bottom>bar.getBoundingClientRect().bottom)active=block;
+    if(r.top<=top&&r.bottom>barBottom)active=block;
    }
    const hashBlock=document.getElementById(hash);
-   if(hashBlock?.dataset.locate){const r=hashBlock.getBoundingClientRect();const atBottom=Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-2;if((r.top<=top+24||atBottom&&r.top<innerHeight-30)&&r.bottom>top)active=hashBlock;}
+   if(hashBlock?.dataset.locate){const r=hashBlock.getBoundingClientRect();if((r.top<=top+24||atBottom&&r.top<innerHeight-30)&&r.bottom>top)active=hashBlock;}
+   // At the end of the video index the last card can still sit below the top reading line.
+   const nearVideoEnd=lastVideo&&scroller&&scroller.scrollHeight-scroller.scrollTop-scroller.clientHeight<=48;
+   if(nearVideoEnd){
+    const r=lastVideo.getBoundingClientRect();
+    if(r.top<innerHeight-30&&r.bottom>barBottom)active=lastVideo;
+   }
    if(!active&&anchors[hash]&&window.scrollY===0)active=anchors[hash];
    if(active){c=active.dataset.locate;t=active.dataset.title;v=active.dataset.revision||v;}
   }
@@ -48,6 +58,7 @@
  window.addEventListener('scroll',queue,{passive:true});
  window.addEventListener('resize',queue);
  window.addEventListener('hashchange',queue);
+ if(lastVideo)main.addEventListener('toggle',queue,true);
  if(prefix==='PBX'&&['/pbx/','/sgut-academy-public/pbx/'].includes(location.pathname))new MutationObserver(queue).observe(main,{childList:true,subtree:true});
  queue();
 })();
