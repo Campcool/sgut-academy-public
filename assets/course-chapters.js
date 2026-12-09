@@ -7,7 +7,7 @@ const items={
  pbx:[
  [['lesson-map','分機與電話交換機']],
  [['lesson-wiring','沿著分機線找設備']],
- [['application','查證分機與移機'],['read','唯讀查詢'],['lesson-change','同埠改號'],['lesson-swap','分機對調'],['lesson-fault','電話異常交接']],
+ [['application','查證分機與移機'],['read','查詢與改號'],['lesson-change','同埠改號'],['lesson-swap','分機對調'],['lesson-fault','電話異常交接']],
  [['jobs','引導工單'],['lab','空號查詢練習'],['practice-ren','同埠改號練習'],['practice-pair','對調與移機練習'],['practice-incident','查修交接練習'],['practice-failedTrial','試撥失敗處理']],
  [['checks','開卷工單考核'],['quiz','章末測驗'],['final','綜合測驗']]
  ],
