@@ -1,0 +1,25 @@
+
+.fieldSkip{position:fixed;z-index:9999;inset:8px auto auto 8px;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:6px;background:#fff;color:#17364e;font:700 1rem system-ui;transform:translateY(calc(-100% - 12px))}
+.fieldSkip:focus{transform:none;outline:3px solid #0874b2;outline-offset:2px}
+
+/* Equipment lookup: a legible mobile result with a separate desktop table. */
+.lookupCards{display:none;margin:0;padding:0;list-style:none}
+.lookupMatchNote{padding:10px 12px;border-inline-start:3px solid #886416;color:#573e0d;background:#fff4db;border-radius:4px}
+.lookupMatchNote[hidden]{display:none}
+@media screen and (max-width:760px){
+ .lookup .lookupCards~.lookupScroll{display:none}
+ .lookupCards{display:grid;gap:10px}
+ .lookupCards>li{min-width:0;padding:12px;background:#f6f9fb;color:#17364e;border:1px solid #bfd0dd;border-radius:10px;overflow-wrap:anywhere}
+ .lookupCards>li>p{margin:0 0 4px;color:#3c5770;font-size:.88rem}
+ .lookupCards>li>p.lookupCardTitle{font-size:1.05rem;line-height:1.4;font-weight:750;color:#17364e}
+ .lookupCardFacts{display:grid;gap:2px;margin:8px 0 0}
+ .lookupCardFacts>div{display:grid;grid-template-columns:minmax(5.5em,auto) minmax(0,1fr);gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid #d5e1ea}
+ .lookupCardFacts dt{color:#3c5770;font-size:.9rem}
+ .lookupCardFacts dd{min-width:0;margin:0;font-weight:700;white-space:pre-wrap}
+ .lookupCards details{margin-top:6px}
+ .lookupCards summary{display:list-item;min-height:44px;padding:10px 2px;cursor:pointer}
+ .lookupCards summary:focus-visible{outline:3px solid #0874b2;outline-offset:2px}
+}
+
+.lookup [data-lookup=pager][hidden]{display:none}
+.fieldSrOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

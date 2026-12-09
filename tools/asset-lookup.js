@@ -59,9 +59,20 @@
    return result;
   });
  }
+ const dottedQuad=/^[0-9]+(?:\.[0-9]+){3}$/;
+ const ipv4=value=>dottedQuad.test(value)&&value.split('.').every(part=>part.length<=3&&Number(part)<=255);
+ const queryWords=value=>norm(value).split(/\s+/).filter(Boolean);
  function search(rows,allowed,query='',type=''){
-  const words=norm(query).split(/\s+/).filter(Boolean);
-  return rows.filter(row=>allowed.includes(row.type)&&(!type||row.type===type)&&words.every(word=>norm(typeLabels[row.type]+' '+fields.map(key=>row[key]).join(' ')).includes(word)));
+  const words=queryWords(query);
+  const addresses=words.filter(word=>dottedQuad.test(word));
+  const keywords=words.filter(word=>!dottedQuad.test(word));
+  if(addresses.some(word=>!ipv4(word)))return [];
+  return rows.filter(row=>{
+   if(!allowed.includes(row.type)||(type&&row.type!==type)||!addresses.every(word=>norm(row.ip)===word))return false;
+   if(!keywords.length)return true;
+   const haystack=norm(typeLabels[row.type]+' '+fields.map(key=>row[key]).join(' '));
+   return keywords.every(word=>haystack.includes(word));
+  });
  }
  const demo=[
   {type:'nvr',asset:'REC-DEMO',point:'虛構教學機櫃',ip:'192.0.2.10',network:'192.0.2.0/24',note:'虛構範例，非現場台帳'},
@@ -76,22 +87,63 @@
  function init(root){
   const by=id=>root.querySelector('[data-lookup="'+id+'"]'),allowed=root.dataset.types.split(','),state={rows:[],source:'',page:0};let generation=0;
   const text=(tag,value)=>{const el=root.ownerDocument.createElement(tag);el.textContent=value;return el;};
-  const status=by('status'),body=by('body'),picker=by('type'),error=by('error');
+  const status=by('status'),body=by('body'),cards=by('cards'),picker=by('type'),error=by('error');
+  const collator=new Intl.Collator('zh-Hant-TW',{numeric:true,sensitivity:'base'});
+  function renderCard(row){
+   const item=text('li',''),title=text('p',row.point||row.asset||'未填點位');
+   title.className='lookupCardTitle';
+   item.append(text('p',typeLabels[row.type]+(row.asset&&row.point?'｜'+row.asset:'')),title);
+   const facts=text('dl',''); facts.className='lookupCardFacts';
+   const add=(list,label,value)=>{
+    const fact=text('div','');fact.append(text('dt',label),text('dd',value||'未填'));list.append(fact);
+   };
+   if(row.type==='ipc'||row.type==='nvr'||row.type==='poe')add(facts,row.type==='ipc'?'舊 IP':'IP',row.ip);
+   if(row.type==='ipc'){add(facts,'NVR 主機',row.recorder);add(facts,'錄影頻道',row.channel);}
+   if(row.type==='pbx'){add(facts,'分機',row.extension);add(facts,'實體埠',row.port);}
+   const data=[
+    [!['ipc','nvr','poe'].includes(row.type),'IP',row.ip],
+    [row.type!=='ipc','NVR 主機',row.recorder],[true,'PoE',row.switch],[true,'控制器',row.controller],
+    [row.type!=='pbx','實體埠',row.port],[row.type!=='ipc','錄影頻道',row.channel],
+    [true,'網段',row.network],[true,'備註',row.note]
+   ];
+   for(const [show,label,value] of data.slice(0,6))if(show&&value)add(facts,label,value);
+   if(facts.childElementCount)item.append(facts);
+   const extra=data.slice(6).filter(([, ,value])=>value);
+   if(extra.length){
+    const details=text('details',''), more=text('dl','');
+    more.className='lookupCardFacts';
+    for(const [,label,value] of extra)add(more,label,value);
+    details.append(text('summary','網段與備註'),more);item.append(details);
+   }
+   return item;
+  }
   for(const type of allowed){const option=text('option',typeLabels[type]);option.value=type;picker.append(option);}
   function render(){
-   const filtered=search(state.rows,allowed,by('query').value,picker.value),applicable=search(state.rows,allowed).length;
+   const query=by('query').value;
+   const filtered=search(state.rows,allowed,query,picker.value),applicable=search(state.rows,allowed).length;
+   if(allowed.includes('nvr'))filtered.sort((a,b)=>collator.compare(a.asset||a.point,b.asset||b.point));
+   const matchNote=by('match-note');
+   const addresses=queryWords(query).filter(word=>dottedQuad.test(word));
+   const warning=addresses.some(word=>!ipv4(word))?'IP 格式不正確，請輸入四段各 1～3 位數字，每段須為 0～255。':
+    addresses.length&&filtered.length>1?(allowed.includes('nvr')?'同一 IP 有多筆，請核對設備代號、主機與頻道。':'同一 IP 有多筆，請核對設備代號與點位。'):'';
+   if(matchNote){matchNote.textContent=warning;matchNote.hidden=!warning;}
    const last=Math.max(0,Math.ceil(filtered.length/PAGE_SIZE)-1);state.page=Math.min(state.page,last);
-   body.replaceChildren();
+   body.replaceChildren();cards?.replaceChildren();
    const pageRows=filtered.slice(state.page*PAGE_SIZE,(state.page+1)*PAGE_SIZE);
    for(const row of pageRows){
     const tr=text('tr','');
     for(const value of [typeLabels[row.type]+'｜'+(row.asset||'未填代號'),row.point||'未填點位',row.ip||'未填 IP',
      ['NVR：'+(row.recorder||'—'),'PoE：'+(row.switch||'—'),'控制器：'+(row.controller||'—')].join('\n'),
      [row.type==='pbx'&&('分機：'+(row.extension||'未填')),row.port&&'實體埠：'+row.port,row.channel&&'頻道：'+row.channel].filter(Boolean).join('\n')||'未填',row.network||'未填網段',row.note||'—'])tr.append(text('td',value));
-    body.append(tr);
+    body.append(tr);cards?.append(renderCard(row));
    }
-   if(!pageRows.length){const tr=text('tr',''),td=text('td',state.rows.length?'找不到符合條件的設備。可改用設備代號、IP、點位或關聯代號。':'尚未載入內部台帳。請匯入本機 CSV／JSON，或載入虛構範例。');td.colSpan=7;tr.append(td);body.append(tr);}
+   if(!pageRows.length){
+    const message=state.rows.length?'找不到符合條件的設備。可改用設備代號、IP、點位或關聯代號。':'尚未載入內部台帳。請匯入本機 CSV／JSON，或載入虛構範例。';
+    const tr=text('tr',''),td=text('td',message);td.colSpan=7;tr.append(td);body.append(tr);cards?.append(text('li',message));
+   }
    status.textContent=state.rows.length?state.source+'｜本次 '+state.rows.length+' 筆，本科 '+applicable+' 筆，符合 '+filtered.length+' 筆。第 '+(state.page+1)+'／'+(last+1)+' 頁。':'尚未載入台帳；不顯示假現場資料。';
+   if(warning){const announcement=text('span',' '+warning);announcement.className=matchNote?'fieldSrOnly':'';status.append(announcement);}
+   if(by('pager'))by('pager').hidden=last===0;
    by('previous').disabled=state.page===0;by('next').disabled=state.page===last;by('clear').disabled=!state.rows.length;
   }
   function replace(rows,source){generation++;state.rows=rows;state.source=source;state.page=0;error.textContent='';render();}
