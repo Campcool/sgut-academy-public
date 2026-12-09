@@ -48,6 +48,7 @@
     if(r.top<innerHeight-30&&r.bottom>barBottom)active=lastVideo;
    }
    if(!active&&anchors[hash]&&window.scrollY===0)active=anchors[hash];
+   if(!active&&main.dataset.courseActiveCode){c=main.dataset.courseActiveCode;t=main.dataset.courseActiveTitle||t;}
    if(active){c=active.dataset.locate;t=active.dataset.title;v=active.dataset.revision||v;}
   }
   if(code.textContent!==c)code.textContent=c;
@@ -58,6 +59,7 @@
  window.addEventListener('scroll',queue,{passive:true});
  window.addEventListener('resize',queue);
  window.addEventListener('hashchange',queue);
+ main.addEventListener('academy:chapter',queue);
  if(lastVideo)main.addEventListener('toggle',queue,true);
  if(prefix==='PBX'&&['/pbx/','/sgut-academy-public/pbx/'].includes(location.pathname))new MutationObserver(queue).observe(main,{childList:true,subtree:true});
  queue();
