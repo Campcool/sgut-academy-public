@@ -32,3 +32,11 @@
 .track .lesson details summary{min-height:44px;line-height:1.5;padding:10px 0}
 /* The video index has no inline page-bar rules; keep screenshot context visible there, too. */
 body>.academyPagebar{position:sticky;top:0;z-index:15}
+
+/* Whole-card hit area uses the real link, with secondary links above it. */
+[data-tap-card]{position:relative;isolation:isolate}
+[data-tap-card] [data-card-primary]{position:static;filter:none!important;transform:none!important}
+[data-tap-card] [data-card-primary]::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+[data-tap-card] :is(a:not([data-card-primary]),button,summary){position:relative;z-index:2}
+[data-tap-card] [data-card-primary]:focus-visible::after{outline:3px solid #0874b2;outline-offset:2px}
+@media(hover:hover){[data-tap-card]:has([data-card-primary]:hover){box-shadow:0 0 0 2px color-mix(in srgb,var(--ui-accent,#2b5c75) 60%,transparent)}}
