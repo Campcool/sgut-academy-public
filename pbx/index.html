@@ -649,7 +649,7 @@ function fullScreen(r){
  if(r.startsWith('lesson-')){
   const id=r.slice(7),l=PBX.lessons.find(x=>x.id===id);
   if(!l)return null;
-  const next={map:['lesson-wiring','進入電話接線基礎'],wiring:['application','下一步：用三份證據查分機'],change:['practice-ren','進入改號實作'],swap:['practice-pair','進入對調實作'],fault:['practice-incident','進入異常實作']}[id];
+  const next={map:['lesson-wiring','進入電話接線基礎'],wiring:['application','下一步：實測與查證分機'],change:['practice-ren','進入改號實作'],swap:['practice-pair','進入對調實作'],fault:['practice-incident','進入異常實作']}[id];
   return pbxFrame(id)+'<section class="panel"><span class="tag">PBX '+l.code+'</span><h1>'+l.title+'</h1>'+lbody(l)+(id==='map'?pbxMotionMap:id==='wiring'?'<p>'+ph('lesson-map','回看架構動畫：電話配線與內外線')+'</p>':['change','swap'].includes(id)?'<p>'+ph('application','回看情境動畫：換座位與新人配分機')+'</p>':'')+(({wiring:"<details class=\"journeyVideo\"><summary>接線補充｜配線對數、實體埠與查線 <small>PBX-V12 · v26.1208</small></summary><video controls playsinline preload=\"none\" aria-label=\"沿著電話線找設備\"><source src=\"/sgut-academy-public/media/PBX-V12.mp4\" type=\"video/mp4\">請使用支援 MP4 的瀏覽器。</video><a href=\"/sgut-academy-public/lessons/chapters/#PBX-V12\">看分段文字講解</a></details>"})[id]||'')+'<div class="steps"><button type="button" class="btn primary" data-pbx-read="'+id+'"'+(full.done.includes(id)?' disabled':'')+'>'+(full.done.includes(id)?'教材已完成':'標記已讀')+'</button>'+ph(next[0],next[1])+(id==='change'?ph('practice-failedTrial','練習試撥失敗時怎麼做'):'')+'</div></section>';
  }
  if(['map','change','swap','fault'].includes(r))return fullScreen('lesson-'+r);
