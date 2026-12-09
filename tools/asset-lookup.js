@@ -64,13 +64,13 @@
   return rows.filter(row=>allowed.includes(row.type)&&(!type||row.type===type)&&words.every(word=>norm(typeLabels[row.type]+' '+fields.map(key=>row[key]).join(' ')).includes(word)));
  }
  const demo=[
-  {type:'nvr',asset:'REC-DEMO',point:'虛構教學機櫃',ip:'192.0.2.10',network:'192.0.2.0/24',note:'虛構示例，非現場台帳'},
-  {type:'poe',asset:'POE-DEMO',point:'虛構教學機櫃',ip:'192.0.2.20',network:'192.0.2.0/24',note:'虛構示例，非現場台帳'},
-  {type:'ipc',asset:'CAM-DEMO',point:'虛構共讀角',ip:'192.0.2.41',recorder:'REC-DEMO',switch:'POE-DEMO',port:'P04',channel:'CH01',network:'192.0.2.0/24',note:'虛構示例：實體埠與錄影頻道分開'},
-  {type:'controller',asset:'CTL-DEMO',point:'虛構門禁機櫃',ip:'198.51.100.10',network:'198.51.100.0/24',note:'虛構示例，非現場台帳'},
-  {type:'reader',asset:'RDR-DEMO',point:'虛構閱覽門',controller:'CTL-DEMO',port:'RS-485 / 讀卡機A',note:'虛構示例：此卡機未配置獨立 IP'},
-  {type:'io',asset:'IO-DEMO',point:'虛構閱覽門',controller:'CTL-DEMO',port:'模組A / DI1、DO1',note:'虛構示例：接點須附模組代碼'},
-  {type:'pbx',asset:'PBX-DEMO',point:'虛構電話端點',extension:'0078',port:'機框2,板卡4,埠位3',note:'虛構示例：PBX 埠位不是 MDF 對數'}
+  {type:'nvr',asset:'REC-DEMO',point:'虛構教學機櫃',ip:'192.0.2.10',network:'192.0.2.0/24',note:'虛構範例，非現場台帳'},
+  {type:'poe',asset:'POE-DEMO',point:'虛構教學機櫃',ip:'192.0.2.20',network:'192.0.2.0/24',note:'虛構範例，非現場台帳'},
+  {type:'ipc',asset:'CAM-DEMO',point:'虛構共讀角',ip:'192.0.2.41',recorder:'REC-DEMO',switch:'POE-DEMO',port:'P04',channel:'CH01',network:'192.0.2.0/24',note:'虛構範例：實體埠與錄影頻道分開'},
+  {type:'controller',asset:'CTL-DEMO',point:'虛構門禁機櫃',ip:'198.51.100.10',network:'198.51.100.0/24',note:'虛構範例，非現場台帳'},
+  {type:'reader',asset:'RDR-DEMO',point:'虛構閱覽門',controller:'CTL-DEMO',port:'RS-485 / 讀卡機A',note:'虛構範例：此卡機沒有獨立 IP'},
+  {type:'io',asset:'IO-DEMO',point:'虛構閱覽門',controller:'CTL-DEMO',port:'模組A / DI1、DO1',note:'虛構範例：接點須附模組代碼'},
+  {type:'pbx',asset:'PBX-DEMO',point:'虛構電話端點',extension:'0078',port:'機框2,板卡4,埠位3',note:'虛構範例：PBX 埠位不是 MDF 對數'}
  ];
  function template(pbx=false){return '類型,設備代號,點位,IP,主機,PoE,控制器,實體埠,頻道,網段,備註'+(pbx?',分機':'')+'\r\n';}
  function init(root){
@@ -90,7 +90,7 @@
      [row.type==='pbx'&&('分機：'+(row.extension||'未填')),row.port&&'實體埠：'+row.port,row.channel&&'頻道：'+row.channel].filter(Boolean).join('\n')||'未填',row.network||'未填網段',row.note||'—'])tr.append(text('td',value));
     body.append(tr);
    }
-   if(!pageRows.length){const tr=text('tr',''),td=text('td',state.rows.length?'找不到符合條件的設備。可改用設備代號、IP、點位或關聯代號。':'尚未載入內部台帳。請匯入本機 CSV／JSON，或載入虛構示例。');td.colSpan=7;tr.append(td);body.append(tr);}
+   if(!pageRows.length){const tr=text('tr',''),td=text('td',state.rows.length?'找不到符合條件的設備。可改用設備代號、IP、點位或關聯代號。':'尚未載入內部台帳。請匯入本機 CSV／JSON，或載入虛構範例。');td.colSpan=7;tr.append(td);body.append(tr);}
    status.textContent=state.rows.length?state.source+'｜本次 '+state.rows.length+' 筆，本科 '+applicable+' 筆，符合 '+filtered.length+' 筆。第 '+(state.page+1)+'／'+(last+1)+' 頁。':'尚未載入台帳；不顯示假現場資料。';
    by('previous').disabled=state.page===0;by('next').disabled=state.page===last;by('clear').disabled=!state.rows.length;
   }
@@ -104,7 +104,7 @@
    }catch(cause){if(request===generation)error.textContent='匯入失敗：'+cause.message+' 原有台帳保留。';}
    finally{input.value='';}
   });
-  by('sample').addEventListener('click',()=>replace(parseDataset(JSON.stringify(demo)),'虛構示例｜非現場台帳'));
+  by('sample').addEventListener('click',()=>replace(parseDataset(JSON.stringify(demo)),'虛構範例｜非現場台帳'));
   function clear(){replace([],'');by('query').value='';picker.value='';by('file').value='';render();}
   by('clear').addEventListener('click',clear);
   // A cached page must not retain an internal ledger after leaving this view.

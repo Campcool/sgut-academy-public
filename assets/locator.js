@@ -11,7 +11,7 @@
   fieldMenu.addEventListener('click',event=>{if(event.target.closest('a[href^="#"]'))fieldMenu.open=false;});
  }
  const anchors=Object.fromEntries(Array.from(main.querySelectorAll('[data-work-anchor]')).map(el=>[el.dataset.workAnchor,el]));
- const pbx={progress:'進度與重練',course:'課程路線',map:'設備架構',read:'圖文教材',lab:'離線操作台',quiz:'章節測驗',change:'改號練習',swap:'對調練習',fault:'故障排查',manual:'新人工作手冊',final:'總複習',jobs:'模擬工單',checks:'實戰考核'};
+ const pbx={progress:'進度與重練',course:'課程路線',map:'設備架構',read:'圖文教材',lab:'離線操作台',quiz:'章節測驗',change:'改號練習',swap:'對調練習',fault:'故障查修',manual:'新人工作手冊',final:'總複習',jobs:'模擬工單',checks:'實戰考核'};
  // Use the sticky bar's height at this viewport for stage links and scroll tracking.
  function measureBar(){
   main.style.setProperty('--academy-anchor-offset',Math.ceil(bar.getBoundingClientRect().height)+12+'px');
