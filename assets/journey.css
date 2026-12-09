@@ -4,12 +4,12 @@
 .roleLanding .academyNav{display:none}.roleLanding .publicRelease{display:none}.roleLanding .academyInner{padding-block:7px}.journeyCard h2{font-size:clamp(1.23rem,2.5vw,1.55rem)}
 
 /* Course and role colors travel with their labels, not with grid position. */
-[data-tone="pbx"]{--entry-accent:#204f91;--entry-wash:#edf4ff;--entry-mark:#d7e7ff;--entry-line:#b7cceb}
-[data-tone="door"]{--entry-accent:#176147;--entry-wash:#eaf7ef;--entry-mark:#d2eddd;--entry-line:#aed5bf}
-[data-tone="nvr"]{--entry-accent:#86501a;--entry-wash:#fff4e6;--entry-mark:#f7e3c9;--entry-line:#e6c7a1}
+[data-tone="pbx"]{--entry-accent:var(--pbx-accent);--entry-wash:var(--pbx-wash);--entry-mark:#d7e7ff;--entry-line:#b7cceb}
+[data-tone="door"]{--entry-accent:var(--door-accent);--entry-wash:var(--door-wash);--entry-mark:#d2eddd;--entry-line:#aed5bf}
+[data-tone="nvr"]{--entry-accent:var(--nvr-accent);--entry-wash:var(--nvr-wash);--entry-mark:#f7e3c9;--entry-line:#e6c7a1}
 [data-tone="learn"]{--entry-accent:#19616b;--entry-wash:#eaf7f7;--entry-mark:#d1edf0;--entry-line:#a9d3d7}
 [data-tone="tools"]{--entry-accent:#285488;--entry-wash:#eff4fc;--entry-mark:#dbe7f9;--entry-line:#b8cdeb}
-[data-tone="mentor"]{--entry-accent:#59466e;--entry-wash:#f5f0f8;--entry-mark:#e9dff1;--entry-line:#d6c7e0}
+[data-tone="mentor"]{--entry-accent:var(--mentor-accent);--entry-wash:var(--mentor-wash);--entry-mark:#e9dff1;--entry-line:#d6c7e0}
 .entryRoles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .entrySystems{grid-template-columns:repeat(3,minmax(0,1fr))}
 .journeyGrid .journeyCard.entryCard{border:1px solid var(--entry-line);border-top:4px solid var(--entry-accent);border-radius:14px;background:var(--entry-wash);padding:clamp(14px,2.4vw,25px);gap:9px}

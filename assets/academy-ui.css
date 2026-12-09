@@ -1,0 +1,101 @@
+/* Reference index and its two reading modes, shared by all three tracks. */
+.toolsIndex{display:block;padding:16px;background:#fff;border:1px solid #cad9e8;border-radius:12px;scroll-margin-top:var(--academy-anchor-offset,65px)}
+.toolsIndex h2{font-size:1.2rem;margin:0 0 4px}
+.toolsIndex p{margin:0 0 8px;color:#425d70}
+.toolsIndexLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.toolsIndexLinks a{gap:8px;border-top:1px solid #dee7ee;min-width:0;text-underline-offset:4px;padding:4px 0;font-weight:650}
+.toolsIndexLinks a span:last-child{overflow-wrap:anywhere}
+.toolLabel{display:inline-block;padding:3px 8px;border-radius:5px;font:750 .79rem/1.45 system-ui,sans-serif;white-space:nowrap;margin-bottom:8px;background:#e9f0f5;color:#274a63}
+.toolsIndexLinks .toolLabel{margin:0;flex:none}
+.toolLabel[data-kind="流程"]{background:#dceee9;color:#1b5647}
+.toolLabel[data-kind="主題"]{background:#eaf0f6;color:#2f506c}
+.toolLabel[data-kind="互動"]{background:#fff1da;color:#754719}
+.toolHint{font-size:.94rem;color:#37576c;font-weight:650;background:#f2f7fa;padding:9px 12px;border-radius:7px;margin:12px 0}
+.toolSteps{margin:10px 0 14px;padding-left:30px}
+.toolSteps li{padding:10px 7px 10px 8px;border-top:1px solid #d1e2e4}
+.toolSteps li::marker{font-size:1.12em;color:#205e4e;font-weight:850}
+.toolSteps h3{font-size:1.06rem;margin:0 0 4px;color:#193d50}
+.toolSteps p{margin:0}
+.toolAside{background:#fff5e5;border-left:3px solid #8b602a;padding:8px 12px;margin:3px 0 12px}
+.toolAside p{margin:3px 0 0}
+.toolsSection .toolTopics div{background:#f6f9fc;border-radius:6px;border-top:none;border-left:3px solid #b0c7d9;padding:9px 11px;margin-bottom:6px}
+.toolsSection .toolTopics dt{color:#263e57}
+.toolsSection a.toolReturn{display:inline-flex;color:#355b70;font-size:.87rem;min-height:44px;align-items:center;text-underline-offset:3px;margin-top:3px}
+@media(max-width:520px){
+.toolsIndexLinks{grid-template-columns:1fr}
+.toolSteps{padding-left:25px}
+.toolsIndex{padding:12px}
+.toolsSection [role]{scroll-margin-top:var(--academy-anchor-offset,65px)}}
+
+/* Site-wide reading hierarchy. In print, each verified paper template keeps its own scale. */
+:root[data-academy] {
+  --pbx-accent: #204f91;
+  --pbx-wash: #edf4ff;
+  --door-accent: #176147;
+  --door-wash: #eaf7ef;
+  --nvr-accent: #86501a;
+  --nvr-wash: #fff4e6;
+  --mentor-accent: #59466e;
+  --mentor-wash: #f5f0f8;
+  --ui-ink: #162e43;
+  --ui-muted: #43596a;
+  --ui-line: #c9d7df;
+  --ui-accent: #166373;
+  --ui-wash: #f0f8f8;
+  --ui-h1: clamp(1.75rem, 1.48rem + 1.8vw, 2.75rem);
+  --ui-h2: clamp(1.29rem, 1.19rem + .6vw, 1.62rem);
+  --ui-h3: clamp(1.09rem, 1.02rem + .45vw, 1.35rem);
+  --ui-lead: clamp(1rem, .96rem + .25vw, 1.125rem);
+  --ui-font: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ui-space: 1rem;
+}
+:root[data-academy="pbx"], [data-tone="pbx"] { --ui-accent: var(--pbx-accent); --ui-wash: var(--pbx-wash); }
+:root[data-academy="door"], [data-tone="door"] { --ui-accent: var(--door-accent); --ui-wash: var(--door-wash); }
+:root[data-academy="nvr"], [data-tone="nvr"] { --ui-accent: var(--nvr-accent); --ui-wash: var(--nvr-wash); }
+:root[data-academy="mentor"], [data-tone="mentor"] { --ui-accent: var(--mentor-accent); --ui-wash: var(--mentor-wash); }
+
+[data-tone] { --track: var(--ui-accent); }
+
+@media screen {
+  html[data-academy] body { font-family: var(--ui-font); }
+  /* An ID alternative keeps the common scale above legacy template selectors. */
+  :is(main, #content) :is(h1, h2, h3, h4) {
+    font-family: var(--ui-font);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    letter-spacing: 0;
+    margin-block: .22em .42em;
+  }
+  :is(main, #content) h1 { font-size: var(--ui-h1); line-height: 1.28; font-weight: 760; }
+  :is(main, #content) h2 { font-size: var(--ui-h2); line-height: 1.38; font-weight: 720; }
+  :is(main, #content) :is(h3, .stageLabel) { display: block; font-size: var(--ui-h3); line-height: 1.45; font-weight: 700; }
+  :is(main, #content) h4 { font-size: 1rem; line-height: 1.5; }
+  :is(main, #content) h1 + p { font-size: var(--ui-lead); line-height: 1.68; max-inline-size: 52em; margin-block: .45em .8em; }
+  :is(main, #content) :is(.toolsHero,.knowledgeHero,.fieldHero,.shortHero,.hw-hero,.mentorHero,.guideIntro,.videoIntro,.pbxCover) {
+    color: var(--ui-ink);
+    background: var(--ui-wash);
+    border: 1px solid var(--ui-line);
+    border-inline-start: 4px solid var(--ui-accent);
+    border-radius: 8px;
+    padding: clamp(1rem, 3vw, 2rem);
+    margin-block: .6rem calc(1.25 * var(--ui-space));
+  }
+  :is(main, #content) :is(.toolsHero,.knowledgeHero,.fieldHero,.shortHero,.hw-hero,.mentorHero,.guideIntro,.videoIntro,.pbxCover) :is(h1,p:not(.journeyTag)) { color: var(--ui-ink); }
+  :is(main, #content) :is(.toolsHero,.fieldHero,.shortHero,.guideIntro) a:not(.action,.journeyBtn) { color: var(--ui-accent); }
+  :is(main, #content) :is(.sectionCode,.indexCode,.phaseLabel) { color: var(--ui-accent); font: 700 .82rem/1.45 var(--ui-font); }
+  :is(main, #content) :is(.sectionCode,.phaseLabel) { display: block; margin-bottom: .3rem; }
+  :is(main, #content) .indexCode { font-variant-numeric: tabular-nums; white-space: nowrap; margin-inline-end: .3rem; }
+  :is(main, #content) .knowledgeLinks a { gap: .35rem; justify-content: flex-start; }
+  :is(main, #content) .journeyHeading { background: var(--ui-wash); border-inline-start-color: var(--ui-accent); }
+  :is(main, #content) .fieldIndex ul { list-style: none; padding-inline-start: 0; }
+  :is(main, #content) .chapterMenu ul { list-style: none; }
+  .videoNav { padding-block: .65rem; background: #fff; border-bottom: 1px solid var(--ui-line); }
+  .videoNav nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; align-items: center; }
+  .videoNav a { display: inline-flex; align-items: center; min-height: 44px; }
+  :is(main, #content) :is(.pbxCover,.knowledgeHero,.fieldHero,.mentorHero,.shortHero,.hw-hero,.toolsHero,.guideIntro,.videoIntro) :is(.eye,.eyebrow) { color: var(--ui-accent); }
+  :is(main, #content) .courseSteps { display: flex; flex-wrap: wrap; gap: .5rem 2.1rem; padding-inline-start: 1.65rem; }
+  :is(main, #content) .courseSteps li::marker { font-weight: 700; color: var(--ui-accent); }
+  :is(main, #content) .toolsIndex > p { color: var(--ui-muted); }
+  html[data-academy] :focus-visible { outline: 3px solid #1769a2; outline-offset: 3px; }
+  :is(main, #content) [tabindex="-1"]:focus-visible { outline-offset: -3px; }
+}
