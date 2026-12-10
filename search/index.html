@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta name="academy-release" content="v26.1210">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全站搜尋｜設備通識學堂</title>
+<meta name="description" content="搜尋 PBX、門禁和監控的教材、影片、工具書與查修入口。">
+<link rel="stylesheet" href="../assets/search.css?v=26.1210">
+<script defer src="../assets/search.js?v=26.1210"></script>
+</head>
+<body class="academySearchPage">
+<a class="findSkip" href="#main">跳到搜尋</a>
+<header class="findHeader"><div class="findShell findHeaderInner">
+<a class="findBrand" href="../">設備通識學堂</a>
+<nav aria-label="主要導覽"><a href="../learn/">新人學習</a><a href="../symptoms/">症狀速查</a><a href="../tools/">工具書</a></nav>
+</div></header>
+<main class="findShell" id="main">
+<nav aria-label="目前位置" class="findPath"><a href="../">學堂首頁</a><span aria-hidden="true"> / </span><span aria-current="page">全站搜尋</span></nav>
+<section class="findHero" aria-labelledby="search-title">
+<p class="findKicker">三科教材索引</p>
+<h1 id="search-title">想找哪個章節？</h1>
+<p>用關鍵字、章節代號或現場遇到的狀況找資料。</p>
+<form id="academy-search-form" class="findForm" role="search" action="./" method="get">
+<label for="academy-search-q">搜尋教材、影片與查修</label>
+<div class="findRow"><input id="academy-search-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="90" placeholder="例如：改分機、AC-B01、CMS 沒畫面" aria-describedby="find-tip"><button type="submit">搜尋</button></div>
+</form>
+<p id="find-tip" class="findPrivacy">只查公開教材，不搜尋公司台帳、實際 IP、帳號或點位。</p>
+<ul class="findExamples" aria-label="搜尋範例">
+<li><a href="?q=同埠改號">同埠改號</a></li><li><a href="?q=磁力鎖">磁力鎖</a></li><li><a href="?q=CMS%20沒畫面">CMS 沒畫面</a></li>
+</ul>
+</section>
+<noscript><p class="findState">請開啟 JavaScript 使用搜尋。也可以直接前往<a href="../pbx/">電話課程</a>、<a href="../door/">門禁課程</a>、<a href="../nvr/">監控課程</a>或<a href="../symptoms/">症狀速查</a>。</p></noscript>
+<section class="findOutput" aria-labelledby="find-results-title">
+<div class="findResultsHead"><h2 id="find-results-title">搜尋結果</h2><div id="find-filter" hidden><label for="find-course">科別</label><select id="find-course"><option value="all">全部</option><option value="pbx">PBX 電話</option><option value="door">中保門禁</option><option value="nvr">監控 NVR</option></select></div></div>
+<p id="find-status" class="findState" role="status" aria-atomic="true">輸入關鍵字開始搜尋。</p>
+<ol class="findResults" id="find-results"></ol>
+</section>
+</main>
+<footer class="findShell findFooter">設備通識學堂・公開教材｜網站版 <span data-site-version>v26.1210</span></footer>
+</body>
+</html>

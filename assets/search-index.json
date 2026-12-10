@@ -1,0 +1,838 @@
+[
+  {
+    "course": "pbx",
+    "path": "pbx/#lesson-map",
+    "title": "分機與電話交換機",
+    "kind": "系統架構",
+    "summary": "了解電話交換機、分機及實體埠位如何配合。",
+    "terms": "PBX 電話系統 交換機 PBX-LESSON-MAP",
+    "code": "PBX-LESSON-MAP"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#lesson-wiring",
+    "title": "沿著分機線找設備",
+    "kind": "接線原理",
+    "summary": "點選示意座位，從話機追到各層端子盤、總端子盤與 PBX。",
+    "terms": "接線 配線 四芯 紅綠 端子盤 MDF 樓層 話機 線路 埠位 PBX-LESSON-WIRING",
+    "code": "PBX-LESSON-WIRING"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#application",
+    "title": "查證分機與移機",
+    "kind": "設定與查修",
+    "summary": "用試撥確認桌上話機分機，理解換座位與新人配號。",
+    "terms": "換座位 搬座位 移機 新人配分機 MIS 總機 撥 9 確認號碼 PBX-APPLICATION",
+    "code": "PBX-APPLICATION"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#read",
+    "title": "查詢與改號",
+    "kind": "設定與查修",
+    "summary": "先用 DI 查詢原有資料，分清 DI 查詢與 CH 變更。",
+    "terms": "分機查詢 查分機 DIDNRC DICDNR DIDNRS DI查詢 查埠位 指令 空號 PBX-READ",
+    "code": "PBX-READ"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#lesson-change",
+    "title": "同埠改號",
+    "kind": "設定與查修",
+    "summary": "話機與實體埠不動，理解同埠改號及試撥驗收。",
+    "terms": "改分機 更換分機 更換號碼 分機改號 CHDNRC CH指令 同一埠 改號 保留原號 PBX-LESSON-CHANGE",
+    "code": "PBX-LESSON-CHANGE"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#lesson-swap",
+    "title": "分機對調",
+    "kind": "設定與查修",
+    "summary": "依兩組分機確認實體埠位，再理解對調與試撥。",
+    "terms": "互換分機 對換分機 交換號碼 沿用原分機 PBX-LESSON-SWAP",
+    "code": "PBX-LESSON-SWAP"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#lesson-fault",
+    "title": "電話異常交接",
+    "kind": "設定與查修",
+    "summary": "區分有響鈴和雙向語音，留好試撥資訊再交接。",
+    "terms": "單向無聲 單向通話 一邊聽不到 沒聲音 有響鈴沒聲音 分機故障 PBX-LESSON-FAULT",
+    "code": "PBX-LESSON-FAULT"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#jobs",
+    "title": "PBX 引導工單",
+    "kind": "模擬實作",
+    "summary": "選一張虛構工單，依提示完成查核。",
+    "terms": "工作單 實作 模擬 PBX-JOBS",
+    "code": "PBX-JOBS"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#lab",
+    "title": "空號查詢練習",
+    "kind": "模擬實作",
+    "summary": "練習辨別既有分機與可用空號。",
+    "terms": "模擬 DI 找空號 PBX-LAB",
+    "code": "PBX-LAB"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#practice-ren",
+    "title": "同埠改號練習",
+    "kind": "模擬實作",
+    "summary": "讀完同埠改號後，練習用示意資料驗證。",
+    "terms": "改號練習 實作 CHDNRC PBX-PRACTICE-REN",
+    "code": "PBX-PRACTICE-REN"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#practice-pair",
+    "title": "對調與移機練習",
+    "kind": "模擬實作",
+    "summary": "練習確認兩組埠位與調整後的試撥。",
+    "terms": "模擬 分機對調 PBX-PRACTICE-PAIR",
+    "code": "PBX-PRACTICE-PAIR"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#practice-incident",
+    "title": "查修交接練習",
+    "kind": "模擬實作",
+    "summary": "練習留下可供交接的故障證據。",
+    "terms": "故障 模擬 PBX-PRACTICE-INCIDENT",
+    "code": "PBX-PRACTICE-INCIDENT"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#practice-failedTrial",
+    "title": "試撥失敗處理",
+    "kind": "模擬實作",
+    "summary": "練習在試撥未通過時保留必要資訊。",
+    "terms": "模擬 失敗 PBX-PRACTICE-FAILEDTRIAL",
+    "code": "PBX-PRACTICE-FAILEDTRIAL"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#checks",
+    "title": "PBX 開卷工單考核",
+    "kind": "測驗驗收",
+    "summary": "用模擬工單檢核處理流程。",
+    "terms": "考試 考核 PBX-CHECKS",
+    "code": "PBX-CHECKS"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#quiz",
+    "title": "PBX 章末測驗",
+    "kind": "測驗驗收",
+    "summary": "完成短測驗並閱讀解析。",
+    "terms": "小考 測驗 PBX-QUIZ",
+    "code": "PBX-QUIZ"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#final",
+    "title": "PBX 綜合測驗",
+    "kind": "測驗驗收",
+    "summary": "核對實作與筆試的完成條件。",
+    "terms": "考試 驗收 PBX-FINAL",
+    "code": "PBX-FINAL"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/#progress",
+    "title": "PBX 進度與重練",
+    "kind": "學習紀錄",
+    "summary": "在目前的瀏覽器查看完成情形。",
+    "terms": "學習紀錄 成績 錯題 PBX-PROGRESS",
+    "code": "PBX-PROGRESS"
+  },
+  {
+    "course": "door",
+    "path": "door/#system-map",
+    "title": "刷卡到開門",
+    "kind": "系統架構",
+    "summary": "先看懂從讀卡到鎖具作動的整體分工。",
+    "terms": "架構 流程 讀卡 刷卡 AC-MAP",
+    "code": "AC-MAP"
+  },
+  {
+    "course": "door",
+    "path": "door/#architecture",
+    "title": "控制、放行與回報",
+    "kind": "系統架構",
+    "summary": "看控制器怎麼判斷權限，分清讀卡提示和真的開門。",
+    "terms": "卡機 卡片 驗證 DO DI AC-B01",
+    "code": "AC-B01"
+  },
+  {
+    "course": "door",
+    "path": "door/#three-devices",
+    "title": "控制器、I/O 與讀卡機",
+    "kind": "接線原理",
+    "summary": "辨認控制器、I/O 模組和讀卡機各自的工作。",
+    "terms": "RS485 RS-485 DI DO I/O IO 中保 Dr.ID OPC-003C CTV-002A CTC-0010 AC-B02",
+    "code": "AC-B02"
+  },
+  {
+    "course": "door",
+    "path": "door/#doors",
+    "title": "一般門、滑門與門磁",
+    "kind": "接線原理",
+    "summary": "區分門型和門扇狀態的訊號來源。",
+    "terms": "電動滑門 門磁 磁簧 門未關 AC-B04",
+    "code": "AC-B04"
+  },
+  {
+    "course": "door",
+    "path": "door/#mag-lock",
+    "title": "磁力鎖",
+    "kind": "接線原理",
+    "summary": "認識磁力鎖及鎖具狀態的基本判斷。",
+    "terms": "磁力鎖 電磁鎖 DC12V 鎖具 通電 AC-S08",
+    "code": "AC-S08"
+  },
+  {
+    "course": "door",
+    "path": "door/#bolt-lock",
+    "title": "陽極鎖",
+    "kind": "接線原理",
+    "summary": "認識陽極鎖與門扇對位的重點。",
+    "terms": "陽極鎖 電插鎖 插銷 鎖舌 AC-S07",
+    "code": "AC-S07"
+  },
+  {
+    "course": "door",
+    "path": "door/#events",
+    "title": "刷卡與門況查修",
+    "kind": "設定與查修",
+    "summary": "分清刷卡結果、門況與告警，再決定是否交接。",
+    "terms": "刷卡有嗶聲但門沒開 嗶聲不開門 刷卡沒反應 超時 門禁故障 逾時 AC-B03",
+    "code": "AC-B03"
+  },
+  {
+    "course": "door",
+    "path": "door/#new-basic",
+    "title": "新人基本門禁",
+    "kind": "設定與查修",
+    "summary": "了解新人卡片、員工資料與基本通行範圍。",
+    "terms": "新員工 卡號 員編 開權限 HCP AC-S01",
+    "code": "AC-S01"
+  },
+  {
+    "course": "door",
+    "path": "door/#new-reference",
+    "title": "新人權限比照",
+    "kind": "設定與查修",
+    "summary": "如何核對同單位的參考群組與必要門別。",
+    "terms": "參考群組 授權 比照 門別 權限 AC-S02",
+    "code": "AC-S02"
+  },
+  {
+    "course": "door",
+    "path": "door/#history-person",
+    "title": "按工號查刷卡紀錄",
+    "kind": "設定與查修",
+    "summary": "從人員條件查核示意紀錄。",
+    "terms": "刷卡紀錄 員工 人員 工號 AC-S03",
+    "code": "AC-S03"
+  },
+  {
+    "course": "door",
+    "path": "door/#history-door",
+    "title": "按門別查刷卡紀錄",
+    "kind": "設定與查修",
+    "summary": "從門別條件查核示意紀錄。",
+    "terms": "刷卡紀錄 門點 門別 門號 AC-S04",
+    "code": "AC-S04"
+  },
+  {
+    "course": "door",
+    "path": "door/#batch-grants",
+    "title": "分批授權與核對",
+    "kind": "設定與查修",
+    "summary": "認識批次清冊、授權結果與核對。",
+    "terms": "批次匯入 批量授權 清冊 AC-S05",
+    "code": "AC-S05"
+  },
+  {
+    "course": "door",
+    "path": "door/#new-reader",
+    "title": "讀卡機交接",
+    "kind": "設定與查修",
+    "summary": "理解讀卡機問題的基本查核與交接界線。",
+    "terms": "卡機 讀卡機 異常 交接 AC-S06",
+    "code": "AC-S06"
+  },
+  {
+    "course": "door",
+    "path": "door/#handoff",
+    "title": "門禁回報與交接",
+    "kind": "設定與查修",
+    "summary": "整理症狀與證據，再交給權責窗口。",
+    "terms": "工單 回報 通報 AC-B05",
+    "code": "AC-B05"
+  },
+  {
+    "course": "door",
+    "path": "door/?mode=practice#records",
+    "title": "門禁唯讀查核練習",
+    "kind": "模擬實作",
+    "summary": "練習查核示意門禁紀錄。",
+    "terms": "模擬 實作 AC-D01",
+    "code": "AC-D01"
+  },
+  {
+    "course": "door",
+    "path": "door/?mode=practice#onboarding",
+    "title": "新人報到門禁練習",
+    "kind": "模擬實作",
+    "summary": "以虛構員工資料練習新人基本門禁。",
+    "terms": "模擬 HCP AC-D02",
+    "code": "AC-D02"
+  },
+  {
+    "course": "door",
+    "path": "door/?mode=practice#batch-work",
+    "title": "門禁批次清冊練習",
+    "kind": "模擬實作",
+    "summary": "用示意批次資料比對待處理項目。",
+    "terms": "模擬 清單 AC-D03",
+    "code": "AC-D03"
+  },
+  {
+    "course": "door",
+    "path": "door/?mode=practice#device-work",
+    "title": "門禁設備查核練習",
+    "kind": "模擬實作",
+    "summary": "辨認問題出在哪一段，再完成回報。",
+    "terms": "模擬 AC-D04",
+    "code": "AC-D04"
+  },
+  {
+    "course": "door",
+    "path": "door/?mode=exam#records",
+    "title": "門禁測驗驗收",
+    "kind": "測驗驗收",
+    "summary": "切到考核模式，從唯讀查核開始。",
+    "terms": "考核 測驗 考試",
+    "code": ""
+  },
+  {
+    "course": "door",
+    "path": "door/#door-progress",
+    "title": "門禁進度與重練",
+    "kind": "學習紀錄",
+    "summary": "在目前的瀏覽器查看完成情形。",
+    "terms": "學習紀錄 成績 錯題 AC-PROG",
+    "code": "AC-PROG"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#system-map",
+    "title": "IPC、PoE、NVR、CMS 架構",
+    "kind": "系統架構",
+    "summary": "分清攝影機、PoE、錄影主機與 CMS 的角色。",
+    "terms": "監控架構 網路攝影機 IPC PoE NVR CMS NVR-MAP",
+    "code": "NVR-MAP"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#architecture",
+    "title": "影像、供電與儲存",
+    "kind": "系統架構",
+    "summary": "看影像怎麼回到主機，電力怎麼送往鏡頭。",
+    "terms": "資料流 電力 電源 影像 NVR-B01",
+    "code": "NVR-B01"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#network",
+    "title": "IP、LAN、WAN",
+    "kind": "接線原理",
+    "summary": "分清主機管理端與攝影機端網段。",
+    "terms": "IP位址 網段 網路 WAN LAN NVR-S01",
+    "code": "NVR-S01"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#poe",
+    "title": "PoE 供電與資料",
+    "kind": "接線原理",
+    "summary": "學會區分有電、連線與確實有影像。",
+    "terms": "POE 功率 供電 畫面 交換器 NVR-S07",
+    "code": "NVR-S07"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#recorder-basics",
+    "title": "NVR 錄影主機操作",
+    "kind": "設定與查修",
+    "summary": "認識錄影主機通道、顯示狀態與錄影。",
+    "terms": "主機本機畫面 顯示 通道 紅點 NVR 3H16 NVR-S02",
+    "code": "NVR-S02"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#ipc-basics",
+    "title": "IPC 攝影機操作",
+    "kind": "設定與查修",
+    "summary": "認識攝影機設定與畫面驗證。",
+    "terms": "攝影機 IP4 3A3Z 工程寶 ONVIF NVR-S03",
+    "code": "NVR-S03"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#enroll-camera",
+    "title": "新增 IPC",
+    "kind": "設定與查修",
+    "summary": "了解新鏡頭新增與畫面驗證的順序。",
+    "terms": "新增攝影機 通道配對 鏡頭 加入 IPC NVR-S04",
+    "code": "NVR-S04"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#replace-camera",
+    "title": "更換 IPC",
+    "kind": "設定與查修",
+    "summary": "分清單支鏡頭異常、換機與通道核對。",
+    "terms": "攝影機斷線 單支鏡頭斷線 一支鏡頭沒畫面 IPC Loss 更換攝影機 換鏡頭 NVR-S05",
+    "code": "NVR-S05"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#cms-access",
+    "title": "CMS 權限",
+    "kind": "設定與查修",
+    "summary": "分辨看即時、調閱回放及匯出等不同權限。",
+    "terms": "CMS沒畫面 CMS沒有畫面 主機有畫面 CMS看不到 權限 選單 下載 NVR-S06",
+    "code": "NVR-S06"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#playback",
+    "title": "NVR 回放定位",
+    "kind": "設定與查修",
+    "summary": "用主機、頻道和日期時間定位影像。",
+    "terms": "回放 錄影回放 調閱 搜尋錄影 NVR-B02",
+    "code": "NVR-B02"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#export",
+    "title": "錄影匯出與驗檔",
+    "kind": "設定與查修",
+    "summary": "理解匯出後怎麼查核檔案。",
+    "terms": "下載錄影 匯出影片 錄影備份 驗檔 NVR-B03",
+    "code": "NVR-B03"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#location-map",
+    "title": "沿圖找主機與 PoE",
+    "kind": "設定與查修",
+    "summary": "從示意圖辨識主機、PoE 與鏡頭的關係。",
+    "terms": "配線 拉線 圖 地圖 點位 NVR-S08",
+    "code": "NVR-S08"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#inventory",
+    "title": "NVR／IPC 設備一覽",
+    "kind": "設定與查修",
+    "summary": "認識常見設備類型及應核對的資料。",
+    "terms": "設備清冊 台帳 相機 NVR-S09",
+    "code": "NVR-S09"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#camera-spec",
+    "title": "攝影機規格與型號",
+    "kind": "設定與查修",
+    "summary": "用示意型號核對主要規格。",
+    "terms": "IP4 3A3Z 規格 ONVIF IPC NVR-B04",
+    "code": "NVR-B04"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/?mode=practice#midnight",
+    "title": "跨午夜回放練習",
+    "kind": "模擬實作",
+    "summary": "練習跨日期查到指定錄影片段。",
+    "terms": "模擬 回放 跨日 NVR-N01",
+    "code": "NVR-N01"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/?mode=practice#ipc-work",
+    "title": "IPC 新增和更換練習",
+    "kind": "模擬實作",
+    "summary": "在模擬環境練習新增、換機及驗收。",
+    "terms": "模擬 換鏡頭 IPC NVR-N02",
+    "code": "NVR-N02"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/?mode=practice#cms-work",
+    "title": "CMS 權限練習",
+    "kind": "模擬實作",
+    "summary": "練習區分即時、回放與匯出權限。",
+    "terms": "模擬 CMS NVR-N03",
+    "code": "NVR-N03"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/?mode=practice#poe-work",
+    "title": "PoE 與清冊查修練習",
+    "kind": "模擬實作",
+    "summary": "用示意資訊練習設備核對及故障分段。",
+    "terms": "模擬 PoE NVR-N04",
+    "code": "NVR-N04"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/?mode=exam#midnight",
+    "title": "監控測驗驗收",
+    "kind": "測驗驗收",
+    "summary": "切到考核模式，從跨午夜回放開始。",
+    "terms": "考試 考核 測驗",
+    "code": ""
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/#nvr-progress",
+    "title": "監控進度與重練",
+    "kind": "學習紀錄",
+    "summary": "在目前的瀏覽器查看完成情形。",
+    "terms": "學習紀錄 成績 錯題 NVR-PROG",
+    "code": "NVR-PROG"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/tools/#asset-lookup",
+    "title": "分機／實體埠速查",
+    "kind": "熟手工具書",
+    "summary": "可在本機匯入核准台帳查詢；搜尋不索引台帳。",
+    "terms": "分機速查 埠位速查 分機台帳 PBX-LOOKUP",
+    "code": "PBX-LOOKUP"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/tools/#pbx-fault",
+    "title": "PBX 異常排查",
+    "kind": "熟手工具書",
+    "summary": "先確認響鈴、語音與正式回報所需的資訊。",
+    "terms": "故障 無聲 響鈴 PBX-T-PBX-FAULT",
+    "code": "PBX-T-PBX-FAULT"
+  },
+  {
+    "course": "pbx",
+    "path": "pbx/tools/#pbx-lookup",
+    "title": "分機與埠位查證",
+    "kind": "熟手工具書",
+    "summary": "快速核對分機號碼和硬體位置。",
+    "terms": "埠位實體 DIDNRC DICDNR PBX-T-PBX-LOOKUP",
+    "code": "PBX-T-PBX-LOOKUP"
+  },
+  {
+    "course": "door",
+    "path": "door/tools/#asset-lookup",
+    "title": "控制器／門禁速查",
+    "kind": "熟手工具書",
+    "summary": "可在本機匯入核准台帳查詢；搜尋不索引台帳。",
+    "terms": "門禁速查 控制器速查 門禁台帳 AC-LOOKUP",
+    "code": "AC-LOOKUP"
+  },
+  {
+    "course": "door",
+    "path": "door/tools/#alarm-triage",
+    "title": "門禁告警排查",
+    "kind": "熟手工具書",
+    "summary": "按門況與告警現象整理查核方向。",
+    "terms": "強開 告警 警鈴 門未關 AC-T-ALARM-TRIAGE",
+    "code": "AC-T-ALARM-TRIAGE"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/tools/#asset-lookup",
+    "title": "NVR／攝影機速查",
+    "kind": "熟手工具書",
+    "summary": "可在本機匯入核准台帳查詢；搜尋不索引台帳。",
+    "terms": "鏡頭速查 IPC速查 NVR-LOOKUP",
+    "code": "NVR-LOOKUP"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/tools/#recorder-health",
+    "title": "錄影主機狀態排查",
+    "kind": "熟手工具書",
+    "summary": "分清主機是否斷線及主機端是否仍有畫面。",
+    "terms": "主機紅X 主機X 整台主機斷線 NVR檢查 NVR-T-RECORDER-HEALTH",
+    "code": "NVR-T-RECORDER-HEALTH"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/tools/#poe-budget",
+    "title": "PoE 供電預算",
+    "kind": "熟手工具書",
+    "summary": "查核埠位功率與交換器總預算。",
+    "terms": "PoE 額定 瓦數 功耗 功率 NVR-T-POE-BUDGET",
+    "code": "NVR-T-POE-BUDGET"
+  },
+  {
+    "course": "nvr",
+    "path": "nvr/tools/#cms-scope",
+    "title": "CMS 觀看範圍速查",
+    "kind": "熟手工具書",
+    "summary": "用觀看範圍和權限區分使用端問題。",
+    "terms": "CMS 權限 NVR-T-CMS-SCOPE",
+    "code": "NVR-T-CMS-SCOPE"
+  },
+  {
+    "course": "pbx",
+    "path": "specs/#pbx",
+    "title": "PBX 電話設備規格",
+    "kind": "規格與型號",
+    "summary": "辨認常見話機、端子與交換機角色。",
+    "terms": "設備 型號 規格",
+    "code": ""
+  },
+  {
+    "course": "door",
+    "path": "specs/#door",
+    "title": "門禁設備規格",
+    "kind": "規格與型號",
+    "summary": "辨認控制器、I/O、讀卡機及鎖具。",
+    "terms": "設備 型號 規格",
+    "code": ""
+  },
+  {
+    "course": "nvr",
+    "path": "specs/#nvr",
+    "title": "監控設備規格",
+    "kind": "規格與型號",
+    "summary": "辨認攝影機、PoE、錄影主機與軟體。",
+    "terms": "設備 型號 規格",
+    "code": ""
+  },
+  {
+    "course": "pbx",
+    "path": "lessons/chapters/#PBX-A01",
+    "title": "電話配線與內外線",
+    "kind": "動畫影片",
+    "summary": "分機到樓層端子盤、集線室總端子盤，再到交換機；內線、撥外線與外線來電分開看。",
+    "terms": "PBX-A01 白板 動畫 影片",
+    "code": "PBX-A01"
+  },
+  {
+    "course": "pbx",
+    "path": "lessons/chapters/#PBX-A02",
+    "title": "換座位與新人配分機",
+    "kind": "動畫影片",
+    "summary": "先向總機確認座位原號；只有要對調或改號才查 OM。改後用話機實測，有改號再更新 MIS。",
+    "terms": "PBX-A02 白板 動畫 影片",
+    "code": "PBX-A02"
+  },
+  {
+    "course": "pbx",
+    "path": "lessons/chapters/#PBX-V11",
+    "title": "一通內線怎麼接通？",
+    "kind": "白板影片",
+    "summary": "話機是手上的設備，分機是可撥的號碼。 PBX 是公司的電話交換主機，負責接通。",
+    "terms": "PBX-V11 PBX-V01 白板 動畫 影片",
+    "code": "PBX-V11"
+  },
+  {
+    "course": "pbx",
+    "path": "lessons/chapters/#PBX-V12",
+    "title": "沿著電話線找設備",
+    "kind": "白板影片",
+    "summary": "線路由座位通往配線區，再連到主機埠位。 這是概念圖，實際走線須核對現場標示。",
+    "terms": "PBX-V12 PBX-V02 白板 動畫 影片",
+    "code": "PBX-V12"
+  },
+  {
+    "course": "pbx",
+    "path": "lessons/chapters/#PBX-V13",
+    "title": "用三步確認分機號碼",
+    "kind": "白板影片",
+    "summary": "MIS 名單用來找到可能的分機號碼。 遇異動或資料不同步，不要直接改資料。",
+    "terms": "PBX-V13 PBX-V03 白板 動畫 影片",
+    "code": "PBX-V13"
+  },
+  {
+    "course": "pbx",
+    "path": "lessons/chapters/#PBX-V14",
+    "title": "電話異常怎麼縮小範圍？",
+    "kind": "白板影片",
+    "summary": "問單支或多支、何時開始，是否一直發生。 問內線或外線、撥出或撥入、能否聽見。",
+    "terms": "PBX-V14 白板 動畫 影片",
+    "code": "PBX-V14"
+  },
+  {
+    "course": "door",
+    "path": "lessons/chapters/#AC-A01",
+    "title": "同一張卡，從未授權到開門",
+    "kind": "動畫影片",
+    "summary": "先看讀卡與控制器判斷，再看授權、DO 暫斷 DC 12V 鎖具電源，以及供電恢復、門關到位才重新上鎖。",
+    "terms": "AC-A01 白板 動畫 影片",
+    "code": "AC-A01"
+  },
+  {
+    "course": "door",
+    "path": "lessons/chapters/#AC-V11",
+    "title": "刷一張卡，訊號怎麼走？",
+    "kind": "白板影片",
+    "summary": "讀卡機讀取卡片資料。 此例用 RS-485 把資料送至控制器。 控制器比對規則後才回傳放行結果。",
+    "terms": "AC-V11 AC-V01 白板 動畫 影片",
+    "code": "AC-V11"
+  },
+  {
+    "course": "door",
+    "path": "lessons/chapters/#AC-V12",
+    "title": "放行後，DO 怎麼讓門解鎖？",
+    "kind": "白板影片",
+    "summary": "顯示結果走 RS-485 回讀卡機。 外接模組門型另走 RS-485 到 I/O。 外接 I/O 模組 的指定 DO 負責輸出。",
+    "terms": "AC-V12 白板 動畫 影片",
+    "code": "AC-V12"
+  },
+  {
+    "course": "door",
+    "path": "lessons/chapters/#AC-V13",
+    "title": "磁力鎖、陽極鎖、滑門怎麼分？",
+    "kind": "白板影片",
+    "summary": "認出鎖體與門扇上的吸附鐵板。",
+    "terms": "AC-V13 白板 動畫 影片",
+    "code": "AC-V13"
+  },
+  {
+    "course": "door",
+    "path": "lessons/chapters/#AC-V14",
+    "title": "門開了嗎？DI 與磁簧的回報",
+    "kind": "白板影片",
+    "summary": "磁簧反映門扇相對位置。 DI 是回報輸入，DO 是命令輸出。 有些門另有鎖位，不能用門位替代。",
+    "terms": "AC-V14 AC-V02 白板 動畫 影片",
+    "code": "AC-V14"
+  },
+  {
+    "course": "door",
+    "path": "lessons/chapters/#AC-V15",
+    "title": "現場查修：從讀卡提示找到下一步",
+    "kind": "白板影片",
+    "summary": "同步確認是一人、多人，還是多樘門。 門禁管理系統 查出入歷史紀錄與訊息記錄。 原始提示與實際門扇動作分開寫。",
+    "terms": "AC-V15 白板 動畫 影片",
+    "code": "AC-V15"
+  },
+  {
+    "course": "nvr",
+    "path": "lessons/chapters/#NVR-A01",
+    "title": "IPC、PoE、NVR 與 CMS",
+    "kind": "動畫影片",
+    "summary": "同一條網路線同時供電與傳輸影像；CMS 向 NVR 請求即時或回放，來源不同。",
+    "terms": "NVR-A01 白板 動畫 影片",
+    "code": "NVR-A01"
+  },
+  {
+    "course": "nvr",
+    "path": "lessons/chapters/#NVR-V11",
+    "title": "從鏡頭到使用者：影像走哪裡？",
+    "kind": "白板影片",
+    "summary": "IPC 產生影像；PoE 交換器供電並轉送資料。 NVR 接收、錄影和儲存；CMS 是使用者的觀看入口。",
+    "terms": "NVR-V11 NVR-V01 白板 動畫 影片",
+    "code": "NVR-V11"
+  },
+  {
+    "course": "nvr",
+    "path": "lessons/chapters/#NVR-V12",
+    "title": "同仁說沒畫面，先找出故障範圍",
+    "kind": "白板影片",
+    "summary": "先分 NVR 本機、使用者 CMS，還是幾支 Loss。 記下主機、頻道與發生時間，便於比對同一來源。",
+    "terms": "NVR-V12 NVR-V02 白板 動畫 影片",
+    "code": "NVR-V12"
+  },
+  {
+    "course": "nvr",
+    "path": "lessons/chapters/#NVR-V13",
+    "title": "工程寶示意：看供電、找 IP、看畫面",
+    "kind": "白板影片",
+    "summary": "備品鏡頭與工程寶以網路線單機直連。 開啟「網路攝像機測試」內的「PoE 供電」。",
+    "terms": "NVR-V13 白板 動畫 影片",
+    "code": "NVR-V13"
+  },
+  {
+    "course": "nvr",
+    "path": "lessons/chapters/#NVR-V14",
+    "title": "工程寶示意：進入網路設定與改址驗證",
+    "kind": "白板影片",
+    "summary": "先確認畫面有更新，再點右下「下一步」。 進入 ONVIF 設定介面。",
+    "terms": "NVR-V14 白板 動畫 影片",
+    "code": "NVR-V14"
+  },
+  {
+    "course": "nvr",
+    "path": "lessons/chapters/#NVR-V15",
+    "title": "接回 PoE 後，到 NVR 驗收",
+    "kind": "白板影片",
+    "summary": "工程寶與測試線退場，把鏡頭接回指定 PoE 埠。 在 NVR 核對該頻道與即時畫面，不把搜尋當完成。",
+    "terms": "NVR-V15 白板 動畫 影片",
+    "code": "NVR-V15"
+  },
+  {
+    "course": "nvr",
+    "path": "lessons/chapters/#NVR-V16",
+    "title": "CMS 紅 X：主機未連線，還是頻道異常？",
+    "kind": "白板影片",
+    "summary": "本例若主機顯示紅 X，表示 CMS 未連上；實際圖示依軟體版本。",
+    "terms": "NVR-V16 白板 動畫 影片",
+    "code": "NVR-V16"
+  },
+  {
+    "course": "pbx",
+    "path": "symptoms/#pbx-one-way",
+    "title": "分機響鈴，但單向無聲",
+    "kind": "症狀速查",
+    "summary": "先分清能否響鈴和能否雙向通話。",
+    "terms": "單向無聲 有響鈴沒聲音 一邊聽不到 分機響鈴但單向無聲",
+    "code": "",
+    "primary": [
+      "單向無聲",
+      "有響鈴沒聲音"
+    ]
+  },
+  {
+    "course": "door",
+    "path": "symptoms/#door-beep",
+    "title": "刷卡有嗶聲，但門沒開",
+    "kind": "症狀速查",
+    "summary": "先確認有沒有授權，不只聽提示音。",
+    "terms": "刷卡有嗶聲但門沒開 嗶聲不開門 刷卡沒開門 卡機有聲音",
+    "code": "",
+    "primary": [
+      "刷卡有嗶聲但門沒開",
+      "嗶聲不開門",
+      "刷卡沒開門"
+    ]
+  },
+  {
+    "course": "nvr",
+    "path": "symptoms/#nvr-no-picture",
+    "title": "監控沒畫面，先確認是哪一端",
+    "kind": "症狀速查",
+    "summary": "分開主機、單支鏡頭和 CMS 的畫面問題。",
+    "terms": "CMS沒畫面 CMS沒有畫面 CMS沒影像 攝影機斷線 鏡頭斷線 監控沒畫面 主機有畫面CMS沒畫面",
+    "code": "",
+    "primary": [
+      "CMS沒畫面",
+      "CMS沒有畫面",
+      "CMS沒影像",
+      "攝影機斷線",
+      "鏡頭斷線",
+      "監控沒畫面"
+    ]
+  }
+]

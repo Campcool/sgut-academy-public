@@ -1,5 +1,5 @@
 {
-  "siteVersion": "v26.1209.8",
+  "siteVersion": "v26.1210",
   "chapters": {
     "PBX-V11": "v26.1208",
     "PBX-V12": "v26.1208",
@@ -42,6 +42,8 @@
     "/sgut-academy-public/pbx/field/",
     "/sgut-academy-public/pbx/tools/",
     "/sgut-academy-public/tools/",
-    "/sgut-academy-public/specs/"
+    "/sgut-academy-public/specs/",
+    "/sgut-academy-public/search/",
+    "/sgut-academy-public/symptoms/"
   ]
 }
