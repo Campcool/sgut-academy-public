@@ -38,10 +38,10 @@
   {
     "course": "pbx",
     "path": "pbx/#lesson-change",
-    "title": "同埠改號",
+    "title": "同埠改號、群組與手機轉接",
     "kind": "設定與查修",
-    "summary": "話機與實體埠不動，理解同埠改號及試撥驗收。",
-    "terms": "改分機 更換分機 更換號碼 分機改號 CHDNRC CH指令 同一埠 改號 保留原號 PBX-LESSON-CHANGE",
+    "summary": "用工單判斷何時停、如何處理群組及手機轉接，實測後才撤舊號。",
+    "terms": "改分機 更換分機 更換號碼 分機改號 CHDNRC CH指令 同一埠 改號 保留原號 PBX-LESSON-CHANGE Error 133 DIGRPM DIGRPA DEGRPM ASGRPM DICALF DIFLME CHCALF 手機轉接 取消轉接 無人接聽 BSP-ID",
     "code": "PBX-LESSON-CHANGE"
   },
   {
