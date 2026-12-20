@@ -33,8 +33,8 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 .subtitle .txt{font-size:21px;line-height:1.55;margin-top:3px}
 .ctrl{display:flex;align-items:center;gap:9px;margin-top:13px;flex-wrap:wrap}
 .ctrl .play{background:#2e9e5b;color:#fff;border-color:#1d6b3c;font-size:17px;padding:9px 26px}
-.dots{display:flex;gap:6px;margin-left:auto}
-.ctrl button.dot{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid #333;background:#fff;cursor:pointer;padding:0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.ctrl button.dot{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #333;background:#fff;cursor:pointer;padding:0}
 .ctrl button.dot.on{background:#ffd83d}.ctrl button.dot.done{background:#2e9e5b}
 .quiz{margin-top:22px}
 .quiz h2{margin:0 0 4px}
@@ -63,7 +63,7 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <div class="subtitle"><div class="step" id="stepLabel"></div><div class="txt" id="subTxt"></div></div>
 <div class="ctrl"><button class="play" id="playBtn">▶ 播放</button>
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
-<div class="dots"><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
+<div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
 <div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 查不到刷卡事件，第一步先查什麼？</p><button data-ok="0">A. 直接換讀卡機</button><button data-ok="0">B. 先改所有人權限</button><button data-ok="1">C. 搜尋條件、方向與時間</button><div class="exp">先確認搜尋的門、方向與時間範圍沒選錯，再查設備通訊。</div></div><div class="q"><p>2. 有紀錄但遭拒，優先查什麼？</p><button data-ok="0">A. 門扇油漆顏色</button><button data-ok="1">B. 卡片權限與時段</button><button data-ok="0">C. 滑門主機速度</button><div class="exp">有紀錄表示訊息有送到，遭拒優先查權限與允許時段。</div></div><div class="q"><p>3. 允許但門不動，較好的做法是什麼？</p><button data-ok="1">A. 按時間排事件、命令與回報</button><button data-ok="0">B. 只看嗶聲大小</button><button data-ok="0">C. 把所有門都重開機</button><div class="exp">按時間排事件、DO命令與門位回報，才能看出卡在哪一段。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>

@@ -33,8 +33,8 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 .subtitle .txt{font-size:21px;line-height:1.55;margin-top:3px}
 .ctrl{display:flex;align-items:center;gap:9px;margin-top:13px;flex-wrap:wrap}
 .ctrl .play{background:#2e9e5b;color:#fff;border-color:#1d6b3c;font-size:17px;padding:9px 26px}
-.dots{display:flex;gap:6px;margin-left:auto}
-.ctrl button.dot{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid #333;background:#fff;cursor:pointer;padding:0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.ctrl button.dot{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #333;background:#fff;cursor:pointer;padding:0}
 .ctrl button.dot.on{background:#ffd83d}.ctrl button.dot.done{background:#2e9e5b}
 .quiz{margin-top:22px}
 .quiz h2{margin:0 0 4px}
@@ -63,7 +63,7 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <div class="subtitle"><div class="step" id="stepLabel"></div><div class="txt" id="subTxt"></div></div>
 <div class="ctrl"><button class="play" id="playBtn">▶ 播放</button>
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
-<div class="dots"><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button><button class="dot" aria-label="跳到這一步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
+<div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
 <div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 工單寫比照某位同仁，正確做法是？</p><button data-ok="0">A. 整包複製最快</button><button data-ok="0">B. 先複製，之後再調整</button><button data-ok="1">C. 核對範圍與時段後再開</button><div class="exp">比照要先核對門、樓層與時段是否適合新人，不能整包照抄。</div></div><div class="q"><p>2. 批次授權執行前，先看什麼？</p><button data-ok="1">A. 差異清冊：新增、刪除、變更</button><button data-ok="0">B. 只看總人數</button><button data-ok="0">C. 只看第一筆</button><div class="exp">先看懂這次新增、刪除、變更了什麼，再執行批次授權。</div></div><div class="q"><p>3. 批次執行完，還要做什麼？</p><button data-ok="0">A. 不用再管</button><button data-ok="1">B. 抽測並留交接紀錄</button><button data-ok="0">C. 把清冊刪掉</button><div class="exp">抽測確認結果正確，並留下交接紀錄，才算完成。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
