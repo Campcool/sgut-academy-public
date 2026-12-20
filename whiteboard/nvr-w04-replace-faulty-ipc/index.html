@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="academy-release" content="v26.1214">
+<title>NVR-W04 鏡頭壞了先別急著換｜設備通識學堂白板互動課</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:#555;margin:0 0 14px;font-size:15px}
+.card{background:#fffdf7;border:3px solid #333;border-radius:14px;box-shadow:4px 5px 0 rgba(0,0,0,.18);padding:14px}
+.stuck{background:#fff8d6;border:2px dashed #c9a227;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.stuck b{font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.opts button,.ctrl button{font:inherit;cursor:pointer;border:2px solid #333;background:#fff;border-radius:999px;padding:7px 16px;font-weight:700}
+.opts button:hover,.ctrl button:hover{background:#ffe98a}
+.opts button.sel{background:#ffd83d}
+#hint{margin-top:9px;color:#6b5200;min-height:1.4em;font-weight:700}
+.board{background:#fff;border:2px solid #bbb;border-radius:10px;overflow:hidden}
+
+.quiz.locked .q,.quiz.locked #score{display:none}
+.lockmsg{display:none;background:#fff8d6;border:2px dashed #c9a227;border-radius:12px;padding:14px 16px;margin-top:12px;font-weight:700;line-height:1.6}
+.quiz.locked .lockmsg{display:block}
+.kbdhint{color:#777;font-size:13px;margin-top:9px}
+button:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+svg{display:block;width:100%;height:auto}
+.draw{fill-opacity:0;visibility:hidden;stroke-linecap:round;stroke-linejoin:round}
+.fade{opacity:0;visibility:hidden}
+text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-weight:700;fill:#222}
+.small{font-size:30px}.mid{font-size:34px}.big{font-size:44px}.tiny{font-size:22px;fill:#555}
+.subtitle{margin-top:12px;background:#222;color:#fff;border-radius:12px;padding:14px 18px;min-height:86px}
+.subtitle .step{color:#ffd83d;font-weight:800;font-size:14px;letter-spacing:2px}
+.subtitle .txt{font-size:21px;line-height:1.55;margin-top:3px}
+.ctrl{display:flex;align-items:center;gap:9px;margin-top:13px;flex-wrap:wrap}
+.ctrl .play{background:#2e9e5b;color:#fff;border-color:#1d6b3c;font-size:17px;padding:9px 26px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.ctrl button.dot{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #333;background:#fff;cursor:pointer;padding:0}
+.ctrl button.dot.on{background:#ffd83d}.ctrl button.dot.done{background:#2e9e5b}
+.quiz{margin-top:22px}
+.quiz h2{margin:0 0 4px}
+.q{background:#fff;border:2px solid #333;border-radius:12px;padding:14px 16px;margin-top:12px}
+.q p{margin:0 0 10px;font-size:17px;font-weight:700}
+.q button{display:block;width:100%;text-align:left;font:inherit;margin:7px 0;padding:10px 14px;border:2px solid #999;border-radius:10px;background:#fff;cursor:pointer}
+.q button:hover{border-color:#333;background:#fff8d6}
+.q button.right{background:#d9f2e2;border-color:#2e9e5b;font-weight:800}
+.q button.wrong{background:#fde0e0;border-color:#c0392b}
+.exp{display:none;margin-top:9px;background:#f2f7ff;border-left:5px solid #2b6cb0;padding:9px 12px;border-radius:6px;line-height:1.6}
+#score{font-size:18px;font-weight:800;margin-top:14px}
+.note{color:#666;font-size:13px;margin-top:16px}
+@media(max-width:760px){.wrap{padding:12px 8px 32px}.card{padding:10px}.board svg{width:100%;height:auto}.subtitle .txt{font-size:18px}h1{font-size:22px}.ctrl button{padding:9px 14px}.dots{margin-left:0}}
+
+.topnav{margin-bottom:10px}.topnav a{color:#b7791f;font-weight:800;text-decoration:none}
+</style></head>
+<body><main class="wrap">
+<nav class="topnav"><a href="../">← 回白板互動課總覽</a>　<a href="../../lessons/">白板短課</a>　<a href="../../learn/">新人學習</a></nav>
+<h1>NVR-W04｜鏡頭壞了先別急著換</h1><p class="sub">先排除共用問題，保留紀錄再更換｜內容為虛構範例</p>
+<div class="stuck"><b>先別急著看，先想一下：你卡在哪裡？</b>
+<div class="opts"><button data-hint="先看是不是整排一起斷，那多半是共用問題。">一支沒畫面就換嗎</button><button data-hint="原頻道、安裝位置與原本看的視野範圍。">原紀錄要留什麼</button><button data-hint="高處與帶電作業，要由合格人員處理。">高處可以自己爬嗎</button></div><div id="hint">點一個最接近你的狀況，再按播放，邊講邊畫給你看。</div></div>
+<div class="card">
+<div class="board" id="board"><svg viewBox="0 0 960 540" role="img" aria-label="鏡頭壞了先別急著換白板動畫">
+<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></defs>
+<g filter="url(#rough)"><text class="fade big" data-step="0" data-d="0" x="480" y="72" text-anchor="middle">鏡頭壞了先別急著換</text><rect class="draw" data-step="0" data-d="1" data-fo="0.95" x="55" y="130" width="245" height="110" rx="14" fill="#fff4d6" stroke="#b7791f" stroke-width="5"/><text class="fade mid" data-step="0" data-d="2" x="177" y="180" text-anchor="middle">先排除共用問題</text><text class="fade small" data-step="0" data-d="3" x="177" y="218" text-anchor="middle">整排一起斷嗎</text><path class="draw" data-step="1" data-d="0" data-fo="0" d="M300,185 L355,185" fill="none" stroke="#b7791f" stroke-width="5"/><path class="draw" data-step="1" data-d="1" data-fo="0" d="M341,192 L355,185 L341,178" fill="none" stroke="#b7791f" stroke-width="5"/><rect class="draw" data-step="1" data-d="1" data-fo="0.95" x="355" y="130" width="245" height="110" rx="14" fill="#fff4d6" stroke="#b7791f" stroke-width="5"/><text class="fade mid" data-step="1" data-d="2" x="477" y="180" text-anchor="middle">保留原紀錄</text><text class="fade small" data-step="1" data-d="3" x="477" y="218" text-anchor="middle">頻道視野先記</text><path class="draw" data-step="2" data-d="0" data-fo="0" d="M600,185 L655,185" fill="none" stroke="#b7791f" stroke-width="5"/><path class="draw" data-step="2" data-d="1" data-fo="0" d="M641,192 L655,185 L641,178" fill="none" stroke="#b7791f" stroke-width="5"/><rect class="draw" data-step="2" data-d="1" data-fo="0.95" x="655" y="130" width="245" height="110" rx="14" fill="#fff4d6" stroke="#b7791f" stroke-width="5"/><text class="fade mid" data-step="2" data-d="2" x="777" y="180" text-anchor="middle">核對相容性</text><text class="fade small" data-step="2" data-d="3" x="777" y="218" text-anchor="middle">新舊要合得來</text><path class="draw" data-step="3" data-d="0" data-fo="0" d="M777,240 L777,295" fill="none" stroke="#b7791f" stroke-width="5"/><path class="draw" data-step="3" data-d="1" data-fo="0" d="M770,281 L777,295 L784,281" fill="none" stroke="#b7791f" stroke-width="5"/><rect class="draw" data-step="3" data-d="1" data-fo="0.95" x="655" y="295" width="245" height="110" rx="14" fill="#fff4d6" stroke="#b7791f" stroke-width="5"/><text class="fade mid" data-step="3" data-d="2" x="777" y="345" text-anchor="middle">高處帶電安全</text><text class="fade small" data-step="3" data-d="3" x="777" y="383" text-anchor="middle">合格人員處理</text><path class="draw" data-step="4" data-d="0" data-fo="0" d="M655,350 L600,350" fill="none" stroke="#b7791f" stroke-width="5"/><path class="draw" data-step="4" data-d="1" data-fo="0" d="M614,357 L600,350 L614,343" fill="none" stroke="#b7791f" stroke-width="5"/><rect class="draw" data-step="4" data-d="1" data-fo="0.95" x="355" y="295" width="245" height="110" rx="14" fill="#fff4d6" stroke="#b7791f" stroke-width="5"/><text class="fade mid" data-step="4" data-d="2" x="477" y="345" text-anchor="middle">更換後看即時</text><text class="fade small" data-step="4" data-d="3" x="477" y="383" text-anchor="middle">角度對回來</text><path class="draw" data-step="5" data-d="0" data-fo="0" d="M355,350 L300,350" fill="none" stroke="#b7791f" stroke-width="5"/><path class="draw" data-step="5" data-d="1" data-fo="0" d="M314,357 L300,350 L314,343" fill="none" stroke="#b7791f" stroke-width="5"/><rect class="draw" data-step="5" data-d="1" data-fo="0.95" x="55" y="295" width="245" height="110" rx="14" fill="#fff4d6" stroke="#b7791f" stroke-width="5"/><text class="fade mid" data-step="5" data-d="2" x="177" y="345" text-anchor="middle">錄影回放驗收</text><text class="fade small" data-step="5" data-d="3" x="177" y="383" text-anchor="middle">存得下才算好</text><rect class="draw" data-step="6" data-d="0" data-fo="0.97" x="130" y="452" width="700" height="64" rx="14" fill="#fde8e8" stroke="#c0392b" stroke-width="4"/><text class="fade small" data-step="6" data-d="1" x="480" y="494" text-anchor="middle" style="fill:#c0392b">⚠ 先排除共用問題，高處帶電找合格人員</text></g></svg></div>
+<div class="subtitle"><div class="step" id="stepLabel"></div><div class="txt" id="subTxt"></div></div>
+<div class="ctrl"><button class="play" id="playBtn">▶ 播放</button>
+<button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
+<div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
+</div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 好幾支鏡頭同時沒畫面，先懷疑什麼？</p><button data-ok="0">A. 每支都剛好壞掉</button><button data-ok="1">B. 共用供電或網路</button><button data-ok="0">C. 畫面顏色不對</button><div class="exp">同時斷多半是共用的電或網路，先查共用段。</div></div><div class="q"><p>2. 更換前保留原視野紀錄，目的是什麼？</p><button data-ok="1">A. 讓新鏡頭照回原範圍</button><button data-ok="0">B. 讓畫面變彩色</button><button data-ok="0">C. 省下驗收時間</button><div class="exp">記下原本照哪裡，換完才能確認角度沒有跑掉。</div></div><div class="q"><p>3. 高處或帶電的更換作業，應該怎麼做？</p><button data-ok="0">A. 自己爬上去快一點</button><button data-ok="0">B. 先拆了再說</button><button data-ok="1">C. 由合格人員處理</button><div class="exp">高處與帶電都有風險，要交給合格人員。</div></div><div id="score"></div></div>
+<p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
+</main>
+<noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
+<script>window.STEPS=["先看是不是好幾支一起沒畫面；共用供電或網路出問題時，換一支也沒用。", "先記下原頻道、安裝位置與原本看的視野，視野就是鏡頭原本照到的範圍。", "相容是新鏡頭能被現有NVR正常接收與錄影，規格不合，裝上去也可能沒畫面。", "高處作業與帶電設備有墜落、觸電風險，要由合格人員處理，不要自己硬上。", "換好先看即時畫面，確認角度回到原本視野，沒有照偏或被遮住。", "再確認錄影正常、回放找得到，證明新鏡頭不只看得到，也存得下來。", "易錯點：只換鏡頭沒驗收，可能角度跑掉或沒錄影，問題只是換個樣子。"];
+const steps=window.STEPS;
+let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
+const $=s=>document.querySelector(s);
+/* 每步停留時間依字幕長度：先留畫圖時間，再給閱讀時間；最後一步（易錯點）再多停一下 */
+function durationFor(n){let ms=Math.max(4800,1200+steps[n].length*185);if(n===steps.length-1)ms+=1200;return ms;}
+function prep(){
+  document.querySelectorAll('.draw').forEach(el=>{try{const L=el.getTotalLength();const sw=parseFloat(getComputedStyle(el).strokeWidth)||5;el.dataset.len=L;el.dataset.off=L+sw+2;el.style.strokeDasharray=L+' '+(L+sw+10);el.style.strokeDashoffset=el.dataset.off;}catch(e){}});
+  document.querySelectorAll('.dot').forEach((d,i)=>d.setAttribute('aria-label','跳到第 '+(i+1)+' 步'));
+}
+function cancelAnims(el){try{el.getAnimations().forEach(a=>a.cancel());}catch(e){}}
+function setEl(el,show,animate,delay){
+  cancelAnims(el); /* 先清掉上一輪殘留動畫，避免 dashoffset/opacity 被舊動畫蓋住 */
+  const isDraw=el.classList.contains('draw');
+  if(show){
+    el.style.visibility='visible';
+    if(isDraw){const OFF=+el.dataset.off||0;
+      if(animate){el.style.strokeDashoffset=OFF;el.style.fillOpacity=0;
+        anims.push(el.animate([{strokeDashoffset:OFF},{strokeDashoffset:0}],{duration:950,delay:delay,fill:'both',easing:'ease-in-out'}));
+        if(el.dataset.fo!==undefined)anims.push(el.animate([{fillOpacity:0},{fillOpacity:+el.dataset.fo}],{duration:500,delay:delay+650,fill:'both'}));
+      }else{el.style.strokeDashoffset=0;if(el.dataset.fo!==undefined)el.style.fillOpacity=el.dataset.fo;}
+    }else{
+      if(animate){el.style.opacity=0;anims.push(el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,delay:delay,fill:'both',easing:'ease-out'}));}
+      else el.style.opacity=1;
+    }
+  }else{
+    el.style.visibility='hidden';
+    if(isDraw){el.style.strokeDashoffset=el.dataset.off;el.style.fillOpacity=0;}else el.style.opacity=0;
+  }
+}
+function unlockQuiz(){if(quizUnlocked)return;quizUnlocked=true;const q=$('#quiz');if(q)q.classList.remove('locked');}
+function render(n,animate){
+  anims=[];cur=n;
+  document.querySelectorAll('[data-step]').forEach(el=>{
+    const s=+el.dataset.step,hideFrom=el.dataset.hideFrom;
+    if(hideFrom!==undefined&&n>=+hideFrom)setEl(el,false,false,0); /* 白板擦掉舊標題/弧線，騰出空間 */
+    else if(s<n)setEl(el,true,false,0);
+    else if(s===n)setEl(el,true,animate,(+el.dataset.d||0)*220);
+    else setEl(el,false,false,0);
+  });
+  if(n<0){$('#stepLabel').textContent='準備開始';$('#subTxt').textContent='按「播放」，從第一步開始邊講邊畫；也可以用「下一步」一步一步看。';}
+  else{$('#stepLabel').textContent='第 '+(n+1)+' / '+steps.length+' 步';$('#subTxt').textContent=steps[n];}
+  document.querySelectorAll('.dot').forEach((d,i)=>{
+    d.className='dot'+(i===n?' on':i<n?' done':'');
+    if(i===n)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');
+  });
+  if(n===steps.length-1)unlockQuiz(); /* 不管播放、下一步或圓點，到了最後一步就解鎖測驗；之後不重新上鎖 */
+}
+function setPlayLabel(){$('#playBtn').textContent=playing?'⏸ 暫停':finished?'↻ 重播':paused?'▶ 繼續':'▶ 播放';}
+function schedule(ms){clearTimeout(timer);deadline=Date.now()+ms;timer=setTimeout(advance,ms);}
+function advance(){
+  if(cur<steps.length-1){render(cur+1,true);schedule(durationFor(cur));}
+  else{playing=false;paused=false;finished=true;remain=0;setPlayLabel();}
+}
+function startFrom(n){clearTimeout(timer);remain=0;finished=false;paused=false;playing=true;render(n,true);schedule(durationFor(cur));setPlayLabel();}
+function pause(){
+  if(!playing)return;
+  playing=false;paused=true;clearTimeout(timer);
+  remain=Math.max(300,deadline-Date.now()); /* 保留這一步剩下的閱讀時間 */
+  anims.forEach(a=>{try{a.pause();}catch(e){}}); /* 畫到一半的線條也一起凍結 */
+  setPlayLabel();
+}
+function play(){
+  if(playing){pause();return;}
+  if(finished||cur<0){startFrom(0);return;} /* 播完按播放＝重播；初始白板按播放＝從第 1 步逐筆畫 */
+  playing=true;paused=false;
+  if(remain>0){anims.forEach(a=>{try{if(a.playState==='paused')a.play();}catch(e){}});schedule(remain);remain=0;}
+  else schedule(durationFor(cur));
+  setPlayLabel();
+}
+function gotoStep(n){
+  n=Math.max(0,Math.min(steps.length-1,n));
+  const wasPlaying=playing;
+  clearTimeout(timer);remain=0;finished=false;paused=false;
+  render(n,true);
+  playing=wasPlaying; /* 播放中跳步就繼續播；暫停中跳步就停在那一步看 */
+  if(playing)schedule(durationFor(cur));
+  setPlayLabel();
+}
+$('#playBtn').onclick=play;
+$('#replayBtn').onclick=()=>startFrom(0);
+$('#prevBtn').onclick=()=>{if(cur>0)gotoStep(cur-1);};
+$('#nextBtn').onclick=()=>{if(cur<steps.length-1)gotoStep(cur+1);};
+document.querySelectorAll('.dot').forEach((d,i)=>d.onclick=()=>gotoStep(i));
+document.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  if(e.code==='Space'&&t===document.body){e.preventDefault();play();} /* 焦點在按鈕上時空白鍵走按鈕本身，不重複觸發 */
+  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&t&&t.closest&&t.closest('.card')){
+    e.preventDefault(); /* 只在控制區內攔方向鍵，不破壞一般頁面捲動 */
+    if(e.key==='ArrowRight'){if(cur<steps.length-1)gotoStep(cur+1);}
+    else if(cur>0)gotoStep(cur-1);
+  }
+});
+document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opts button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#hint').textContent=b.dataset.hint;});
+let answered={};
+document.querySelectorAll('.q').forEach((q,qi)=>{
+  q.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+    if(!quizUnlocked||answered[qi]!==undefined)return;answered[qi]=btn.dataset.ok==='1';
+    q.querySelectorAll('button').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('right');});
+    if(!answered[qi])btn.classList.add('wrong');
+    q.querySelector('.exp').style.display='block';
+    const done=Object.keys(answered).length,score=Object.values(answered).filter(Boolean).length;
+    $('#score').textContent=done===3?('測驗完成：答對 '+score+' / 3 題'+(score===3?'，全對，觀念很穩！':'，答錯的看一下說明，再重播一次動畫。')):('已答 '+done+' / 3 題，目前答對 '+score+' 題');
+  });
+});
+prep();render(-1,false);setPlayLabel();
+const deepLink=location.hash.match(/^#step-(\d+)$/);
+if(deepLink)gotoStep(+deepLink[1]-1); /* 老師可用 #step-3 直接連到某一步 */
+</script>
+</body></html>
