@@ -899,6 +899,24 @@
     "code": "PBX-W01-WB"
   },
   {
+    "course": "pbx",
+    "path": "whiteboard/pbx-w02-renumber-forward-mobile/",
+    "title": "同埠改號與手機轉接（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "線不動只換號，轉手機設定後要回查實測｜虛構範例",
+    "terms": "PBX-W02 白板 互動 邊講邊畫 測驗",
+    "code": "PBX-W02-WB"
+  },
+  {
+    "course": "pbx",
+    "path": "whiteboard/pbx-w03-extension-swap/",
+    "title": "兩座位分機對調（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "先確認兩邊原號與轉接，依序改、兩邊測｜虛構範例",
+    "terms": "PBX-W03 白板 互動 邊講邊畫 測驗",
+    "code": "PBX-W03-WB"
+  },
+  {
     "course": "door",
     "path": "whiteboard/ac-v11-card-signal-flow/",
     "title": "刷一張卡，訊號怎麼走（白板互動課）",
@@ -951,6 +969,33 @@
     "summary": "一個虛構案例走完整段流程",
     "terms": "AC-A01 白板 互動 邊講邊畫 測驗",
     "code": "AC-A01-WB"
+  },
+  {
+    "course": "door",
+    "path": "whiteboard/ac-w02-newcomer-basic-access/",
+    "title": "新人基本門禁與電梯（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "依工單開基本門與電梯，開完要實測",
+    "terms": "AC-W02 白板 互動 邊講邊畫 測驗",
+    "code": "AC-W02-WB"
+  },
+  {
+    "course": "door",
+    "path": "whiteboard/ac-w03-copy-and-batch-access/",
+    "title": "權限比照與批次授權核對（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "比照不是整包照抄，批次先看差異",
+    "terms": "AC-W03 白板 互動 邊講邊畫 測驗",
+    "code": "AC-W03-WB"
+  },
+  {
+    "course": "door",
+    "path": "whiteboard/ac-w04-new-reader-handover/",
+    "title": "新讀卡機上線交接查核（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "廠商施工，公司查核，異常不簽收",
+    "terms": "AC-W04 白板 互動 邊講邊畫 測驗",
+    "code": "AC-W04-WB"
   },
   {
     "course": "nvr",
@@ -1023,5 +1068,68 @@
     "summary": "讓NVR當影像分發站",
     "terms": "NVR-W01 白板 互動 邊講邊畫 測驗",
     "code": "NVR-W01-WB"
+  },
+  {
+    "course": "nvr",
+    "path": "whiteboard/nvr-w02-ip-lan-wan/",
+    "title": "IP、LAN、WAN，先分清再談連線（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "門牌、廠內區網與外網｜內容為虛構範例",
+    "terms": "NVR-W02 白板 互動 邊講邊畫 測驗",
+    "code": "NVR-W02-WB"
+  },
+  {
+    "course": "nvr",
+    "path": "whiteboard/nvr-w03-add-ipc-to-nvr/",
+    "title": "新鏡頭加入NVR，照順序驗收（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "先確認供電與位址，再加入頻道｜內容為虛構範例",
+    "terms": "NVR-W03 白板 互動 邊講邊畫 測驗",
+    "code": "NVR-W03-WB"
+  },
+  {
+    "course": "nvr",
+    "path": "whiteboard/nvr-w04-replace-faulty-ipc/",
+    "title": "鏡頭壞了先別急著換（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "先排除共用問題，保留紀錄再更換｜內容為虛構範例",
+    "terms": "NVR-W04 白板 互動 邊講邊畫 測驗",
+    "code": "NVR-W04-WB"
+  },
+  {
+    "course": "nvr",
+    "path": "whiteboard/nvr-w05-cms-account-permission/",
+    "title": "CMS帳號權限，夠用就好（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "工單寫清目的範圍期限｜內容為虛構範例",
+    "terms": "NVR-W05 白板 互動 邊講邊畫 測驗",
+    "code": "NVR-W05-WB"
+  },
+  {
+    "course": "nvr",
+    "path": "whiteboard/nvr-w06-playback-across-midnight/",
+    "title": "回放定位，跨午夜分兩段找（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "頻道日期時間對齊再找｜內容為虛構範例",
+    "terms": "NVR-W06 白板 互動 邊講邊畫 測驗",
+    "code": "NVR-W06-WB"
+  },
+  {
+    "course": "nvr",
+    "path": "whiteboard/nvr-w07-export-and-verify/",
+    "title": "錄影匯出，匯完一定要驗檔（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "選對頻道時段，驗過再交接｜內容為虛構範例",
+    "terms": "NVR-W07 白板 互動 邊講邊畫 測驗",
+    "code": "NVR-W07-WB"
+  },
+  {
+    "course": "nvr",
+    "path": "whiteboard/nvr-w08-poe-power-budget/",
+    "title": "PoE供電預算，先加總再留餘裕（白板互動課）",
+    "kind": "白板互動課",
+    "summary": "每支耗電加總，別把預算用滿｜內容為虛構範例",
+    "terms": "NVR-W08 白板 互動 邊講邊畫 測驗",
+    "code": "NVR-W08-WB"
   }
 ]

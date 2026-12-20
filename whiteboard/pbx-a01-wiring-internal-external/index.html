@@ -69,7 +69,7 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["每一支分機話機的線，都是從座位開始往外走。", "端子盤是線路接點集中的盤子，這一層的線先在這裡集合。", "各層的線再到集線室的總端子盤，全部匯集在一起。", "線最後進交換機，也就是 PBX 主機，由它決定接給誰。", "內線是分機之間互打，通話不出公司，主機直接接通。", "撥外線是打出去，外線來電是外面打進來，方向相反要分開查。", "內線正常不代表外線正常；撥外線的代碼規定待複核，不要猜。"];
+<script>window.STEPS=["每一支分機話機的線，都是從座位開始往外走。", "端子盤是線路接點集中的盤子，這一層的線先在這裡集合。", "各層的線再到集線室的總端子盤，全部匯集在一起。", "線最後進交換機，也就是 PBX 主機，由它決定接給誰。", "內線是分機之間互打，通話不出公司，主機直接接通，不走外線路徑。", "撥外線是打出去，外線來電是外面打進來，方向相反要分開查。", "內線正常不代表外線正常；撥外線的代碼規定待複核，不要猜。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);
