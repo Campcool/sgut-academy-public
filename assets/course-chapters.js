@@ -71,6 +71,8 @@ const wbLessons={
 }[kind];
 wbLessons.forEach((lesson,i)=>{lesson.push(i+1);const g=lesson[0];items[g].splice(items[g].filter(([id])=>id.startsWith('wb-')).length,0,['wb-'+lesson[1],'白板第 '+lesson[3]+' 課：'+lesson[2]]);});
 const wbById=id=>wbLessons.find(l=>'wb-'+l[1]===id);
+const wbCode=lesson=>lesson[1].match(/^[^-]+-[avw]\d+/)[0].toUpperCase();
+const recordWhiteboard=lesson=>{try{localStorage.setItem('sgut-wb-last-'+kind,JSON.stringify({slug:lesson[1],n:lesson[3],title:lesson[2]}));}catch{}};
 
 const progressId=pbx?'progress':kind+'-progress';
 const mode=()=>new URLSearchParams(location.search).get('mode')==='exam'?'exam':'practice';
@@ -121,18 +123,20 @@ function wbPanel(v,nav){
  main.classList.toggle('wb-active',!!lesson);
  if(!lesson){if(panel){const f=panel.querySelector('iframe');if(f)f.removeAttribute('src');panel.remove();}return;}
  if(!panel){panel=document.createElement('section');panel.className='wb-panel';panel.setAttribute('aria-label','白板互動課');}
- const n=lesson[3],total=wbLessons.length,prev=wbLessons[n-2],next=wbLessons[n];
+ const n=lesson[3],total=wbLessons.length;
+ recordWhiteboard(lesson);
  const src=base+'whiteboard/'+lesson[1]+'/';
- panel.innerHTML='<div class="wb-head"><p class="course-kicker">'+esc(title)+' · 白板第 '+n+'／'+total+' 課 · 第 '+(lesson[0]+1)+' 章 '+esc(groups[lesson[0]])+'</p><strong class="wb-title">'+esc(lesson[2])+'</strong><p class="wb-note">就在這一頁看完這一課，再用下方「下一節」往下走，不用跳去別的頁面找。</p><div class="wb-lesson-nav">'+(prev?link('#wb-'+prev[1],'← 第 '+prev[3]+' 課'):'<span></span>')+(next?link('#wb-'+next[1],'第 '+next[3]+' 課 →'):'<span class="wb-done">白板課看完了，接著看下方下一節</span>')+'</div></div>';
+ panel.innerHTML='<div class="wb-head"><p class="course-kicker">'+esc(title)+' · 白板第 '+n+'／'+total+' 課 · 第 '+(lesson[0]+1)+' 章 '+esc(groups[lesson[0]])+'</p><h2 class="wb-title">'+esc(lesson[2])+'</h2><p class="wb-note">先看白板、做完小測驗，再用下方「下一節」依課序前進。</p></div>';
  const frame=document.createElement('iframe');
  frame.className='wb-frame';frame.title=title+'白板第 '+n+' 課：'+lesson[2];frame.loading='lazy';
  frame.addEventListener('load',()=>{
   try{
    const doc=frame.contentDocument;
    const style=doc.createElement('style'); style.textContent='.topnav{display:none!important}html,body{overflow:hidden;background:transparent}.wrap{padding-top:6px}';doc.head.append(style);
-   const fit=()=>{frame.style.height=Math.max(480,doc.documentElement.scrollHeight+24)+'px';};
-   fit();new MutationObserver(fit).observe(doc.body,{childList:true,subtree:true,attributes:true});
-   frame.contentWindow.addEventListener('resize',fit);
+   const content=doc.querySelector('main.wrap');
+   if(!content)throw new Error('Whiteboard content missing');
+   const fit=()=>{const h=Math.max(480,Math.ceil(content.getBoundingClientRect().height)+24)+'px';if(frame.style.height!==h)frame.style.height=h;};
+   fit();new frame.contentWindow.ResizeObserver(fit).observe(content);
   }catch(e){frame.style.height='80vh';}
  });
  frame.src=src;
@@ -160,6 +164,7 @@ function render(){
   note.textContent='依五章順序學習，代號供跨章查找。練習使用虛構資料，無須正式帳號。型號、指令與現場流程待複核。';
   nav.append(note);
   if(pbx){
+   const existingHero=main.querySelector(':scope > .pbxCover');if(existingHero)existingHero.hidden=false;
    for(const e of main.querySelectorAll(':scope > .journeyGrid, :scope > .journeyHeading, :scope > .grid.pbxCards, :scope > .journeyVideo')){e.hidden=true;e.classList.add('course-unit')}
    const hero=main.querySelector('.pbxCover');hero?hero.after(nav):main.prepend(nav);
   }else main.prepend(nav);
@@ -193,11 +198,14 @@ function render(){
   }
  }
  wbPanel(v,nav);
+ const wb=wbById(v.id);
+ main.dataset.whiteboardCode=wb?wbCode(wb):'';
+ main.dataset.whiteboardTitle=wb?wb[2]:'';
  if(!pbx){
   main.dataset.courseActiveCode=v.panel?.dataset.locate||'';
   main.dataset.courseActiveTitle=v.panel?.dataset.title||'';
-  main.dispatchEvent(new Event('academy:chapter'));
  }
+ main.dispatchEvent(new Event('academy:chapter'));
  main.classList.add('course-enhanced');
  if(v.g===-1&&homeView)main.classList.add('course-index-view');else main.classList.remove('course-index-view');
  last=hraw();
