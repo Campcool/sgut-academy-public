@@ -8,8 +8,10 @@
   const status = document.getElementById('find-status');
   const filter = document.getElementById('find-filter');
   const course = document.getElementById('find-course');
-  const courses = { pbx: 'PBX 電話', door: '中保門禁', nvr: '監控 NVR' };
-  const maxResults = 24;
+  const courses = { pbx: 'PBX 電話', door: '中保門禁', nvr: '監控 NVR', common: '全站共用' };
+  const pageSize = 24;
+  let maxResults = pageSize;
+  const more = document.getElementById('find-more');
   const base = new URL('../', location.href);
   const key = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
   const queryParts = text => text.normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).map(key).filter(Boolean);
@@ -37,26 +39,35 @@
     if (!row || typeof row !== 'object' || !Object.hasOwn(courses, row.course)) return false;
     if (!['path', 'title', 'kind', 'summary', 'terms', 'code'].every(k => typeof row[k] === 'string')) return false;
     if (row.primary && (!Array.isArray(row.primary) || row.primary.some(x => typeof x !== 'string'))) return false;
-    if (!/^[a-z][a-z0-9/-]*\/(?:\?mode=(?:practice|exam))?#[\w-]+$/i.test(row.path)) return false;
+    const board = /^whiteboard\/[a-z0-9-]+\/$/.test(row.path);
+    if (!board && !/^[a-z][a-z0-9/-]*\/(?:\?mode=(?:practice|exam))?#[\w-]+$/i.test(row.path)) return false;
     const url = new URL(row.path, base);
     return url.origin === base.origin && url.pathname.startsWith(base.pathname);
   }
 
   let data;
   let unavailable = false;
+  let partial = false;
+  const alternatives = document.getElementById('find-alternatives');
   let active = new URL(location.href).searchParams.get('q') || '';
 
-  function render() {
+  function render(append = false) {
+    if (append !== true) maxResults = pageSize;
+    more.hidden = true;
     list.replaceChildren();
     const display = active.trim().slice(0, 90);
     const q = key(display);
     filter.hidden = !data || !q;
+    alternatives.hidden = true;
+    status.dataset.state = 'idle';
     if (!q) {
       status.textContent = display ? '請輸入文字或章節代號。' : '輸入關鍵字開始搜尋。';
       return;
     }
     if (!data) {
-      status.textContent = unavailable ? '暫時讀不到教材索引，請重新整理，或前往上方的症狀速查。' : '正在載入教材索引…';
+      alternatives.hidden = !unavailable;
+      status.dataset.state = unavailable ? 'error' : 'loading';
+      status.textContent = unavailable ? '教材索引無法載入。請從下方分類查找。' : '正在載入教材索引…';
       return;
     }
 
@@ -67,10 +78,14 @@
       .filter(result => result.score > 0)
       .sort((a, b) => b.score - a.score || a.order - b.order);
     const shown = matches.slice(0, maxResults);
+    more.hidden = shown.length === matches.length;
+    status.dataset.state = matches.length ? 'success' : 'empty';
+    alternatives.hidden = !!matches.length;
     status.textContent = matches.length
       ? '找到 ' + matches.length + ' 筆' + (shown.length !== matches.length ? '，先顯示最相關的 ' + maxResults + ' 筆。' : '。')
       : '找不到「' + display + '」。試試較短的關鍵字、章節代號，或改選「全部」科別。';
 
+    if (partial) status.textContent += ' 部分索引異常，僅列出可用資料。';
     const fragment = document.createDocumentFragment();
     for (const { row } of shown) {
       const item = document.createElement('li');
@@ -110,16 +125,33 @@
     active = q;
     render();
   });
+  input.addEventListener('search', () => {
+    if (!input.value) form.requestSubmit();
+  });
+  document.getElementById('find-clear').addEventListener('click', () => {
+    input.value = '';
+    form.requestSubmit();
+    input.focus();
+  });
+  more.addEventListener('click', () => {
+    const start = list.children.length;
+    maxResults += pageSize;
+    render(true);
+    list.children[start]?.querySelector('a')?.focus();
+  });
   course.addEventListener('change', render);
   addEventListener('popstate', syncFromUrl);
   syncFromUrl();
-  fetch(new URL('assets/search-index.json?v=26.1210', base))
+  fetch(new URL('assets/search-index.json?v=26.1221', base))
     .then(response => {
       if (!response.ok) throw new Error('Index unavailable');
       return response.json();
     }).then(rows => {
-      if (!Array.isArray(rows) || !rows.length || !rows.every(safeEntry)) throw new Error('Invalid index');
-      data = rows;
+      if (!Array.isArray(rows) || !rows.length) throw new Error('Invalid index');
+      const valid = rows.filter(safeEntry);
+      if (!valid.length) throw new Error('No usable entries');
+      partial = valid.length !== rows.length;
+      data = valid;
       render();
     }).catch(() => { unavailable = true; render(); });
 })();
