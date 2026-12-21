@@ -30,7 +30,7 @@ EXPECTED = {
     "SOPHO": "specs/#pbx",
     "OPC-003C": "specs/#door",
     "IP4 3A3Z": "nvr/#camera-spec",
-    "PBX-V11-WB": "whiteboard/pbx-v11-internal-call/",
+    "PBX-V11-WB": "pbx/#wb-pbx-v11-internal-call",
 }
 
 

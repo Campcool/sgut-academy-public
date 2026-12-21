@@ -26,6 +26,52 @@ const items={
  [['midnight','跨午夜回放'],['ipc-work','IPC 新增和更換'],['cms-work','CMS 權限'],['poe-work','PoE 與清冊查修']]
  ]
 }[kind];
+
+// 白板互動課安插在各系統新人章節內：鎖定一個主題，依第幾課往下看，不跳獨立頁。
+const wbLessons={
+ pbx:[
+  [0,'pbx-v11-internal-call','一通內線怎麼接通'],
+  [0,'pbx-w01-dial-and-transfer','分機撥打與轉接'],
+  [1,'pbx-v12-follow-phone-line','沿著電話線找設備'],
+  [1,'pbx-a01-wiring-internal-external','電話配線與內外線'],
+  [2,'pbx-v13-confirm-extension','用三步確認分機號碼'],
+  [2,'pbx-a02-seat-change-extension','換座位與新人配分機'],
+  [2,'pbx-w02-renumber-forward-mobile','同埠改號與手機轉接'],
+  [2,'pbx-w03-extension-swap','兩座位分機對調'],
+  [2,'pbx-v14-narrow-phone-fault','電話異常縮小範圍']
+ ],
+ door:[
+  [0,'ac-v11-card-signal-flow','刷一張卡，訊號怎麼走'],
+  [0,'ac-a01-card-to-door','同一張卡：從未授權到開門'],
+  [1,'ac-v12-do-unlock','放行後，DO 怎麼讓門解鎖'],
+  [1,'ac-v13-lock-types','磁力鎖、陽極鎖、滑門怎麼分'],
+  [1,'ac-v14-di-door-status','門開了嗎？DI 與磁簧回報'],
+  [2,'ac-v15-troubleshooting','現場查修：從讀卡提示找下一步'],
+  [2,'ac-w02-newcomer-basic-access','新人基本門禁與電梯'],
+  [2,'ac-w03-copy-and-batch-access','權限比照與批次授權核對'],
+  [2,'ac-w04-new-reader-handover','新讀卡機上線交接查核']
+ ],
+ nvr:[
+  [0,'nvr-a01-ipc-poe-nvr-cms','IPC、PoE、NVR 與 CMS'],
+  [0,'nvr-v11-image-path','從鏡頭到使用者，影像走哪裡'],
+  [0,'nvr-w01-one-in-many-out','NVR 影像拉取：一份進、多份出'],
+  [1,'nvr-w02-ip-lan-wan','IP、LAN、WAN，先分清再談連線'],
+  [1,'nvr-w08-poe-power-budget','PoE 供電預算，先加總再留餘裕'],
+  [2,'nvr-v12-no-image-scope','同仁說沒畫面，先找故障範圍'],
+  [2,'nvr-v13-engineering-tester','工程寶看供電、找 IP、看畫面'],
+  [2,'nvr-v14-network-address-check','工程寶網路設定與改址驗證'],
+  [2,'nvr-v15-reconnect-acceptance','接回 PoE 到 NVR 驗收'],
+  [2,'nvr-v16-cms-red-x','CMS 紅 X：主機未連線還是頻道異常'],
+  [2,'nvr-w03-add-ipc-to-nvr','新鏡頭加入 NVR，照順序驗收'],
+  [2,'nvr-w04-replace-faulty-ipc','鏡頭壞了先別急著換'],
+  [2,'nvr-w05-cms-account-permission','CMS 帳號權限，夠用就好'],
+  [2,'nvr-w06-playback-across-midnight','回放定位，跨午夜分兩段找'],
+  [2,'nvr-w07-export-and-verify','錄影匯出，匯完一定要驗檔']
+ ]
+}[kind];
+wbLessons.forEach((lesson,i)=>{lesson.push(i+1);const g=lesson[0];items[g].splice(items[g].filter(([id])=>id.startsWith('wb-')).length,0,['wb-'+lesson[1],'白板第 '+lesson[3]+' 課：'+lesson[2]]);});
+const wbById=id=>wbLessons.find(l=>'wb-'+l[1]===id);
+
 const progressId=pbx?'progress':kind+'-progress';
 const mode=()=>new URLSearchParams(location.search).get('mode')==='exam'?'exam':'practice';
 const href=(id,g)=>pbx?'#'+id:g>=3&&items[g]?.some(([x])=>x===id)?base+kind+'/?mode='+(g===4?'exam':'practice')+'#'+id:base+kind+'/#'+id;
@@ -55,6 +101,7 @@ function resolve(hash=hraw()){
 function reveal(hash){
  const view=resolve(hash);
  if(pbx)return view;
+ if(wbById(view.id)){for(const el of orig){for(const v of el.querySelectorAll('video:not([paused])'))if(!v.paused)v.pause();el.hidden=true;el.classList.add('course-unit');}return view;}
  for(const el of orig){
   const keep=view.g===-1&&!view.panel?false:el===view.panel;
   if(!keep)for(const v of el.querySelectorAll('video:not([paused])'))if(!v.paused)v.pause();
@@ -67,6 +114,33 @@ const link=(url,text,cls='')=>'<a class="'+cls+'" href="'+url+'">'+esc(text)+'</
 const spec=base+'specs/#'+kind;
 function tile(group,g){return '<a class="course-step" href="'+href(items[g][0][0],g)+'"><span>第 '+(g+1)+' 章</span><strong>'+group+'</strong></a>'}
 function stepList(v){return '<ol class="course-topics">'+items[v.g].map(([id,name])=>'<li><a href="'+href(id,v.g)+'"'+(id===v.id?' aria-current="page"':'')+'>'+esc(name)+'</a></li>').join('')+'</ol>'}
+
+function wbPanel(v,nav){
+ let panel=main.querySelector(':scope > .wb-panel');
+ const lesson=wbById(v.id);
+ main.classList.toggle('wb-active',!!lesson);
+ if(!lesson){if(panel){const f=panel.querySelector('iframe');if(f)f.removeAttribute('src');panel.remove();}return;}
+ if(!panel){panel=document.createElement('section');panel.className='wb-panel';panel.setAttribute('aria-label','白板互動課');}
+ const n=lesson[3],total=wbLessons.length,prev=wbLessons[n-2],next=wbLessons[n];
+ const src=base+'whiteboard/'+lesson[1]+'/';
+ panel.innerHTML='<div class="wb-head"><p class="course-kicker">'+esc(title)+' · 白板第 '+n+'／'+total+' 課 · 第 '+(lesson[0]+1)+' 章 '+esc(groups[lesson[0]])+'</p><strong class="wb-title">'+esc(lesson[2])+'</strong><p class="wb-note">就在這一頁看完這一課，再用下方「下一節」往下走，不用跳去別的頁面找。</p><div class="wb-lesson-nav">'+(prev?link('#wb-'+prev[1],'← 第 '+prev[3]+' 課'):'<span></span>')+(next?link('#wb-'+next[1],'第 '+next[3]+' 課 →'):'<span class="wb-done">白板課看完了，接著看下方下一節</span>')+'</div></div>';
+ const frame=document.createElement('iframe');
+ frame.className='wb-frame';frame.title=title+'白板第 '+n+' 課：'+lesson[2];frame.loading='lazy';
+ frame.addEventListener('load',()=>{
+  try{
+   const doc=frame.contentDocument;
+   const style=doc.createElement('style'); style.textContent='.topnav{display:none!important}html,body{overflow:hidden;background:transparent}.wrap{padding-top:6px}';doc.head.append(style);
+   const fit=()=>{frame.style.height=Math.max(480,doc.documentElement.scrollHeight+24)+'px';};
+   fit();new MutationObserver(fit).observe(doc.body,{childList:true,subtree:true,attributes:true});
+   frame.contentWindow.addEventListener('resize',fit);
+  }catch(e){frame.style.height='80vh';}
+ });
+ frame.src=src;
+ panel.append(frame);
+ nav.after(panel);
+ if(pbx){for(const el of main.children){if(el!==nav&&el!==panel&&!el.classList.contains('course-chapter-bottom')){el.hidden=true;el.classList.add('course-unit');}}}
+}
+
 let last;
 function aux(){return (kind==='pbx'?'':link(base+kind+'/guide/',kind==='nvr'?'NVR 隨身快查':'門禁隨身快查'))+link(base+kind+'/field/','現場進階')+link(base+'symptoms/#'+kind,'症狀速查')+link(base+'specs/#terms','白話術語')+ link(base+kind+'/tools/','熟手工具書')+link(spec,'規格、型號與設定')+link(href(progressId,-1),'進度與重練');}
 function render(){
@@ -118,6 +192,7 @@ function render(){
    }
   }
  }
+ wbPanel(v,nav);
  if(!pbx){
   main.dataset.courseActiveCode=v.panel?.dataset.locate||'';
   main.dataset.courseActiveTitle=v.panel?.dataset.title||'';

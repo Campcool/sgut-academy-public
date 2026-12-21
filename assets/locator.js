@@ -27,7 +27,8 @@
   let c=bar.dataset.defaultCode,t=bar.dataset.defaultTitle,v=defaultRevision;
   if(prefix==='PBX'&&['/pbx/','/sgut-academy-public/pbx/'].includes(location.pathname)){
    const key=hash.split('/')[0];const h=main.querySelector('h1, h2');
-   if(key){c='PBX-'+key.toUpperCase();t=h?.textContent.trim()||pbx[key]||t;if(hash.includes('/'))c+='-'+hash.split('/')[1].toUpperCase();}
+   if(key.startsWith('wb-')){c='PBX-WB';t=main.querySelector('.wb-title')?.textContent.trim()||'白板互動課';}
+   else if(key){c='PBX-'+key.toUpperCase();t=h?.textContent.trim()||pbx[key]||t;if(hash.includes('/'))c+='-'+hash.split('/')[1].toUpperCase();}
   } else {
    const barBottom=bar.getBoundingClientRect().bottom;
    const top=barBottom+34;
