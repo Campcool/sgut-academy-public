@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>NVR-V15 接回 PoE 後，到 NVR 驗收｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 接回正式路徑後先核對什麼？</p><button data-ok="0">A. 天氣狀況</button><button data-ok="0">B. 鏡頭品牌</button><button data-ok="1">C. 指定埠與頻道</button><div class="exp">接對埠、回到對的頻道，才是正式路徑。</div></div><div class="q"><p>2. 為什麼還要查錄影回放？</p><button data-ok="0">A. 看畫面顏色</button><button data-ok="1">B. 確認真的有錄影</button><button data-ok="0">C. 增加幀率</button><div class="exp">即時看得到，不代表已經存進硬碟。</div></div><div class="q"><p>3. 驗收完成的條件是什麼？</p><button data-ok="1">A. 即時、錄影、CMS都正常</button><button data-ok="0">B. 搜尋得到就好</button><button data-ok="0">C. 鏡頭有電就好</button><div class="exp">三個面向都通過，才算真正完成。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 接回正式路徑後先核對什麼？</p><button data-ok="0">A. 天氣狀況</button><button data-ok="0">B. 鏡頭品牌</button><button data-ok="1">C. 指定埠與頻道</button><div class="exp">接對埠、回到對的頻道，才是正式路徑。</div></div><div class="q"><p>2. 為什麼還要查錄影回放？</p><button data-ok="0">A. 看畫面顏色</button><button data-ok="1">B. 確認真的有錄影</button><button data-ok="0">C. 增加幀率</button><div class="exp">即時看得到，不代表已經存進硬碟。</div></div><div class="q"><p>3. 驗收完成的條件是什麼？</p><button data-ok="1">A. 即時、錄影、CMS都正常</button><button data-ok="0">B. 搜尋得到就好</button><button data-ok="0">C. 鏡頭有電就好</button><div class="exp">即時、錄影與核准的 CMS 功能要分開驗證；換機還要對新舊錄影，缺段不得勾完整。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["測試結束先移除工程寶與臨時測試線，避免現場留下一條假路徑。", "把鏡頭接回指定的PoE埠，埠就是交換器上的一個插孔位置。", "回到NVR核對頻道，確認畫面出現在原本規劃的那一格。", "看即時畫面是否持續更新，靜止的舊畫面不能算驗收通過。", "再查錄影回放，確認NVR真的有把影像存進硬碟。", "最後從CMS看一次，確認使用者實際入口也能看到畫面。", "易錯點：搜尋到設備不等於完成，還要即時、錄影與CMS都通過。"];
+<script>window.STEPS=["測試結束先移除工程寶與臨時測試線，避免現場留下一條假路徑。", "把鏡頭接回指定的PoE埠，埠就是交換器上的一個插孔位置。", "回到NVR核對頻道，確認畫面出現在原本規劃的那一格。", "看即時畫面是否持續更新，靜止的舊畫面不能算驗收通過。", "新增要驗新錄影；換機要對最後一段舊錄影與第一段新錄影，並記缺口。", "最後從CMS看一次，確認使用者實際入口也能看到畫面。", "易錯點：搜尋到設備不等於完成，還要即時、錄影與CMS都通過。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);

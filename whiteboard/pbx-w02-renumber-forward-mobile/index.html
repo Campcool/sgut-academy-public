@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>PBX-W02 同埠改號與手機轉接｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 同埠改號前，第一步應該做什麼？</p><button data-ok="0">A. 直接刪掉舊號</button><button data-ok="1">B. 先查可用號，並保存原轉接</button><button data-ok="0">C. 先把群組刪掉</button><div class="exp">先確認新號沒人用、記下原轉接設定，再動手改號。</div></div><div class="q"><p>2. 只想停掉無人接聽轉手機，正確做法是？</p><button data-ok="0">A. 撤掉整支分機</button><button data-ok="0">B. 刪掉整個群組</button><button data-ok="1">C. 只取消轉手機設定</button><div class="exp">取消轉手機只是停掉轉接，分機本身還要留著繼續用。</div></div><div class="q"><p>3. 撤舊號時出現錯誤訊息，應該怎麼辦？</p><button data-ok="1">A. 先釐清錯誤原因，不直接刪群組</button><button data-ok="0">B. 馬上刪掉群組再說</button><button data-ok="0">C. 當作沒看到繼續刪</button><div class="exp">先弄清錯誤在說什麼，錯誤碼含義待複核，不要直接刪群組。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 同埠改號前，第一步應該做什麼？</p><button data-ok="0">A. 直接刪掉舊號</button><button data-ok="1">B. 先查可用號，並保存原轉接</button><button data-ok="0">C. 先把群組刪掉</button><div class="exp">先核對新號未占用也未預留、記下原轉接設定，再依核准內容處理。</div></div><div class="q"><p>2. 只想停掉無人接聽轉手機，正確做法是？</p><button data-ok="0">A. 撤掉整支分機</button><button data-ok="0">B. 刪掉整個群組</button><button data-ok="1">C. 只取消轉手機設定</button><div class="exp">取消轉手機只是停掉轉接，分機本身還要留著繼續用。</div></div><div class="q"><p>3. 撤舊號時出現錯誤訊息，應該怎麼辦？</p><button data-ok="1">A. 先釐清錯誤原因，不直接刪群組</button><button data-ok="0">B. 馬上刪掉群組再說</button><button data-ok="0">C. 當作沒看到繼續刪</button><div class="exp">先弄清錯誤在說什麼，錯誤碼含義待複核，不要直接刪群組。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["同埠改號是線不動、只換號碼。先查詢還沒人用的分機號，別搶到別人正在用的號。", "換號前先把原來的轉接設定記下來。轉接就是沒人接時，自動改轉給別人或手機。", "修改時要指定完整識別，才能確定改的是這一支；識別格式與操作指令待複核。", "改號後確認群組關係還在。群組是一組分機一起響鈴，少一支就可能漏接電話。", "設定無人接聽轉手機，就是座位沒人接時自動改打手機；具體設定方式待複核。", "設定完先回查紀錄，再實際撥一通測試，確認真的轉到手機才算設定完成。", "取消轉手機只是停掉轉接，不等於撤掉分機；撤舊號遇錯誤先釐清，不要直接刪群組。"];
+<script>window.STEPS=["同埠改號是線不動、只換號碼。先查候選號是否占用或預留，並核對工單；查不到不等於可以配號。", "換號前先把原來的轉接設定記下來。轉接就是沒人接時，自動改轉給別人或手機。", "修改時要指定完整識別，才能確定改的是這一支；識別格式與操作指令待複核。", "換號前核對舊群組與新工單要求；是否保留原群組或加入新群組，依核准內容，不自動沿用。", "設定無人接聽轉手機，就是座位沒人接時自動改打手機；具體設定方式待複核。", "設定完先回查紀錄，再實際撥一通測試，確認真的轉到手機才算設定完成。", "取消轉手機只是停掉轉接，不等於撤掉分機；撤舊號遇錯誤先釐清，不要直接刪群組。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);

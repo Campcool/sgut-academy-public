@@ -28,3 +28,11 @@ html[data-academy=nvr] .course-enhanced{--course-accent:#785019;--course-pale:#f
 .course-chapter-nav{scroll-margin-top:var(--academy-anchor-offset,95px)}
 
 .course-enhanced .course-repeat{display:none!important}
+
+.wb-panel{background:#fff;border:1px solid var(--course-border);border-radius:1rem;padding:.85rem 1rem;margin:.75rem 0 1rem;box-sizing:border-box;min-width:0}
+.wb-title{margin:.25rem 0;font-size:1.25rem;line-height:1.3;display:block;color:#173449}
+.wb-note{color:#405869;font-size:.92rem;margin:.35rem 0 .6rem}
+.wb-frame{display:block;width:100%;border:0;border-radius:.6rem;background:#e8e4da;min-height:480px}
+@media(max-width:420px){.wb-panel{padding:.7rem}}
+@media print{.wb-panel{display:none!important}}
+.course-enhanced.wb-active > :not(.course-chapter-nav):not(.wb-panel):not(.course-chapter-bottom){display:none!important}

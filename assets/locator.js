@@ -25,7 +25,8 @@
   pending=false;
   const hash=location.hash.slice(1);
   let c=bar.dataset.defaultCode,t=bar.dataset.defaultTitle,v=defaultRevision;
-  if(prefix==='PBX'&&['/pbx/','/sgut-academy-public/pbx/'].includes(location.pathname)){
+  if(main.dataset.whiteboardCode){c=main.dataset.whiteboardCode+'-WB';t=main.dataset.whiteboardTitle;}
+  else if(prefix==='PBX'&&['/pbx/','/sgut-academy-public/pbx/'].includes(location.pathname)){
    const key=hash.split('/')[0];const h=main.querySelector('h1, h2');
    if(key){c='PBX-'+key.toUpperCase();t=h?.textContent.trim()||pbx[key]||t;if(hash.includes('/'))c+='-'+hash.split('/')[1].toUpperCase();}
   } else {

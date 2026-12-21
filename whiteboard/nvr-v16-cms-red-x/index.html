@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>NVR-V16 CMS 紅 X：主機未連線，還是頻道異常？｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -55,7 +55,7 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <nav class="topnav"><a href="../">← 回白板互動課總覽</a>　<a href="../../lessons/">白板短課</a>　<a href="../../learn/">新人學習</a>　<a href="/sgut-academy-public/search/">全站搜尋</a>　<a href="/sgut-academy-public/symptoms/">症狀速查</a></nav>
 <h1>NVR-V16｜CMS 紅 X：主機未連線，還是頻道異常？</h1><p class="sub">先看紅X長在哪一層</p>
 <div class="stuck"><b>先別急著看，先想一下：你卡在哪裡？</b>
-<div class="opts"><button data-hint="先看是不是主機層級未連線。">整台都紅X</button><button data-hint="範圍偏向單支鏡頭或它的傳輸。">只有一格異常</button><button data-hint="圖示意義依版本不同，待複核。">圖示看不懂</button></div><div id="hint">點一個最接近你的狀況，再按播放，邊講邊畫給你看。</div></div>
+<div class="opts"><button data-hint="先看是不是主機層級未連線。">整台都紅X</button><button data-hint="先比對 NVR 本機的同一頻道，確認影像在哪一側消失。">只有一格異常</button><button data-hint="圖示意義依版本不同，待複核。">圖示看不懂</button></div><div id="hint">點一個最接近你的狀況，再按播放，邊講邊畫給你看。</div></div>
 <div class="card">
 <div class="board" id="board"><svg viewBox="0 0 960 540" role="img" aria-label="CMS紅X：主機未連線還是頻道異常白板動畫">
 <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></defs>
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 主機層級紅X通常代表什麼？</p><button data-ok="0">A. 單支鏡頭太暗</button><button data-ok="1">B. CMS未連上NVR</button><button data-ok="0">C. 硬碟已經滿了</button><div class="exp">主機層級異常，整台畫面都可能看不到。</div></div><div class="q"><p>2. 只有一格頻道異常，先查哪裡？</p><button data-ok="1">A. 該支鏡頭與傳輸</button><button data-ok="0">B. 整套CMS重裝</button><button data-ok="0">C. 所有鏡頭一起換</button><div class="exp">單格異常先縮小到該支鏡頭的範圍。</div></div><div class="q"><p>3. CMS圖示的正確意義要怎麼確認？</p><button data-ok="0">A. 所有版本都相同</button><button data-ok="0">B. 不用確認直接猜</button><button data-ok="1">C. 依實際版本待複核</button><div class="exp">不同版本圖示可能不同，要對照實際版本。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 主機層級紅X通常代表什麼？</p><button data-ok="0">A. 單支鏡頭太暗</button><button data-ok="1">B. CMS未連上NVR</button><button data-ok="0">C. 硬碟已經滿了</button><div class="exp">主機層級異常，整台畫面都可能看不到。</div></div><div class="q"><p>2. CMS 單格沒畫面，NVR 同頻道仍正常，先查哪裡？</p><button data-ok="1">A. CMS 的頻道、連線或權限</button><button data-ok="0">B. 整套CMS重裝</button><button data-ok="0">C. 所有鏡頭一起換</button><div class="exp">本機同格正常先查 CMS；本機同格也沒影像，再查該鏡頭、供電或傳輸。</div></div><div class="q"><p>3. CMS圖示的正確意義要怎麼確認？</p><button data-ok="0">A. 所有版本都相同</button><button data-ok="0">B. 不用確認直接猜</button><button data-ok="1">C. 依實際版本待複核</button><div class="exp">不同版本圖示可能不同，要對照實際版本。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["先看紅X出現在主機名稱旁，還是只在單一頻道畫面上。", "主機層級紅X通常代表CMS未連上這台NVR，整台都可能看不到。", "只有單一頻道異常，範圍偏向那支鏡頭或它到NVR的傳輸。", "同一台NVR其他頻道正常，就不像整台主機未連線。", "回NVR本機看同一頻道，分清是來源異常還是CMS顯示異常。", "不同CMS版本的圖示與文字可能不同，實際圖示意義待複核。", "易錯點：看到紅X先分主機或頻道，不要一律當成鏡頭壞掉。"];
+<script>window.STEPS=["先看紅X出現在主機名稱旁，還是只在單一頻道畫面上。", "主機層級紅X通常代表CMS未連上這台NVR，整台都可能看不到。", "只有一格異常，先到 NVR 本機看同一頻道，不急著換鏡頭。", "同一台NVR其他頻道正常，就不像整台主機未連線。", "回NVR本機看同一頻道，分清是來源異常還是CMS顯示異常。", "不同CMS版本的圖示與文字可能不同，實際圖示意義待複核。", "易錯點：看到紅X先分主機或頻道，不要一律當成鏡頭壞掉。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);

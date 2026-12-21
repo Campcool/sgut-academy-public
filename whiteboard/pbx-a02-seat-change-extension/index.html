@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>PBX-A02 換座位與新人配分機｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 新人配分機的第一步是什麼？</p><button data-ok="0">A. 馬上改新號碼</button><button data-ok="0">B. 先換話機</button><button data-ok="1">C. 向總機確認座位原號</button><div class="exp">先確認座位原號，多數情況沿用即可，不必急著改。</div></div><div class="q"><p>2. 什麼情況下才需要查 OM？</p><button data-ok="1">A. 兩邊對調號碼時</button><button data-ok="0">B. 每天早上</button><button data-ok="0">C. 話機沒電時</button><div class="exp">只有對調改號才查 OM 的設定資料，細節待複核。</div></div><div class="q"><p>3. 改號完成後，還要做哪兩件事？</p><button data-ok="0">A. 休息和下班</button><button data-ok="1">B. 實測撥打並更新名冊</button><button data-ok="0">C. 換座位和換椅子</button><div class="exp">改後實測撥進撥出，有改號還要同步更新 MIS 名冊。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 新人配分機的第一步是什麼？</p><button data-ok="0">A. 馬上改新號碼</button><button data-ok="0">B. 先換話機</button><button data-ok="1">C. 向總機確認座位原號</button><div class="exp">先確認座位原號，多數情況沿用即可，不必急著改。</div></div><div class="q"><p>2. 這張工單何時要用 OM 核對號碼與硬體位置？</p><button data-ok="1">A. 核准移用、對調或改號時</button><button data-ok="0">B. 每天早上</button><button data-ok="0">C. 話機沒電時</button><div class="exp">需異動 PBX 設定時要先查明，並依現場版本與核准流程處理。</div></div><div class="q"><p>3. 改號完成後，還要做哪兩件事？</p><button data-ok="0">A. 休息和下班</button><button data-ok="1">B. 實測撥打並更新名冊</button><button data-ok="0">C. 換座位和換椅子</button><div class="exp">改後實測撥進撥出，有改號還要同步更新 MIS 名冊。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["換座位或新人報到，先向總機確認這個座位原來的號碼。", "多數情況沿用座位原號就好，不用急著改號碼。", "先想清楚：是單純換人坐，還是兩邊號碼要對調？", "只有對調改號時才查 OM，它是主機設定資料，細節待複核。", "改完馬上實測，撥進來和撥出去都試，響鈴聲音都要正常。", "只要有改號，就要更新 MIS 名冊，讓清單和實際號碼一致。", "不要新人一來就改號，先確認座位原號，沒對調就不必動設定。"];
+<script>window.STEPS=["換座位或新人報到，先向總機確認這個座位原來的號碼。", "多數情況沿用座位原號就好，不用急著改號碼。", "先分清楚：沿用新座位原號、把舊號帶到新座位，或新人確實要配新號。", "要移用舊號、對調或改號時，用 OM 查核號碼與硬體位置；需新配號時，再核對候選是否預留。", "改完馬上實測，撥進來和撥出去都試，響鈴聲音都要正常。", "只要有改號，就要更新 MIS 名冊，讓清單和實際號碼一致。", "新人先裝話機再確認座位原號。若原號符合工單，不必更動交換機。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>PBX-V13 用三步確認分機號碼｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 確認分機號碼的第一步是什麼？</p><button data-ok="1">A. 查 MIS 名冊</button><button data-ok="0">B. 直接改名冊</button><button data-ok="0">C. 換一台話機</button><div class="exp">先查名冊拿到候選號碼，再用試撥和總機核對證實。</div></div><div class="q"><p>2. 試撥時最重要的是看什麼？</p><button data-ok="0">A. 鈴聲好不好聽</button><button data-ok="0">B. 話機顏色</button><button data-ok="1">C. 是不是目標話機在響</button><div class="exp">要親眼確認響的是目標那台，不是隔壁座位。</div></div><div class="q"><p>3. 三步結果對不上時，正確做法是？</p><button data-ok="0">A. 自己改名冊</button><button data-ok="1">B. 先回報，不直接改</button><button data-ok="0">C. 當作沒事</button><div class="exp">對不上可能是資料不同步，先回報確認再處理。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 已有工號與名冊，異動前可用哪一項查原號？</p><button data-ok="1">A. 查 MIS 名冊</button><button data-ok="0">B. 直接改名冊</button><button data-ok="0">C. 換一台話機</button><div class="exp">有名冊先查候選，再以實測驗證；空座位先裝話機，由總機協助確認現用號。</div></div><div class="q"><p>2. 試撥時最重要的是看什麼？</p><button data-ok="0">A. 鈴聲好不好聽</button><button data-ok="0">B. 話機顏色</button><button data-ok="1">C. 是不是目標話機在響</button><div class="exp">要親眼確認響的是目標那台，不是隔壁座位。</div></div><div class="q"><p>3. 三步結果對不上時，正確做法是？</p><button data-ok="0">A. 自己改名冊</button><button data-ok="1">B. 先回報，不直接改</button><button data-ok="0">C. 當作沒事</button><div class="exp">對不上可能是資料不同步，先回報確認再處理。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["第一步查 MIS 名冊，它是公司維護分機對照的清單。", "把名冊上的號碼記下來，但這時它只是候選，還沒證實。", "第二步站在現場試撥這個號碼，親眼看哪台話機響。", "確認響的正是目標那台話機，不是隔壁座位在響。", "第三步請這台話機打給總機，核對總機看到的來電號碼。", "名冊、試撥、來電號碼三步都一致，這個號碼才算確認。", "三步對不上代表資料可能不同步，先回報，不要直接改名冊。"];
+<script>window.STEPS=["有既有工號與名冊時，改動前可先查 MIS；空座位則先裝話機，請總機讀回顯示號碼。", "記下 MIS 原號或請總機讀回的號碼，待現場比對。", "第二步站在現場試撥這個號碼，親眼看哪台話機響。", "確認響的正是目標那台話機，不是隔壁座位在響。", "第三步請這台話機打給總機，核對總機看到的來電號碼。", "用實際撥入與總機讀回核對分機；MIS 可協助比對，但不是通話驗收。", "三步對不上代表資料可能不同步，先回報，不要直接改名冊。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);
