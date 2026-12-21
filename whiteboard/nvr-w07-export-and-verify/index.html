@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>NVR-W07 錄影匯出，匯完一定要驗檔｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 匯出錄影前，先確認什麼？</p><button data-ok="0">A. 檔案顏色</button><button data-ok="1">B. 需求範圍與時段</button><button data-ok="0">C. 誰的電腦比較快</button><div class="exp">範圍先清，才不會抓錯段或抓得太多。</div></div><div class="q"><p>2. 驗檔至少要確認哪兩件事？</p><button data-ok="0">A. 檔案很大、名稱很長</button><button data-ok="0">B. 顏色鮮豔、有聲音</button><button data-ok="1">C. 能播放、時間正確</button><div class="exp">能播證明檔案完整，時間正確才能對上事件。</div></div><div class="q"><p>3. 匯出的錄影檔案應該怎麼處理？</p><button data-ok="1">A. 依規定保存交接，不外傳</button><button data-ok="0">B. 隨手傳給大家看</button><button data-ok="0">C. 自己私下保存</button><div class="exp">錄影涉及隱私與證據，保存交接都要有紀錄。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 匯出錄影前，先確認什麼？</p><button data-ok="0">A. 檔案顏色</button><button data-ok="1">B. 需求範圍與時段</button><button data-ok="0">C. 誰的電腦比較快</button><div class="exp">範圍先清，才不會抓錯段或抓得太多。</div></div><div class="q"><p>2. 跨日兩檔都能播放，但少了交界前一分鐘，能交付為完整嗎？</p><button data-ok="0">A. 可以，兩檔能播就好</button><button data-ok="0">B. 可以，有聲音就算完整</button><button data-ok="1">C. 不行，應記錄缺段</button><div class="exp">能播只代表檔案可讀。要核對來源、首尾及交界，並交代缺段。</div></div><div class="q"><p>3. 匯出的錄影檔案應該怎麼處理？</p><button data-ok="1">A. 依規定保存交接，不外傳</button><button data-ok="0">B. 隨手傳給大家看</button><button data-ok="0">C. 自己私下保存</button><div class="exp">錄影涉及隱私與證據，保存交接都要有紀錄。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["先確認要哪個事件、哪段時間，範圍不清就匯出，容易抓錯段或抓太多。", "選對頻道與時段，頻道是鏡頭位置，時段是開始到結束，兩樣都要對。", "匯出是把錄影從NVR存成一個檔案，過程中不要中斷，免得檔案不完整。", "匯完要真的打開播放，確認畫面有在動、沒有損壞，不能只看檔案存在。", "核對檔案裡的時間與事件時刻對得上，時間錯了，影像再清楚也對不上事。", "檔案依規定保存，交接給有權限的人並留下紀錄，不要隨手外傳或私存。", "易錯點：匯出完成不代表檔案可用，沒驗過就交出去，出事才發現播不了。"];
+<script>window.STEPS=["先確認要哪個事件、哪段時間，範圍不清就匯出，容易抓錯段或抓太多。", "選對頻道與時段，頻道是鏡頭位置，時段是開始到結束，兩樣都要對。", "匯出是把錄影從NVR存成一個檔案，過程中不要中斷，免得檔案不完整。", "匯完要真的打開播放，確認能播放，再核對正確來源、首尾、缺段與跨日交界。", "核對檔案裡的時間與事件時刻對得上，時間錯了，影像再清楚也對不上事。", "檔案依規定保存，交接給有權限的人並留下紀錄，不要隨手外傳或私存。", "易錯點：匯出完成不代表檔案可用，沒驗過就交出去，出事才發現播不了。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>NVR-W08 PoE供電預算，先加總再留餘裕｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 算PoE供電，第一步是什麼？</p><button data-ok="0">A. 先把線插滿</button><button data-ok="0">B. 先開所有畫面</button><button data-ok="1">C. 看每支鏡頭耗電並加總</button><div class="exp">先知道總需求，再和交換器預算比。</div></div><div class="q"><p>2. 為什麼預算不要用好用滿？</p><button data-ok="0">A. 比較省電費</button><button data-ok="1">B. 要留餘裕避免超載</button><button data-ok="0">C. 畫面會變亮</button><div class="exp">耗電會波動，留餘裕才不會掉電掉畫面。</div></div><div class="q"><p>3. 超載時最可能發生什麼？</p><button data-ok="1">A. 鏡頭掉電、畫面消失</button><button data-ok="0">B. 畫面更清楚</button><button data-ok="0">C. 錄影變長</button><div class="exp">電不夠分，鏡頭會重開或斷線，畫面跟著掉。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 整機預算 100 W，總需求 78 W，但一支需 18 W、該埠上限 15 W，能直接接嗎？</p><button data-ok="0">A. 可以，因為埠數足夠</button><button data-ok="0">B. 可以，因為總需求未超標</button><button data-ok="1">C. 不行，該埠超過上限</button><div class="exp">先驗 PoE 相容，再驗單埠上限與整機供電預算，三項都要符合。</div></div><div class="q"><p>2. 為什麼預算不要用好用滿？</p><button data-ok="0">A. 比較省電費</button><button data-ok="1">B. 要留餘裕避免超載</button><button data-ok="0">C. 畫面會變亮</button><div class="exp">耗電會波動，留餘裕才不會掉電掉畫面。</div></div><div class="q"><p>3. 超載時最可能發生什麼？</p><button data-ok="1">A. 鏡頭掉電、畫面消失</button><button data-ok="0">B. 畫面更清楚</button><button data-ok="0">C. 錄影變長</button><div class="exp">電不夠分，鏡頭會重開或斷線，畫面跟著掉。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["先看每支鏡頭的耗電，也就是它運作需要多少電，規格不同，耗電也不同。", "把接在同一台交換器上的鏡頭耗電全部加總，這是你要付出的總電量。", "PoE交換器有總供電預算，也就是它最多能分出去的電量，不是無上限。", "餘裕是預留的空間，不要把預算用滿，設備啟動或夜間補光時耗電會上升。", "超載時電不夠分，鏡頭可能掉電、重開，畫面跟著消失，還不容易查。", "實際瓦數要看設備標示與現場狀況，待複核，不要拿範例數字直接套用。", "易錯點：埠數夠只代表插得下，電夠不夠是另一回事，兩樣都要算。"];
+<script>window.STEPS=["第一關：確認攝影機與交換器的 PoE 規格相容。", "第二關：逐埠比對攝影機的功率需求與所接埠的上限。", "第三關：加總同一台交換器上的需求，與整機供電預算比對。", "餘裕是預留的空間，不要把預算用滿，設備啟動或夜間補光時耗電會上升。", "超載時電不夠分，鏡頭可能掉電、重開，畫面跟著消失，還不容易查。", "實際瓦數要看設備標示與現場狀況，待複核，不要拿範例數字直接套用。", "易錯點：整機未超標，不代表每一埠都足夠。夜間掉畫面也只是一項線索。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);

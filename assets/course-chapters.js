@@ -54,9 +54,9 @@ const wbLessons={
  nvr:[
   [0,'nvr-a01-ipc-poe-nvr-cms','IPC、PoE、NVR 與 CMS'],
   [0,'nvr-v11-image-path','從鏡頭到使用者，影像走哪裡'],
-  [0,'nvr-w01-one-in-many-out','NVR 影像拉取：一份進、多份出'],
+  [0,'nvr-w01-one-in-many-out','NVR 接收，CMS 向 NVR 取用'],
   [1,'nvr-w02-ip-lan-wan','IP、LAN、WAN，先分清再談連線'],
-  [1,'nvr-w08-poe-power-budget','PoE 供電預算，先加總再留餘裕'],
+  [1,'nvr-w08-poe-power-budget','PoE 供電：相容、單埠與整機'],
   [2,'nvr-v12-no-image-scope','同仁說沒畫面，先找故障範圍'],
   [2,'nvr-v13-engineering-tester','工程寶看供電、找 IP、看畫面'],
   [2,'nvr-v14-network-address-check','工程寶網路設定與改址驗證'],
@@ -170,6 +170,17 @@ function render(){
   }else main.prepend(nav);
  }else{
   nav.innerHTML='<div class="course-nav-head"><div><p class="course-kicker">'+esc(title)+(v.g>=0?' · 第 '+(v.g+1)+'／'+groups.length+' 章':' · 延伸資料')+'</p><strong class="course-now">'+esc(v.g>=0?groups[v.g]:'規格、手冊與進度')+'</strong>'+(v.label?'<p class="course-where">'+esc(v.label)+'</p>':'')+'</div><details><summary>章節目錄</summary><div class="course-step-grid">'+groups.map(tile).join('')+'</div>'+(v.g>=0?stepList(v):'')+'<div class="course-aux">'+aux()+'</div></details></div><div class="course-aux course-crumb">'+link(href(home,-1),'回課程總覽')+link(spec,'規格、型號與設定')+'</div>';
+  if(v.g===2){
+   const topics={
+    pbx:[['application','換座或新人：先確認分機'],['lesson-change','改號、群組或轉接'],['lesson-fault','分機異常：先縮小範圍']],
+    door:[['events','刷卡／門況異常'],['new-basic','新人或臨時授權'],['batch-grants','批次核對與交接']],
+    nvr:[['wb-nvr-v12-no-image-scope','沒有畫面：先分清故障範圍'],['replace-camera','新增或更換鏡頭'],['playback','權限、回放與匯出']]
+   }[kind];
+   const shortcuts=document.createElement('details');
+   shortcuts.className='course-scenarios';
+   shortcuts.innerHTML='<summary>依情境找教材</summary><div class="course-aux">'+topics.map(([id,label])=>link(href(id,2),label)).join('')+'</div><p>或照「下一節」順讀；同主題的動畫與分段文字可擇一。</p>';
+   nav.append(shortcuts);
+  }
   main.prepend(nav);
   const old=main.querySelector(':scope > .course-chapter-bottom');if(old)old.remove();
   if(v.g>=0){

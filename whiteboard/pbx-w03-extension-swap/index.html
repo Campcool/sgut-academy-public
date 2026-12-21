@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>PBX-W03 兩座位分機對調｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 分機對調前，要先確認什麼？</p><button data-ok="0">A. 只看一邊的號碼</button><button data-ok="0">B. 不用確認，直接開始改</button><button data-ok="1">C. 兩邊的原號與轉接設定</button><div class="exp">先把甲、乙兩邊的原號和轉接都確認保存，再開始修改。</div></div><div class="q"><p>2. 為什麼要依序一支一支修改？</p><button data-ok="1">A. 避免兩邊號碼衝突</button><button data-ok="0">B. 看起來比較整齊</button><button data-ok="0">C. 這樣就不用實測</button><div class="exp">同時改兩邊號碼可能撞在一起，依序改比較不會衝突。</div></div><div class="q"><p>3. 對調修改完成後，還要做什麼？</p><button data-ok="0">A. 只更新名冊就好</button><button data-ok="1">B. 兩邊實測撥入撥出，並更新名冊</button><button data-ok="0">C. 把兩台話機都換新</button><div class="exp">兩邊撥入撥出都測過、名冊同步更新，才算真的完成。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 分機對調前，要先確認什麼？</p><button data-ok="0">A. 只看一邊的號碼</button><button data-ok="0">B. 不用確認，直接開始改</button><button data-ok="1">C. 兩邊的原號與轉接設定</button><div class="exp">先把甲、乙兩邊的原號和轉接都確認保存，再開始修改。</div></div><div class="q"><p>2. 操作第一筆後，下一步前應該做什麼？</p><button data-ok="1">A. 先核對回應與實際映射</button><button data-ok="0">B. 看起來比較整齊</button><button data-ok="0">C. 這樣就不用實測</button><div class="exp">未核實第一筆結果或發現異常就先停止，保留回復資料，不照抄未核准的流程。</div></div><div class="q"><p>3. 對調修改完成後，還要做什麼？</p><button data-ok="0">A. 只更新名冊就好</button><button data-ok="1">B. 兩邊實測撥入撥出，並更新名冊</button><button data-ok="0">C. 把兩台話機都換新</button><div class="exp">兩邊撥入撥出都測過、名冊同步更新，才算真的完成。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["對調是兩個座位號碼互換。先確認兩邊原號，甲座位和乙座位各是幾號都記清楚。", "再查兩邊各自的轉接設定，沒人接時轉給誰、有沒有轉手機，都要先看清楚。", "修改前把兩邊原設定保存下來，萬一改錯，還能照原來的樣子改回去。", "依序修改避免兩邊號碼衝突；要不要先用暫用號過渡，操作細節待複核。", "改完兩邊都要實測：別人撥進來要找對人，自己撥出去對方看到的號碼也要正確。", "最後更新名冊，讓清單上的座位和號碼，跟實際對調後的結果一致。", "最怕只改一邊就收工，另一邊沒改、名冊沒更新，電話就會找錯人。"];
+<script>window.STEPS=["對調是兩個座位號碼互換。先確認兩邊原號，甲座位和乙座位各是幾號都記清楚。", "再查兩邊各自的轉接設定，沒人接時轉給誰、有沒有轉手機，都要先看清楚。", "修改前把兩邊原設定保存下來，萬一改錯，還能照原來的樣子改回去。", "查清兩號實際對應的埠位，再依該主機版本的核准方式處理；第一筆回應異常先停止，不自行猜暫用號。", "改完兩邊都要實測：別人撥進來要找對人，自己撥出去對方看到的號碼也要正確。", "最後更新名冊，讓清單上的座位和號碼，跟實際對調後的結果一致。", "最怕只改一邊就收工，另一邊沒改、名冊沒更新，電話就會找錯人。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);

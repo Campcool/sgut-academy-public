@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="academy-release" content="v26.1221">
+<meta name="academy-release" content="v26.1221.2">
 <title>AC-A01 同一張卡，從未授權到開門｜設備通識學堂白板互動課</title><style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#e8e4da;color:#222}
@@ -65,11 +65,11 @@ text{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;fo
 <button id="prevBtn">◀ 上一步</button><button id="nextBtn">下一步 ▶</button><button id="replayBtn">↻ 重播</button>
 <div class="dots"><button class="dot" aria-label="跳到第 1 步"></button><button class="dot" aria-label="跳到第 2 步"></button><button class="dot" aria-label="跳到第 3 步"></button><button class="dot" aria-label="跳到第 4 步"></button><button class="dot" aria-label="跳到第 5 步"></button><button class="dot" aria-label="跳到第 6 步"></button><button class="dot" aria-label="跳到第 7 步"></button></div></div><div class="kbdhint">鍵盤：空白鍵播放／暫停；先點一下控制區，再用 ← → 切換上一步／下一步。</div>
 </div>
-<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 未授權時刷卡，正確結果是什麼？</p><button data-ok="1">A. 拒絕且門維持上鎖</button><button data-ok="0">B. 先開門再補授權</button><button data-ok="0">C. 不會留下任何紀錄</button><div class="exp">未授權時控制器比對不通過，結果是拒絕，門維持上鎖並留下紀錄。</div></div><div class="q"><p>2. 授權後能解鎖，關鍵多了什麼？</p><button data-ok="0">A. 卡片變厚了</button><button data-ok="0">B. 門扇自動變輕</button><button data-ok="1">C. 權限比對通過並送出DO命令</button><div class="exp">授權後比對通過，控制器才送出DO命令讓鎖具解鎖。</div></div><div class="q"><p>3. 門關到位後會怎樣？</p><button data-ok="0">A. 永遠保持解鎖</button><button data-ok="1">B. 供電恢復並重新上鎖</button><button data-ok="0">C. 權限自動被刪除</button><div class="exp">門關到位後供電恢復，磁力鎖重新吸緊上鎖，流程才完整。</div></div><div id="score"></div></div>
+<div class="quiz locked" id="quiz"><h2>小測驗（3 題）</h2><p class="sub">點選作答，馬上看對錯和說明。</p><div class="lockmsg">🔒 看完動畫最後一步，小測驗就會在這裡解鎖（用「下一步」或圓點跳到最後一步也可以）。</div><div class="q"><p>1. 未授權時刷卡，正確結果是什麼？</p><button data-ok="1">A. 拒絕且門維持上鎖</button><button data-ok="0">B. 先開門再補授權</button><button data-ok="0">C. 不會留下任何紀錄</button><div class="exp">未授權時控制器比對不通過，結果是拒絕，門維持上鎖並留下紀錄。</div></div><div class="q"><p>2. 授權後能解鎖，關鍵多了什麼？</p><button data-ok="0">A. 卡片變厚了</button><button data-ok="0">B. 門扇自動變輕</button><button data-ok="1">C. 權限比對通過並送出DO命令</button><div class="exp">授權後比對通過，控制器才送出DO命令讓鎖具解鎖。</div></div><div class="q"><p>3. 門關到位後會怎樣？</p><button data-ok="0">A. 永遠保持解鎖</button><button data-ok="1">B. 門到位且供電已恢復，仍要確認鎖妥</button><button data-ok="0">C. 權限自動被刪除</button><div class="exp">供電恢復與門回到位是兩個條件，還要確認鎖妥才算完成。</div></div><div id="score"></div></div>
 <p class="note">設備通識學堂白板互動課：畫面中的號碼、點位皆為虛構示意，不是廠內真實設定；標「待複核」處以現場設備與正式文件為準。離線單檔，可直接開啟使用。</p>
 </main>
 <noscript><style>.quiz.locked .q{display:block}.quiz.locked .lockmsg{display:none}.draw,.fade{visibility:visible!important}.fade{opacity:1}.draw{fill-opacity:.9}</style></noscript>
-<script>window.STEPS=["這是虛構教學案例：同一張卡、同一扇門，前後只差有沒有被授權。", "第一次刷卡，控制器查不到這張卡的權限，結果是拒絕，門維持上鎖。", "管理人員完成授權後，這張卡被允許在指定時段通過這扇門。", "再次刷卡，控制器比對權限與時段都通過，結果從拒絕變成允許。", "本案例是磁力鎖：DO命令讓繼電器暫時切斷鎖具電源，吸力消失而解鎖；實際電壓待複核。", "人通過後把門關到位，供電恢復，磁力鎖重新吸緊上鎖，門位也回報關好。", "易錯點：授權有範圍與時段，不是刷過一次就永遠能開；被拒先查紀錄。"];
+<script>window.STEPS=["這是虛構教學案例：同一張卡、同一扇門，前後只差有沒有被授權。", "第一次刷卡，控制器查不到這張卡的權限，結果是拒絕，門維持上鎖。", "管理人員完成授權後，這張卡被允許在指定時段通過這扇門。", "再次刷卡，控制器比對權限與時段都通過，結果從拒絕變成允許。", "本案例是磁力鎖：DO命令讓繼電器暫時切斷鎖具電源，吸力消失而解鎖；實際電壓待複核。", "本例放行時間到，供電恢復。門回到位後磁力鎖才吸合；門位關不等於已確認鎖妥。", "易錯點：授權有範圍與時段，不是刷過一次就永遠能開；被拒先查紀錄。"];
 const steps=window.STEPS;
 let cur=-1,playing=false,paused=false,finished=false,timer=null,deadline=0,remain=0,anims=[],quizUnlocked=false;
 const $=s=>document.querySelector(s);
