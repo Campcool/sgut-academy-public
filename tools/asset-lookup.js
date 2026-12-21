@@ -141,6 +141,8 @@
     const message=state.rows.length?'找不到符合條件的設備。可改用設備代號、IP、點位或關聯代號。':'尚未載入內部台帳。請匯入本機 CSV／JSON，或載入虛構範例。';
     const tr=text('tr',''),td=text('td',message);td.colSpan=7;tr.append(td);body.append(tr);cards?.append(text('li',message));
    }
+   const hint=root.querySelector('[data-symptom-hint]');
+   if(hint)hint.hidden=!/沒聲音|沒畫面|不通|打不開|沒反應|離線|無法|告警|紅[ＸXx]|刷卡|錄影找不到/.test(by('query').value);
    status.textContent=state.rows.length?state.source+'｜本次 '+state.rows.length+' 筆，本科 '+applicable+' 筆，符合 '+filtered.length+' 筆。第 '+(state.page+1)+'／'+(last+1)+' 頁。':'尚未載入台帳；不顯示假現場資料。';
    if(warning){const announcement=text('span',' '+warning);announcement.className=matchNote?'fieldSrOnly':'';status.append(announcement);}
    if(by('pager'))by('pager').hidden=last===0;

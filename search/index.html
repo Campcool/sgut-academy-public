@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta name="academy-release" content="v26.1214">
+<head><meta name="academy-release" content="v26.1221">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全站搜尋｜設備通識學堂</title>
 <meta name="description" content="搜尋 PBX、門禁和監控的教材、影片、工具書與查修入口。">
-<link rel="stylesheet" href="../assets/search.css?v=26.1210">
-<script defer src="../assets/search.js?v=26.1210"></script>
+<link rel="stylesheet" href="../assets/search.css?v=26.1221">
+<script defer src="../assets/search.js?v=26.1221"></script>
 </head>
 <body class="academySearchPage">
 <a class="findSkip" href="#main">跳到搜尋</a>
@@ -25,17 +25,18 @@
 <div class="findRow"><input id="academy-search-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="90" placeholder="例如：改分機、AC-B01、CMS 沒畫面" aria-describedby="find-tip"><button type="submit">搜尋</button></div>
 </form>
 <p id="find-tip" class="findPrivacy">只查公開教材，不搜尋公司台帳、實際 IP、帳號或點位。</p>
-<ul class="findExamples" aria-label="搜尋範例">
+<ul class="findExamples" aria-label="搜尋範例"><li><button id="find-clear" type="button">清空</button></li>
 <li><a href="?q=同埠改號">同埠改號</a></li><li><a href="?q=磁力鎖">磁力鎖</a></li><li><a href="?q=CMS%20沒畫面">CMS 沒畫面</a></li>
-</ul>
+<li><a href="?q=電話沒聲音">電話沒聲音</a></li><li><a href="?q=刷卡沒反應">刷卡沒反應</a></li><li><a href="?q=調不到錄影">調不到錄影</a></li></ul>
 </section>
 <noscript><p class="findState">請開啟 JavaScript 使用搜尋。也可以直接前往<a href="../pbx/">電話課程</a>、<a href="../door/">門禁課程</a>、<a href="../nvr/">監控課程</a>或<a href="../symptoms/">症狀速查</a>。</p></noscript>
 <section class="findOutput" aria-labelledby="find-results-title">
-<div class="findResultsHead"><h2 id="find-results-title">搜尋結果</h2><div id="find-filter" hidden><label for="find-course">科別</label><select id="find-course"><option value="all">全部</option><option value="pbx">PBX 電話</option><option value="door">中保門禁</option><option value="nvr">監控 NVR</option></select></div></div>
+<div class="findResultsHead"><h2 id="find-results-title">搜尋結果</h2><div id="find-filter" hidden><label for="find-course">科別</label><select id="find-course"><option value="all">全部</option><option value="pbx">PBX 電話</option><option value="door">中保門禁</option><option value="nvr">監控 NVR</option><option value="common">全站共用</option></select></div></div>
 <p id="find-status" class="findState" role="status" aria-atomic="true">輸入關鍵字開始搜尋。</p>
-<ol class="findResults" id="find-results"></ol>
+<div id="find-alternatives" hidden><p>可改搜「改分機」、「門打不開」或「紅 X」，也可以直接開啟下列資料。</p><a href="/sgut-academy-public/symptoms/">症狀速查</a><a href="/sgut-academy-public/tools/">工具書</a><a href="/sgut-academy-public/specs/">型號與術語</a><a href="/sgut-academy-public/pbx/">電話</a><a href="/sgut-academy-public/door/">門禁</a><a href="/sgut-academy-public/nvr/">監控</a></div><ol class="findResults" id="find-results"></ol>
+<button type="button" id="find-more" hidden>顯示更多結果</button>
 </section>
 </main>
-<footer class="findShell findFooter">設備通識學堂・公開教材｜網站版 <span data-site-version>v26.1210</span></footer>
+<footer class="findShell findFooter">設備通識學堂・公開教材｜網站版 <span data-site-version>v26.1221</span></footer>
 </body>
 </html>

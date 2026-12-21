@@ -68,7 +68,7 @@ const spec=base+'specs/#'+kind;
 function tile(group,g){return '<a class="course-step" href="'+href(items[g][0][0],g)+'"><span>第 '+(g+1)+' 章</span><strong>'+group+'</strong></a>'}
 function stepList(v){return '<ol class="course-topics">'+items[v.g].map(([id,name])=>'<li><a href="'+href(id,v.g)+'"'+(id===v.id?' aria-current="page"':'')+'>'+esc(name)+'</a></li>').join('')+'</ol>'}
 let last;
-function aux(){return link(base+kind+'/tools/','熟手工具書')+link(spec,'規格、型號與設定')+link(href(progressId,-1),'進度與重練');}
+function aux(){return (kind==='pbx'?'':link(base+kind+'/guide/',kind==='nvr'?'NVR 隨身快查':'門禁隨身快查'))+link(base+kind+'/field/','現場進階')+link(base+'symptoms/#'+kind,'症狀速查')+link(base+'specs/#terms','白話術語')+ link(base+kind+'/tools/','熟手工具書')+link(spec,'規格、型號與設定')+link(href(progressId,-1),'進度與重練');}
 function render(){
  main.querySelectorAll('.course-repeat').forEach(a=>a.classList.remove('course-repeat'));
  const edit=main.querySelector(':scope > .course-chapter-nav');
@@ -81,6 +81,10 @@ function render(){
  nav.setAttribute('aria-label',homeView?'新人課程總覽':'章節導覽');
  if(homeView){
   nav.innerHTML=(pbx?'':'<p class="course-kicker">新人學習路線</p><h1>'+title+'</h1><p class="course-intro">先懂架構與接線，再看設定和查修，最後練習並驗收。</p>')+'<div class="course-step-grid">'+groups.map(tile).join('')+'</div><div class="course-aux">'+aux()+'</div>';
+  const note=document.createElement('p');
+  note.className='course-intro';
+  note.textContent='依五章順序學習，代號供跨章查找。練習使用虛構資料，無須正式帳號。型號、指令與現場流程待複核。';
+  nav.append(note);
   if(pbx){
    for(const e of main.querySelectorAll(':scope > .journeyGrid, :scope > .journeyHeading, :scope > .grid.pbxCards, :scope > .journeyVideo')){e.hidden=true;e.classList.add('course-unit')}
    const hero=main.querySelector('.pbxCover');hero?hero.after(nav):main.prepend(nav);
@@ -90,6 +94,12 @@ function render(){
   main.prepend(nav);
   const old=main.querySelector(':scope > .course-chapter-bottom');if(old)old.remove();
   if(v.g>=0){
+   if(v.g===4 && !pbx){
+    const rule=document.createElement('p');
+    rule.className='course-intro';
+    rule.textContent='開卷驗收可查手冊。依各案必要證據判定，須顯示通過、結案或交接完成。部分得分不算完成。退件後先查缺漏，再補正或重練。';
+    nav.append(rule);
+   }
    const row=items[v.g], j=row.findIndex(([k])=>k===v.id);
    const nativeReading=pbx&&v.id==='read'&&main.querySelector('#finishRead');
    const prev=j>0?[row[j-1][0],row[j-1][1],v.g]:v.g>0?[items[v.g-1].at(-1)[0],groups[v.g-1],v.g-1]:null;

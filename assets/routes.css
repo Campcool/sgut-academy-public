@@ -40,3 +40,26 @@ body>.academyPagebar{position:sticky;top:0;z-index:15}
 [data-tap-card] :is(a:not([data-card-primary]),button,summary){position:relative;z-index:2}
 [data-tap-card] [data-card-primary]:focus-visible::after{outline:3px solid #0874b2;outline-offset:2px}
 @media(hover:hover){[data-tap-card]:has([data-card-primary]:hover){box-shadow:0 0 0 2px color-mix(in srgb,var(--ui-accent,#2b5c75) 60%,transparent)}}
+
+.academyRoute>nav{max-height:min(66vh,30rem);overflow-y:auto;overscroll-behavior:contain}
+.academyPagebar:has(.academyRoute[open])+.academy-discover{justify-content:flex-start}
+@media(max-width:660px){.academyPagebar:has(.academyRoute[open]) .academyRoute>nav{position:relative;inset:auto;max-height:42vh;width:100%}
+.academyPagebarInner:has(.academyRoute[open]){flex-wrap:wrap}
+.academyPagebarInner .academyRoute[open]{width:100%}.academyRoute[open]>summary{justify-content:flex-end}}
+@media screen{
+.academy-more{max-width:1020px;margin:1rem auto;padding:1rem;border:1px solid #c1d7df;border-radius:12px;background:#f0f7fa;color:#1d4359;line-height:1.65;box-sizing:border-box}
+.academy-more a{display:inline-flex;align-items:center;min-height:44px;margin-right:1rem;font-weight:700;text-underline-offset:.2em;color:#185478}
+.academy-more p{margin:.3rem 0}
+}
+@media print{.academy-more,.academy-discover{display:none!important}}
+/* The video library shares the same chapter locator as the courses. */
+.academyPagebar[data-default-code="VIDEO-INDEX"]{background:#f8fbfb;color:#203f4f;border-bottom:1px solid #cbd9db}
+[data-default-code="VIDEO-INDEX"] .academyPagebarInner{display:flex;align-items:center;gap:.65rem;max-width:1080px;padding:.3rem .8rem;margin:auto;min-height:52px}
+[data-default-code="VIDEO-INDEX"] .academyPageCode{font:700 .78rem monospace;color:#194b5c;background:#edf3f5;border:1px solid #b4cdd4;border-radius:5px;padding:.25rem;white-space:nowrap}
+[data-default-code="VIDEO-INDEX"] .academyPageTitle{font-weight:680;font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+[data-default-code="VIDEO-INDEX"] .academyRevision{margin-left:auto;font:650 .8rem monospace;white-space:nowrap}
+.videoIntro label{display:block;margin:.9rem 0 .25rem;font:700 1rem system-ui;letter-spacing:normal}
+#video-filter{width:min(100%,32rem);background:#fff;border:1px solid #92b3bc;color:#183745;border-radius:9px;padding:.55rem .75rem}
+#video-count:empty{display:none}
+.videoIntro #video-count{font-size:.94rem;font-weight:650;color:#195766}
+@media(max-width:400px){[data-default-code="VIDEO-INDEX"] .academyPageTitle{font-size:.8rem}}

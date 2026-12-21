@@ -9,3 +9,6 @@
 @media(max-width:600px){.academy-discover{justify-content:stretch}.academy-discover a{flex:1}}
 
 .academy-video-duration{font-size:.86rem;line-height:1.45;color:#425e71;margin:.15rem 0 .75rem}
+
+.academy-discover{flex-wrap:wrap}
+@media print{.academy-discover{display:none!important}}

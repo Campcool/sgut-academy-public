@@ -38,3 +38,9 @@ h3{font-size:1.13rem;line-height:1.35;margin-bottom:.5rem}
 .note h2{font-size:1.1rem;margin-bottom:.2rem}
 footer{padding:1rem 0;font-size:.87rem}
 @media(max-width:42rem){.cards,.paths{grid-template-columns:1fr}}
+
+.card .stop{border-left:3px solid #ce894a;padding:.4rem .65rem;background:#fff7ee;color:#713a0e;margin-top:.65rem}
+.card .handover{margin-left:.8rem;font-size:.9rem;color:#405e70}
+.related a{display:inline-flex;align-items:center;min-height:44px}
+.note li{margin:.4rem 0}
+@media print{.cards,.paths{display:block}.card,.note{break-inside:avoid;margin:.4rem 0}.mast,.jump,.trail,.related,.handover{display:none!important}}
