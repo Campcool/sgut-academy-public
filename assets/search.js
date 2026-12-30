@@ -45,6 +45,14 @@
     return url.origin === base.origin && url.pathname.startsWith(base.pathname);
   }
 
+  let versions = {};
+  const related = document.getElementById('find-related');
+  const guides = new Map([
+    ['nvr斷線', ['nvr', '查主機、頻道與觀看端的分流說明', 'symptoms/#nvr-no-picture']],
+    ['門禁控制器失聯', ['door', '查控制器與讀卡機分工', 'door/#three-devices']],
+    ['磁力鎖吸力太強', ['door', '查磁力鎖狀態與交接', 'door/#mag-lock']],
+    ['門禁ac壓降', ['door', '查設備分工與交接範圍', 'door/#three-devices']]
+  ]);
   let data;
   let unavailable = false;
   let partial = false;
@@ -53,6 +61,14 @@
 
   function render(append = false) {
     if (append !== true) maxResults = pageSize;
+    related.hidden = true;
+    related.replaceChildren();
+    for (const example of document.querySelectorAll('.findExamples a')) {
+      const url = new URL(example.href);
+      if (course.value === 'all') url.searchParams.delete('course');
+      else url.searchParams.set('course', course.value);
+      example.href = url.href;
+    }
     more.hidden = true;
     list.replaceChildren();
     const display = active.trim().slice(0, 90);
@@ -87,6 +103,15 @@
 
     const domains = new Set(matches.map(({row}) => row.course));
     if (domains.size > 1) status.textContent += ' 結果涵蓋多科，可用科別縮小範圍。';
+    const guide = guides.get(q);
+    if (!matches.length && guide && (course.value === 'all' || course.value === guide[0])) {
+      status.textContent = '未找到直接對應教材。可先核對相關基礎章節。';
+      const link = document.createElement('a');
+      link.href = new URL(guide[2], base).href;
+      link.textContent = guide[1];
+      related.append(link);
+      related.hidden = false;
+    }
     if (partial) status.textContent += ' 部分索引異常，僅列出可用資料。';
     const fragment = document.createDocumentFragment();
     for (const { row } of shown) {
@@ -98,7 +123,9 @@
       title.textContent = row.title;
       const meta = document.createElement('span');
       meta.className = 'findResultMeta';
-      meta.textContent = [courses[row.course], row.kind, row.code].filter(Boolean).join(' · ');
+      const revision = versions[row.code];
+      const versionLabel = typeof revision === 'string' ? '章節版 ' + revision : '章節版本未標示';
+      meta.textContent = [courses[row.course], row.kind, row.code || '來源：' + row.title, versionLabel].filter(Boolean).join(' · ');
       const summary = document.createElement('span');
       summary.className = 'findResultSummary';
       summary.textContent = row.summary;
@@ -152,11 +179,15 @@
   });
   addEventListener('popstate', syncFromUrl);
   syncFromUrl();
-  fetch(new URL('assets/search-index.json?v=26.1230', base))
+  const revisionTable = fetch(new URL('chapter-versions.json', base))
+    .then(response => response.ok ? response.json() : {})
+    .catch(() => ({}));
+  fetch(new URL('assets/search-index.json?v=26.1231', base))
     .then(response => {
       if (!response.ok) throw new Error('Index unavailable');
       return response.json();
-    }).then(rows => {
+    }).then(async rows => {
+      versions = (await revisionTable) || {};
       if (!Array.isArray(rows) || !rows.length) throw new Error('Invalid index');
       const valid = rows.filter(safeEntry);
       if (!valid.length) throw new Error('No usable entries');

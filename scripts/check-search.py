@@ -4,6 +4,8 @@ from urllib.parse import urljoin, urlencode
 from playwright.sync_api import sync_playwright
 
 EXPECTED = {
+    "刷卡有聲音門不開": "symptoms/#door-beep",
+    "找不到監控錄影": "symptoms/#nvr-playback",
     "改分機": "pbx/#lesson-change",
     "AC-B01": "door/#architecture",
     "同埠改號": "pbx/#lesson-change",
@@ -48,11 +50,31 @@ def check(page, root):
         field.press("Enter")
         result = page.locator("#find-results a").first.get_attribute("href")
         assert result == urljoin(root, target), (term, result)
+    for term, target in {
+        "NVR斷線": "symptoms/#nvr-no-picture",
+        "門禁控制器失聯": "door/#three-devices",
+        "磁力鎖吸力太強": "door/#mag-lock",
+        "門禁AC壓降": "door/#three-devices",
+    }.items():
+        field.fill(term)
+        field.press("Enter")
+        assert status.get_attribute("data-state") == "empty"
+        assert page.locator("#find-results li").count() == 0
+        assert page.locator("#find-related a").get_attribute("href") == urljoin(root, target)
+    field.fill("NVR斷線未知尾碼")
+    field.press("Enter")
+    assert page.locator("#find-related").is_hidden()
+    field.fill("PBX-V11")
+    field.press("Enter")
+    assert "章節版 v26.1208" in page.locator("#find-results li").first.inner_text()
     field.fill("IPC3A3Z")
     field.press("Enter")
     assert "同型號資料待查" in page.locator("#find-results li").first.inner_text()
     scope = page.locator("#find-course")
+    assert "章節版本未標示" in page.locator("#find-results li").first.inner_text()
     scope.select_option("door")
+    page.locator('.findExamples a', has_text="磁力鎖").click()
+    assert scope.input_value() == "door"
     field.fill("磁力鎖")
     field.press("Enter")
     assert scope.input_value() == "door"
