@@ -107,6 +107,36 @@ def check(page, root):
     print(f"{len(EXPECTED)} ranked searches, empty, clear, partial and unavailable passed")
 
 
+def check_version_failures(page, root):
+    pattern = "**/chapter-versions.json"
+    pending = []
+    page.route(pattern, lambda route: pending.append(route))
+    page.goto(urljoin(root, "search/?q=PBX-V11"), wait_until="domcontentloaded")
+    label = page.locator("[data-revision]").first
+    label.wait_for()
+    assert label.inner_text() == "章節版本查詢中"
+    field = page.locator("#academy-search-q")
+    field.fill("門")
+    field.press("Enter")
+    page.locator("#find-course").select_option("door")
+    page.locator("#find-more").click()
+    count = page.locator("#find-results li").count()
+    assert count > 24
+    position = page.evaluate("[location.href,history.length,document.activeElement.href]")
+    pending[0].fulfill(json={"PBX-V11":"v26.1208"})
+    page.wait_for_function("!document.querySelector('[data-revision]').textContent.includes('查詢中')")
+    assert page.evaluate("[location.href,history.length,document.activeElement.href]") == position
+    assert page.locator("#find-course").input_value() == "door"
+    assert page.locator("#find-results li").count() == count
+    page.unroute(pattern)
+    for response in [{"status":503,"body":"Unavailable"},{"json":["bad"]},{"json":{"X":42}}]:
+        page.route(pattern, lambda route: route.fulfill(**response))
+        page.goto(urljoin(root, "search/?q=PBX-V11"))
+        page.wait_for_selector('[data-state="success"]')
+        assert label.inner_text() == "版本表無法讀取"
+        page.unroute(pattern)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("root", help="Website URL ending in /sgut-academy-public/")
@@ -115,4 +145,22 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=args.chromium)
         check(browser.new_page(), args.root.rstrip("/") + "/")
+        check_version_failures(browser.new_page(), args.root.rstrip("/") + "/")
+        mobile = browser.new_page(viewport={"width":320,"height":840})
+        mobile.goto(urljoin(args.root.rstrip("/")+"/", "search/"))
+        examples = mobile.locator("#find-examples")
+        assert examples.evaluate("node => node.open")
+        query = mobile.locator("#academy-search-q")
+        query.fill("磁力鎖")
+        query.press("Enter")
+        mobile.locator("#find-results a").first.wait_for()
+        assert not examples.evaluate("node => node.open")
+        assert query.evaluate("node => node === document.activeElement")
+        examples.locator("summary").press("Enter")
+        assert examples.evaluate("node => node.open")
+        mobile.locator("#find-clear").click()
+        assert examples.evaluate("node => node.open")
+        mobile.go_back()
+        assert not examples.evaluate("node => node.open")
+        print("Version delay, unavailable, invalid table and mobile examples passed")
         browser.close()

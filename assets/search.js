@@ -45,7 +45,18 @@
     return url.origin === base.origin && url.pathname.startsWith(base.pathname);
   }
 
-  let versions = {};
+  let versions;
+  function revisionLabel(code) {
+    if (versions === undefined) return '章節版本查詢中';
+    if (versions === null) return '版本表無法讀取';
+    return Object.hasOwn(versions, code) ? '章節版 ' + versions[code] : '章節版本未標示';
+  }
+  const examples = document.getElementById('find-examples');
+  const compact = matchMedia('(max-width: 600px)');
+  function syncExamples() {
+    examples.open = !compact.matches || !active.trim();
+  }
+  compact.addEventListener('change', syncExamples);
   const related = document.getElementById('find-related');
   const guides = new Map([
     ['nvr斷線', ['nvr', '查主機、頻道與觀看端的分流說明', 'symptoms/#nvr-no-picture']],
@@ -123,9 +134,11 @@
       title.textContent = row.title;
       const meta = document.createElement('span');
       meta.className = 'findResultMeta';
-      const revision = versions[row.code];
-      const versionLabel = typeof revision === 'string' ? '章節版 ' + revision : '章節版本未標示';
-      meta.textContent = [courses[row.course], row.kind, row.code || '來源：' + row.title, versionLabel].filter(Boolean).join(' · ');
+      meta.textContent = [courses[row.course], row.kind, row.code || '來源：' + row.title].join(' · ') + ' · ';
+      const revision = document.createElement('span');
+      revision.dataset.revision = row.code;
+      revision.textContent = revisionLabel(row.code);
+      meta.append(revision);
       const summary = document.createElement('span');
       summary.className = 'findResultSummary';
       summary.textContent = row.summary;
@@ -139,6 +152,7 @@
   function syncFromUrl() {
     active = (new URL(location.href).searchParams.get('q') || '').slice(0, 90);
     input.value = active;
+    syncExamples();
     const scope = new URL(location.href).searchParams.get('course');
     course.value = Object.hasOwn(courses, scope) ? scope : 'all';
     render();
@@ -154,6 +168,7 @@
     if (url.href !== location.href) history.pushState(null, '', url);
     if (!q) course.value = 'all';
     active = q;
+    syncExamples();
     render();
   });
   input.addEventListener('search', () => {
@@ -179,15 +194,29 @@
   });
   addEventListener('popstate', syncFromUrl);
   syncFromUrl();
-  const revisionTable = fetch(new URL('chapter-versions.json', base))
-    .then(response => response.ok ? response.json() : {})
-    .catch(() => ({}));
+  fetch(new URL('chapter-versions.json', base))
+    .then(response => {
+      if (!response.ok) throw new Error('Version table unavailable');
+      return response.json();
+    })
+    .then(table => {
+      if (!table || typeof table !== 'object' || Array.isArray(table) ||
+          !Object.values(table).every(v => typeof v === 'string' && /^v[0-9]+(?:[.][0-9]+)+$/.test(v))) {
+        throw new Error('Invalid version table');
+      }
+      versions = table;
+    })
+    .catch(() => { versions = null; })
+    .then(() => {
+      for (const node of list.querySelectorAll('[data-revision]')) {
+        node.textContent = revisionLabel(node.dataset.revision);
+      }
+    });
   fetch(new URL('assets/search-index.json?v=26.1231', base))
     .then(response => {
       if (!response.ok) throw new Error('Index unavailable');
       return response.json();
-    }).then(async rows => {
-      versions = (await revisionTable) || {};
+    }).then(rows => {
       if (!Array.isArray(rows) || !rows.length) throw new Error('Invalid index');
       const valid = rows.filter(safeEntry);
       if (!valid.length) throw new Error('No usable entries');
