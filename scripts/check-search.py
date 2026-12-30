@@ -18,6 +18,8 @@ EXPECTED = {
     "CMS 沒畫面": "symptoms/#nvr-no-picture",
     "紅X": "symptoms/#nvr-no-picture",
     "錄影找不到": "symptoms/#nvr-playback",
+    "找不到回放": "symptoms/#nvr-playback",
+    "查不到錄像": "symptoms/#nvr-playback",
     "調不到錄影": "symptoms/#nvr-playback",
     "換攝影機": "nvr/#replace-camera",
     "換座位": "pbx/#application",
@@ -46,6 +48,20 @@ def check(page, root):
         field.press("Enter")
         result = page.locator("#find-results a").first.get_attribute("href")
         assert result == urljoin(root, target), (term, result)
+    field.fill("IPC3A3Z")
+    field.press("Enter")
+    assert "同型號資料待查" in page.locator("#find-results li").first.inner_text()
+    scope = page.locator("#find-course")
+    scope.select_option("door")
+    field.fill("磁力鎖")
+    field.press("Enter")
+    assert scope.input_value() == "door"
+    page.reload()
+    assert scope.input_value() == "door"
+    assert page.locator("#find-results li").first.get_attribute("data-course") == "door"
+    scope.select_option("all")
+    page.go_back()
+    assert scope.input_value() == "door"
     field.fill("NO_SUCH_LESSON_12345")
     field.press("Enter")
     assert status.get_attribute("data-state") == "empty"

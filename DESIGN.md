@@ -13,3 +13,5 @@
 繁中標題可自然換行。課別文字與原有圖示一起出現，電話藍、門禁綠、監控琥珀。原生連結、按鈕、表單與鍵盤焦點應清楚可辨，跨頁直接顯示目的地。紙本欄位使用既有列印樣式，螢幕字級規則不套到 A4。
 
 設計方法參考 [UI/UX 設計技能](https://github.com/Campcool/AI-skill/blob/main/uiux-design/SKILL.md) 與 [設計技能整合指引](https://github.com/Campcool/AI-skill/blob/main/playbooks/design-skills-integration.md)。先檢查各入口的實際閱讀順序，再共用設計變數，以多種寬度、鍵盤、真實導覽與紙本輸出複核。
+
+搜尋頁與三科工具索引的面板圓角由 academy-ui.css 維護。搜尋表單的按鈕、輸入、篩選共用控制項圓角與鍵盤焦點色。

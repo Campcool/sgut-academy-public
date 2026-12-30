@@ -85,6 +85,8 @@
       ? '找到 ' + matches.length + ' 筆' + (shown.length !== matches.length ? '，先顯示最相關的 ' + maxResults + ' 筆。' : '。')
       : '找不到「' + display + '」。試試較短的關鍵字、章節代號，或改選「全部」科別。';
 
+    const domains = new Set(matches.map(({row}) => row.course));
+    if (domains.size > 1) status.textContent += ' 結果涵蓋多科，可用科別縮小範圍。';
     if (partial) status.textContent += ' 部分索引異常，僅列出可用資料。';
     const fragment = document.createDocumentFragment();
     for (const { row } of shown) {
@@ -110,7 +112,8 @@
   function syncFromUrl() {
     active = (new URL(location.href).searchParams.get('q') || '').slice(0, 90);
     input.value = active;
-    course.value = 'all';
+    const scope = new URL(location.href).searchParams.get('course');
+    course.value = Object.hasOwn(courses, scope) ? scope : 'all';
     render();
   }
 
@@ -120,8 +123,9 @@
     const url = new URL(location.href);
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
+    if (!q) url.searchParams.delete('course');
     if (url.href !== location.href) history.pushState(null, '', url);
-    if (active !== q) course.value = 'all';
+    if (!q) course.value = 'all';
     active = q;
     render();
   });
@@ -139,10 +143,16 @@
     render(true);
     list.children[start]?.querySelector('a')?.focus();
   });
-  course.addEventListener('change', render);
+  course.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (course.value === 'all') url.searchParams.delete('course');
+    else url.searchParams.set('course', course.value);
+    history.pushState(null, '', url);
+    render();
+  });
   addEventListener('popstate', syncFromUrl);
   syncFromUrl();
-  fetch(new URL('assets/search-index.json?v=26.1221', base))
+  fetch(new URL('assets/search-index.json?v=26.1230', base))
     .then(response => {
       if (!response.ok) throw new Error('Index unavailable');
       return response.json();
