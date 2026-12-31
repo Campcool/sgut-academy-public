@@ -1,5 +1,6 @@
+@import url("./control-tokens.css");
 /* Reference index and its two reading modes, shared by all three tracks. */
-.toolsIndex{display:block;padding:16px;background:#fff;border:1px solid #cad9e8;border-radius:12px;scroll-margin-top:var(--academy-anchor-offset,65px)}
+.toolsIndex{display:block;padding:16px;background:#fff;border:1px solid #cad9e8;border-radius:var(--academy-panel-radius);scroll-margin-top:var(--academy-anchor-offset,65px)}
 .toolsIndex h2{font-size:1.2rem;margin:0 0 4px}
 .toolsIndex p{margin:0 0 8px;color:#425d70}
 .toolsIndexLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}

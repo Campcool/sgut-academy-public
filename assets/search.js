@@ -45,6 +45,25 @@
     return url.origin === base.origin && url.pathname.startsWith(base.pathname);
   }
 
+  let versions;
+  function revisionLabel(code) {
+    if (versions === undefined) return '章節版本查詢中';
+    if (versions === null) return '版本表無法讀取';
+    return Object.hasOwn(versions, code) ? '章節版 ' + versions[code] : '章節版本未標示';
+  }
+  const examples = document.getElementById('find-examples');
+  const compact = matchMedia('(max-width: 600px)');
+  function syncExamples() {
+    examples.open = !compact.matches || !active.trim();
+  }
+  compact.addEventListener('change', syncExamples);
+  const related = document.getElementById('find-related');
+  const guides = new Map([
+    ['nvr斷線', ['nvr', '查主機、頻道與觀看端的分流說明', 'symptoms/#nvr-no-picture']],
+    ['門禁控制器失聯', ['door', '查控制器與讀卡機分工', 'door/#three-devices']],
+    ['磁力鎖吸力太強', ['door', '查磁力鎖狀態與交接', 'door/#mag-lock']],
+    ['門禁ac壓降', ['door', '查設備分工與交接範圍', 'door/#three-devices']]
+  ]);
   let data;
   let unavailable = false;
   let partial = false;
@@ -53,6 +72,14 @@
 
   function render(append = false) {
     if (append !== true) maxResults = pageSize;
+    related.hidden = true;
+    related.replaceChildren();
+    for (const example of document.querySelectorAll('.findExamples a')) {
+      const url = new URL(example.href);
+      if (course.value === 'all') url.searchParams.delete('course');
+      else url.searchParams.set('course', course.value);
+      example.href = url.href;
+    }
     more.hidden = true;
     list.replaceChildren();
     const display = active.trim().slice(0, 90);
@@ -85,6 +112,17 @@
       ? '找到 ' + matches.length + ' 筆' + (shown.length !== matches.length ? '，先顯示最相關的 ' + maxResults + ' 筆。' : '。')
       : '找不到「' + display + '」。試試較短的關鍵字、章節代號，或改選「全部」科別。';
 
+    const domains = new Set(matches.map(({row}) => row.course));
+    if (domains.size > 1) status.textContent += ' 結果涵蓋多科，可用科別縮小範圍。';
+    const guide = guides.get(q);
+    if (!matches.length && guide && (course.value === 'all' || course.value === guide[0])) {
+      status.textContent = '未找到直接對應教材。可先核對相關基礎章節。';
+      const link = document.createElement('a');
+      link.href = new URL(guide[2], base).href;
+      link.textContent = guide[1];
+      related.append(link);
+      related.hidden = false;
+    }
     if (partial) status.textContent += ' 部分索引異常，僅列出可用資料。';
     const fragment = document.createDocumentFragment();
     for (const { row } of shown) {
@@ -96,7 +134,11 @@
       title.textContent = row.title;
       const meta = document.createElement('span');
       meta.className = 'findResultMeta';
-      meta.textContent = [courses[row.course], row.kind, row.code].filter(Boolean).join(' · ');
+      meta.textContent = [courses[row.course], row.kind, row.code || '來源：' + row.title].join(' · ') + ' · ';
+      const revision = document.createElement('span');
+      revision.dataset.revision = row.code;
+      revision.textContent = revisionLabel(row.code);
+      meta.append(revision);
       const summary = document.createElement('span');
       summary.className = 'findResultSummary';
       summary.textContent = row.summary;
@@ -110,7 +152,9 @@
   function syncFromUrl() {
     active = (new URL(location.href).searchParams.get('q') || '').slice(0, 90);
     input.value = active;
-    course.value = 'all';
+    syncExamples();
+    const scope = new URL(location.href).searchParams.get('course');
+    course.value = Object.hasOwn(courses, scope) ? scope : 'all';
     render();
   }
 
@@ -120,9 +164,11 @@
     const url = new URL(location.href);
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
+    if (!q) url.searchParams.delete('course');
     if (url.href !== location.href) history.pushState(null, '', url);
-    if (active !== q) course.value = 'all';
+    if (!q) course.value = 'all';
     active = q;
+    syncExamples();
     render();
   });
   input.addEventListener('search', () => {
@@ -139,10 +185,34 @@
     render(true);
     list.children[start]?.querySelector('a')?.focus();
   });
-  course.addEventListener('change', render);
+  course.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (course.value === 'all') url.searchParams.delete('course');
+    else url.searchParams.set('course', course.value);
+    history.pushState(null, '', url);
+    render();
+  });
   addEventListener('popstate', syncFromUrl);
   syncFromUrl();
-  fetch(new URL('assets/search-index.json?v=26.1221', base))
+  fetch(new URL('chapter-versions.json', base))
+    .then(response => {
+      if (!response.ok) throw new Error('Version table unavailable');
+      return response.json();
+    })
+    .then(table => {
+      if (!table || typeof table !== 'object' || Array.isArray(table) ||
+          !Object.values(table).every(v => typeof v === 'string' && /^v[0-9]+(?:[.][0-9]+)+$/.test(v))) {
+        throw new Error('Invalid version table');
+      }
+      versions = table;
+    })
+    .catch(() => { versions = null; })
+    .then(() => {
+      for (const node of list.querySelectorAll('[data-revision]')) {
+        node.textContent = revisionLabel(node.dataset.revision);
+      }
+    });
+  fetch(new URL('assets/search-index.json?v=26.1231', base))
     .then(response => {
       if (!response.ok) throw new Error('Index unavailable');
       return response.json();
